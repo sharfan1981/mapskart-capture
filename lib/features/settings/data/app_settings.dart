@@ -1,3 +1,4 @@
+import 'package:mapskart_capture/features/map/domain/base_map.dart';
 import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
 
 /// Collector preferences. Immutable; persisted by SettingsRepository.
@@ -10,6 +11,7 @@ class AppSettings {
     this.dbhHeightMeters = 1.3,
     this.requiredGpsAccuracyMeters = 5,
     this.dailyTarget = 100,
+    this.baseMap = BaseMap.osm,
   });
 
   factory AppSettings.fromJson(Map<String, Object?> json) => AppSettings(
@@ -22,6 +24,7 @@ class AppSettings {
     dbhHeightMeters: (json['dbhAt'] as num?)?.toDouble() ?? 1.3,
     requiredGpsAccuracyMeters: (json['gpsAcc'] as num?)?.toDouble() ?? 5,
     dailyTarget: json['dailyTarget'] as int? ?? 100,
+    baseMap: BaseMap.values.asNameMap()[json['baseMap']] ?? BaseMap.osm,
   );
 
   final bool autoSync;
@@ -31,6 +34,9 @@ class AppSettings {
   final double dbhHeightMeters;
   final double requiredGpsAccuracyMeters;
   final int dailyTarget;
+
+  /// Background of the tree map.
+  final BaseMap baseMap;
 
   static const dbhHeightOptions = [1.3, 1.37, 1.4, 1.5];
   static const gpsAccuracyOptions = [3.0, 5.0, 10.0];
@@ -42,6 +48,7 @@ class AppSettings {
     HeightMethod? defaultHeightMethod,
     double? dbhHeightMeters,
     double? requiredGpsAccuracyMeters,
+    BaseMap? baseMap,
   }) => AppSettings(
     autoSync: autoSync ?? this.autoSync,
     photosOnWifiOnly: photosOnWifiOnly ?? this.photosOnWifiOnly,
@@ -51,6 +58,7 @@ class AppSettings {
     requiredGpsAccuracyMeters:
         requiredGpsAccuracyMeters ?? this.requiredGpsAccuracyMeters,
     dailyTarget: dailyTarget,
+    baseMap: baseMap ?? this.baseMap,
   );
 
   Map<String, Object?> toJson() => {
@@ -61,5 +69,6 @@ class AppSettings {
     'dbhAt': dbhHeightMeters,
     'gpsAcc': requiredGpsAccuracyMeters,
     'dailyTarget': dailyTarget,
+    'baseMap': baseMap.name,
   };
 }

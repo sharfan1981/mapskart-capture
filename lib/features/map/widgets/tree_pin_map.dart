@@ -2,6 +2,7 @@ import 'package:mapskart_capture/core/l10n.dart';
 import 'package:mapskart_capture/core/theme/pulse_tokens.dart';
 import 'package:mapskart_capture/features/home/home_summary.dart';
 import 'package:mapskart_capture/features/map/map_projection.dart';
+import 'package:mapskart_capture/features/map/widgets/map_pins.dart';
 import 'package:mapskart_capture/features/trees/presentation/tree_labels.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -39,7 +40,7 @@ class TreePinMap extends StatelessWidget {
                 child: CustomPaint(painter: _GridPainter()),
               ),
               for (final (i, v) in views.indexed)
-                _Pin(
+                PositionedPin(
                   key: ValueKey(v.record.id),
                   left: dx + points[i].$1 * side,
                   top: dy + points[i].$2 * side,
@@ -54,104 +55,11 @@ class TreePinMap extends StatelessWidget {
               PositionedDirectional(
                 start: 12,
                 bottom: 12,
-                child: _Legend(l10n: l10n),
+                child: MapLegend(l10n: l10n),
               ),
             ],
           );
         },
-      ),
-    );
-  }
-}
-
-class _Pin extends StatelessWidget {
-  const _Pin({
-    required this.left,
-    required this.top,
-    required this.color,
-    required this.selected,
-    required this.label,
-    required this.onTap,
-    super.key,
-  });
-
-  final double left;
-  final double top;
-  final Color color;
-  final bool selected;
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    const hit = kMinTouchTarget;
-    final dot = selected ? 24.0 : 16.0;
-    return Positioned(
-      left: left - hit / 2,
-      top: top - hit / 2,
-      child: Semantics(
-        button: true,
-        selected: selected,
-        label: label,
-        child: GestureDetector(
-          onTap: onTap,
-          behavior: HitTestBehavior.opaque,
-          child: SizedBox.square(
-            dimension: hit,
-            child: Center(
-              child: Container(
-                width: dot,
-                height: dot,
-                decoration: BoxDecoration(
-                  color: color,
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: selected ? PulseColors.ink : PulseColors.surface,
-                    width: selected ? 3 : 2,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Legend extends StatelessWidget {
-  const _Legend({required this.l10n});
-  final AppLocalizations l10n;
-
-  @override
-  Widget build(BuildContext context) {
-    Widget item(Color c, String text) => Row(
-      mainAxisSize: MainAxisSize.min,
-      spacing: 6,
-      children: [
-        Container(
-          width: 10,
-          height: 10,
-          decoration: BoxDecoration(color: c, shape: BoxShape.circle),
-        ),
-        Text(text, style: const TextStyle(fontSize: 12)),
-      ],
-    );
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: PulseColors.surface.withValues(alpha: 0.85),
-        borderRadius: BorderRadius.circular(PulseRadius.sm),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          spacing: 12,
-          children: [
-            item(PulseColors.pulseGreen, l10n.legendReady),
-            item(PulseColors.warning, l10n.legendFix),
-          ],
-        ),
       ),
     );
   }

@@ -1452,6 +1452,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pl@ntNet blocked this web address. Add it under Authorised domains at my.plantnet.org, then try again.'**
   String get identifyDomainNotAllowed;
+
+  /// No description provided for @mapGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get mapGroup;
+
+  /// No description provided for @baseMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Base map'**
+  String get baseMap;
+
+  /// No description provided for @chooseBaseMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose base map'**
+  String get chooseBaseMap;
+
+  /// No description provided for @baseMapOsm.
+  ///
+  /// In en, this message translates to:
+  /// **'OpenStreetMap'**
+  String get baseMapOsm;
+
+  /// No description provided for @baseMapMapboxStreets.
+  ///
+  /// In en, this message translates to:
+  /// **'Mapbox Streets'**
+  String get baseMapMapboxStreets;
+
+  /// No description provided for @baseMapMapboxSatellite.
+  ///
+  /// In en, this message translates to:
+  /// **'Mapbox Satellite'**
+  String get baseMapMapboxSatellite;
+
+  /// No description provided for @baseMapGoogleRoadmap.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Maps'**
+  String get baseMapGoogleRoadmap;
+
+  /// No description provided for @baseMapGoogleSatellite.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Satellite'**
+  String get baseMapGoogleSatellite;
+
+  /// No description provided for @baseMapOfflineGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline grid'**
+  String get baseMapOfflineGrid;
+
+  /// No description provided for @baseMapNeedsMapboxToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a Mapbox access token in this build'**
+  String get baseMapNeedsMapboxToken;
+
+  /// No description provided for @baseMapNeedsGoogleKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a Google Maps key in this build'**
+  String get baseMapNeedsGoogleKey;
+
+  /// No description provided for @baseMapNeedsSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs signal'**
+  String get baseMapNeedsSignal;
+
+  /// No description provided for @baseMapNoSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'Works with no signal'**
+  String get baseMapNoSignal;
+
+  /// No description provided for @mapUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{map} couldn\'t load ({code}). Showing the offline grid.'**
+  String mapUnavailable(String map, String code);
 }
 
 class _AppLocalizationsDelegate

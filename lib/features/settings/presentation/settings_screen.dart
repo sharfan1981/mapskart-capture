@@ -8,6 +8,9 @@ import 'package:mapskart_capture/core/routes.dart';
 import 'package:mapskart_capture/core/theme/pulse_tokens.dart';
 import 'package:mapskart_capture/core/widgets/show_message.dart';
 import 'package:mapskart_capture/features/auth/data/auth_service.dart';
+import 'package:mapskart_capture/features/map/data/map_keys.dart';
+import 'package:mapskart_capture/features/map/domain/base_map.dart';
+import 'package:mapskart_capture/features/map/widgets/base_map_labels.dart';
 import 'package:mapskart_capture/features/settings/data/app_settings.dart';
 import 'package:mapskart_capture/features/settings/data/settings_repository.dart';
 import 'package:mapskart_capture/features/settings/presentation/settings_widgets.dart';
@@ -98,6 +101,7 @@ class SettingsScreen extends ConsumerWidget {
                     ],
                   ),
                   _FieldDefaults(settings: s),
+                  const _MapSettings(),
                   SettingsGroup(
                     title: l10n.qualityChecks,
                     children: [
@@ -169,6 +173,34 @@ class _FieldDefaults extends ConsumerWidget {
           labelOf: (v) => l10n.accuracyValue(formatWhole(v)),
           onChanged: (v) =>
               notifier.update((x) => x.copyWith(requiredGpsAccuracyMeters: v)),
+        ),
+      ],
+    );
+  }
+}
+
+class _MapSettings extends ConsumerWidget {
+  const _MapSettings();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final keys = ref.watch(mapKeysProvider);
+    final current = ref.watch(settingsProvider.select((s) => s.baseMap));
+    return SettingsGroup(
+      title: l10n.mapGroup,
+      children: [
+        ChoiceRow<BaseMap>(
+          label: l10n.baseMap,
+          value: keys.supports(current) ? current : BaseMap.osm,
+          options: [
+            for (final m in BaseMap.values)
+              if (keys.supports(m)) m,
+          ],
+          labelOf: l10n.baseMapLabel,
+          onChanged: (m) => ref
+              .read(settingsProvider.notifier)
+              .update((x) => x.copyWith(baseMap: m)),
         ),
       ],
     );

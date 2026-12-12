@@ -48,6 +48,24 @@ dart analyze --fatal-infos
 flutter test
 ```
 
+### Base maps
+
+The tree map can draw on **OpenStreetMap** (default, no key), **Mapbox**
+Streets / Satellite, **Google Maps** / Satellite, or an **offline grid**
+(no signal needed). Pick one with the layers button on the map, or under
+Settings → Map. Maps without a key in the build are shown but disabled.
+
+Add keys to `config/secrets.json` (and as repo secrets for the web site):
+
+| Key | Where to get it | Lock it down |
+|---|---|---|
+| `MAPBOX_ACCESS_TOKEN` | account.mapbox.com → Tokens (public `pk.` token) | URL restrictions: your site + `http://localhost:8090` |
+| `GOOGLE_MAPS_API_KEY` | Google Cloud console: enable **Map Tiles API**, create a key (billing account required) | Application restriction: websites/Android/iOS; API restriction: Map Tiles API only |
+
+Tiles need signal. OpenStreetMap's servers are run by volunteers: fine for
+a field team, but heavy use should move to a paid provider
+(https://operations.osmfoundation.org/policies/tiles/).
+
 ## Layout
 
 ```
@@ -79,5 +97,5 @@ lib/
 | Sync | `UnconfiguredSyncService` reports "no server"; records stay queued | Implement `SyncService.push` |
 | Storage | JSON in `shared_preferences`; photos as files (in memory on web) | Move to Drift/SQLite for large projects |
 | Species ID | Pl@ntNet API (key from `config/secrets.json`); offline list of 24 Malaysian urban trees as fallback | Extend `species_catalog.dart` or load a project list |
-| Map | Offline schematic plot (pins fitted to tree GPS), no base map | Add offline map tiles if needed |
+| Map | OSM / Mapbox / Google tiles (online) or offline grid | Download tiles for offline areas if crews work without signal |
 | Tree numbers | `T-00001…` per device | Server-assigned IDs to avoid clashes between collectors |

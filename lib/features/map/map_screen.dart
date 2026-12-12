@@ -5,8 +5,9 @@ import 'package:mapskart_capture/core/routes.dart';
 import 'package:mapskart_capture/core/theme/pulse_tokens.dart';
 import 'package:mapskart_capture/features/auth/data/auth_service.dart';
 import 'package:mapskart_capture/features/home/home_summary.dart';
+import 'package:mapskart_capture/features/map/widgets/base_map_sheet.dart';
+import 'package:mapskart_capture/features/map/widgets/map_canvas.dart';
 import 'package:mapskart_capture/features/map/widgets/map_filters.dart';
-import 'package:mapskart_capture/features/map/widgets/tree_pin_map.dart';
 import 'package:mapskart_capture/features/map/widgets/tree_sheet.dart';
 import 'package:mapskart_capture/features/trees/domain/tree_status.dart';
 import 'package:material_ui/material_ui.dart';
@@ -73,7 +74,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                         style: const TextStyle(color: PulseColors.inkMuted),
                       ),
                     )
-                  : TreePinMap(
+                  : MapCanvas(
                       views: shown,
                       selectedId: selected?.record.id,
                       onSelect: (id) => setState(() => _selectedId = id),
@@ -125,6 +126,11 @@ class _Header extends StatelessWidget {
               ),
             ],
           ),
+        ),
+        IconButton(
+          tooltip: context.l10n.chooseBaseMap,
+          onPressed: () => showBaseMapSheet(context),
+          icon: const Icon(Icons.layers_outlined),
         ),
       ],
     );

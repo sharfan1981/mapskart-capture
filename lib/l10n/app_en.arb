@@ -547,5 +547,29 @@
   },
   "identifyQuota": "Today's Pl@ntNet photo ID limit is used up. Search the offline list instead.",
   "identifyBadKey": "The Pl@ntNet API key was rejected. Check it at my.plantnet.org, then search the offline list for now.",
-  "identifyDomainNotAllowed": "Pl@ntNet blocked this web address. Add it under Authorised domains at my.plantnet.org, then try again."
+  "identifyDomainNotAllowed": "Pl@ntNet blocked this web address. Add it under Authorised domains at my.plantnet.org, then try again.",
+  "mapGroup": "Map",
+  "baseMap": "Base map",
+  "chooseBaseMap": "Choose base map",
+  "baseMapOsm": "OpenStreetMap",
+  "baseMapMapboxStreets": "Mapbox Streets",
+  "baseMapMapboxSatellite": "Mapbox Satellite",
+  "baseMapGoogleRoadmap": "Google Maps",
+  "baseMapGoogleSatellite": "Google Satellite",
+  "baseMapOfflineGrid": "Offline grid",
+  "baseMapNeedsMapboxToken": "Needs a Mapbox access token in this build",
+  "baseMapNeedsGoogleKey": "Needs a Google Maps key in this build",
+  "baseMapNeedsSignal": "Needs signal",
+  "baseMapNoSignal": "Works with no signal",
+  "mapUnavailable": "{map} couldn't load ({code}). Showing the offline grid.",
+  "@mapUnavailable": {
+    "placeholders": {
+      "map": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  }
 }

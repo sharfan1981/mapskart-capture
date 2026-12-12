@@ -815,4 +815,49 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get identifyDomainNotAllowed =>
       'Pl@ntNet blocked this web address. Add it under Authorised domains at my.plantnet.org, then try again.';
+
+  @override
+  String get mapGroup => 'Map';
+
+  @override
+  String get baseMap => 'Base map';
+
+  @override
+  String get chooseBaseMap => 'Choose base map';
+
+  @override
+  String get baseMapOsm => 'OpenStreetMap';
+
+  @override
+  String get baseMapMapboxStreets => 'Mapbox Streets';
+
+  @override
+  String get baseMapMapboxSatellite => 'Mapbox Satellite';
+
+  @override
+  String get baseMapGoogleRoadmap => 'Google Maps';
+
+  @override
+  String get baseMapGoogleSatellite => 'Google Satellite';
+
+  @override
+  String get baseMapOfflineGrid => 'Offline grid';
+
+  @override
+  String get baseMapNeedsMapboxToken =>
+      'Needs a Mapbox access token in this build';
+
+  @override
+  String get baseMapNeedsGoogleKey => 'Needs a Google Maps key in this build';
+
+  @override
+  String get baseMapNeedsSignal => 'Needs signal';
+
+  @override
+  String get baseMapNoSignal => 'Works with no signal';
+
+  @override
+  String mapUnavailable(String map, String code) {
+    return '$map couldn\'t load ($code). Showing the offline grid.';
+  }
 }
