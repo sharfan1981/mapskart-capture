@@ -1434,6 +1434,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'e.g. {value}'**
   String exampleValue(String value);
+
+  /// No description provided for @identifyQuota.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Pl@ntNet photo ID limit is used up. Search the offline list instead.'**
+  String get identifyQuota;
+
+  /// No description provided for @identifyBadKey.
+  ///
+  /// In en, this message translates to:
+  /// **'The Pl@ntNet API key was rejected. Check it at my.plantnet.org, then search the offline list for now.'**
+  String get identifyBadKey;
+
+  /// No description provided for @identifyDomainNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Pl@ntNet blocked this web address. Add it under Authorised domains at my.plantnet.org, then try again.'**
+  String get identifyDomainNotAllowed;
 }
 
 class _AppLocalizationsDelegate

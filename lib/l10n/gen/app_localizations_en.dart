@@ -803,4 +803,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String exampleValue(String value) {
     return 'e.g. $value';
   }
+
+  @override
+  String get identifyQuota =>
+      'Today\'s Pl@ntNet photo ID limit is used up. Search the offline list instead.';
+
+  @override
+  String get identifyBadKey =>
+      'The Pl@ntNet API key was rejected. Check it at my.plantnet.org, then search the offline list for now.';
+
+  @override
+  String get identifyDomainNotAllowed =>
+      'Pl@ntNet blocked this web address. Add it under Authorised domains at my.plantnet.org, then try again.';
 }

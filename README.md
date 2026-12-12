@@ -14,8 +14,29 @@ Flutter SDK is in `~/development/flutter` (add `~/development/flutter/bin` to PA
 flutter pub get
 flutter run -d chrome                       # web, for a quick look
 flutter run                                 # phone / simulator (needs Xcode or Android SDK)
-flutter run --dart-define=PLANTNET_API_KEY=your-key   # enables leaf-photo species ID
 ```
+
+### Pl@ntNet species ID
+
+Leaf-photo identification uses the [Pl@ntNet API](https://my.plantnet.org)
+(Malesia flora by default; 500 free identifications a day).
+
+1. Copy `config/secrets.example.json` to `config/secrets.json` and put your key
+   in it. That file is git-ignored — never commit the key.
+2. Run or build with it:
+
+```bash
+flutter run --dart-define-from-file=config/secrets.json
+flutter build apk --dart-define-from-file=config/secrets.json
+```
+
+Optional: add `"PLANTNET_PROJECT": "all"` to the file for world flora.
+
+- **Phones** work straight away.
+- **Web builds** are blocked by Pl@ntNet until the site's domain (e.g.
+  `localhost`) is added under *Authorised domains* at my.plantnet.org. Note the
+  key is readable inside any web build, so restrict it to your domains before
+  publishing one.
 
 Checks (the PR gate):
 
@@ -55,6 +76,6 @@ lib/
 | Sign-in | `StubAuthService` accepts any non-empty ID/password | Implement `AuthService` against the Mapskart API |
 | Sync | `UnconfiguredSyncService` reports "no server"; records stay queued | Implement `SyncService.push` |
 | Storage | JSON in `shared_preferences`; photos as files (in memory on web) | Move to Drift/SQLite for large projects |
-| Species ID | Pl@ntNet API when `PLANTNET_API_KEY` is set; offline list of 24 Malaysian urban trees otherwise | Extend `species_catalog.dart` or load a project list |
+| Species ID | Pl@ntNet API (key from `config/secrets.json`); offline list of 24 Malaysian urban trees as fallback | Extend `species_catalog.dart` or load a project list |
 | Map | Offline schematic plot (pins fitted to tree GPS), no base map | Add offline map tiles if needed |
 | Tree numbers | `T-00001…` per device | Server-assigned IDs to avoid clashes between collectors |

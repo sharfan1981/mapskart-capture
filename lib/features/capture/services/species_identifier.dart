@@ -29,12 +29,25 @@ abstract interface class SpeciesIdentifier {
   );
 }
 
-/// Pl@ntNet identification API. Needs a key, passed at build time with
-/// `--dart-define=PLANTNET_API_KEY=...`; needs signal.
+/// Pl@ntNet identification API (https://my.plantnet.org). Needs signal and
+/// a key, passed at build time from `config/secrets.json` with
+/// `--dart-define-from-file=config/secrets.json`.
 class PlantNetIdentifier implements SpeciesIdentifier {
-  PlantNetIdentifier(this._apiKey, [http.Client? client])
-    : _client = client ?? http.Client();
+  PlantNetIdentifier(
+    this._apiKey, {
+    this.project = const String.fromEnvironment(
+      'PLANTNET_PROJECT',
+      defaultValue: defaultProject,
+    ),
+    http.Client? client,
+  }) : _client = client ?? http.Client();
+
+  /// Malesia flora (Malaysia, Indonesia, Philippines…). Override with
+  /// `PLANTNET_PROJECT`, e.g. `all` for the whole world.
+  static const defaultProject = 'k-malesia';
+
   final String _apiKey;
+  final String project;
   final http.Client _client;
 
   @override
@@ -42,7 +55,7 @@ class PlantNetIdentifier implements SpeciesIdentifier {
     Uint8List jpeg,
   ) async {
     if (_apiKey.isEmpty) return const Err(IdentifyFailure('not_configured'));
-    final uri = Uri.https('my-api.plantnet.org', '/v2/identify/all', {
+    final uri = Uri.https('my-api.plantnet.org', '/v2/identify/$project', {
       'api-key': _apiKey,
       'lang': 'en',
       'nb-results': '3',
@@ -56,11 +69,17 @@ class PlantNetIdentifier implements SpeciesIdentifier {
       final response = await http.Response.fromStream(
         await _client.send(request).timeout(const Duration(seconds: 30)),
       );
-      if (response.statusCode == 404) return const Ok([]);
-      if (response.statusCode != 200) {
-        return Err(IdentifyFailure('http_${response.statusCode}'));
-      }
-      return Ok(_parse(response.body));
+      return switch (response.statusCode) {
+        200 => Ok(_parse(response.body)),
+        404 => const Ok([]), // Pl@ntNet: "Species not found"
+        401 => const Err(IdentifyFailure('bad_key')),
+        // Web only: this site's domain isn't on the key's authorised list.
+        403 => const Err(IdentifyFailure('domain_not_allowed')),
+        429 => const Err(IdentifyFailure('quota')),
+        final code => Err(IdentifyFailure('http_$code')),
+      };
+    } on FormatException catch (e) {
+      return Err(IdentifyFailure('bad_response', cause: e));
     } on Exception catch (e) {
       return Err(IdentifyFailure('offline', cause: e));
     }

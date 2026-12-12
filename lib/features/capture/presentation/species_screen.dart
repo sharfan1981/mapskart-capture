@@ -80,6 +80,9 @@ class _IdError extends StatelessWidget {
     final text = switch (code) {
       'not_configured' => l10n.identifyNotConfigured,
       'offline' => l10n.identifyOffline,
+      'quota' => l10n.identifyQuota,
+      'bad_key' => l10n.identifyBadKey,
+      'domain_not_allowed' => l10n.identifyDomainNotAllowed,
       'camera' => l10n.cameraFailed,
       _ => l10n.identifyFailed(code),
     };
