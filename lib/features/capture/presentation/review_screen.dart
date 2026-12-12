@@ -1,0 +1,126 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mapskart_capture/core/l10n.dart';
+import 'package:mapskart_capture/core/routes.dart';
+import 'package:mapskart_capture/core/theme/pulse_tokens.dart';
+import 'package:mapskart_capture/core/widgets/pulse_buttons.dart';
+import 'package:mapskart_capture/features/capture/presentation/capture_notifier.dart';
+import 'package:mapskart_capture/features/capture/presentation/widgets/capture_scaffold.dart';
+import 'package:mapskart_capture/features/capture/presentation/widgets/qc_list.dart';
+import 'package:mapskart_capture/features/capture/presentation/widgets/review_summary.dart';
+import 'package:mapskart_capture/features/trees/domain/qc.dart';
+import 'package:mapskart_capture/features/trees/presentation/tree_labels.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Step to fix each kind of failed check.
+String routeForCheck(QcCheck check) => switch (check) {
+  PhotosCheck() || GpsCheck() => Routes.capturePhoto,
+  MeasureCheck() || ProportionCheck() => Routes.captureMeasure,
+  SpeciesCheck() => Routes.captureSpecies,
+  ConditionCheck() => Routes.captureCondition,
+};
+
+/// Step 5: on-site QC and save.
+class ReviewScreen extends ConsumerStatefulWidget {
+  const ReviewScreen({super.key});
+
+  @override
+  ConsumerState<ReviewScreen> createState() => _ReviewScreenState();
+}
+
+class _ReviewScreenState extends ConsumerState<ReviewScreen> {
+  bool _saving = false;
+
+  Future<void> _save({required bool asDraft}) async {
+    final notifier = ref.read(captureProvider.notifier);
+    final tag = ref.read(captureProvider)?.tag ?? '';
+    setState(() => _saving = true);
+    final outcome = await notifier.save(asDraft: asDraft);
+    if (!mounted) return;
+    setState(() => _saving = false);
+    final l10n = context.l10n;
+    switch (outcome) {
+      case SaveOutcome.blocked:
+        showMessage(context, l10n.saveBlocked);
+      case SaveOutcome.failed:
+        showMessage(context, l10n.saveFailed);
+      case SaveOutcome.saved when asDraft:
+        showMessage(context, l10n.draftSaved);
+        notifier.close();
+        context.go(Routes.home);
+      case SaveOutcome.saved:
+        showMessage(context, l10n.treeSaved(tag));
+        notifier.startNew();
+        context.go(Routes.capturePhoto);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final checks = ref.watch(captureChecksProvider);
+    final firstFailure = checks.failures.firstOrNull;
+    return CaptureScaffold(
+      step: 5,
+      stepName: l10n.stepReview,
+      backRoute: Routes.captureCondition,
+      footer: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 10,
+        children: [
+          if (firstFailure != null)
+            _FixBar(
+              message: l10n.qcMessage(firstFailure),
+              onFix: () => context.go(routeForCheck(firstFailure)),
+            ),
+          SecondaryButton(
+            label: l10n.saveDraft,
+            onPressed: _saving ? null : () => _save(asDraft: true),
+          ),
+          PrimaryButton(
+            label: l10n.saveAndNext,
+            busy: _saving,
+            onPressed: () => _save(asDraft: false),
+          ),
+        ],
+      ),
+      children: [
+        const ReviewSummary(),
+        Text(
+          l10n.onSiteChecks,
+          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+        ),
+        QcList(checks: checks),
+      ],
+    );
+  }
+}
+
+class _FixBar extends StatelessWidget {
+  const _FixBar({required this.message, required this.onFix});
+  final String message;
+  final VoidCallback onFix;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 4, 4, 4),
+      decoration: BoxDecoration(
+        color: PulseColors.surfaceRaised,
+        border: Border.all(color: PulseColors.danger),
+        borderRadius: BorderRadius.circular(PulseRadius.md),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              message,
+              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+            ),
+          ),
+          TextButton(onPressed: onFix, child: Text(context.l10n.fix)),
+        ],
+      ),
+    );
+  }
+}

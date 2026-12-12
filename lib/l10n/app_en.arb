@@ -1,0 +1,548 @@
+{
+  "@@locale": "en",
+  "appName": "Mapskart Capture",
+  "appSubtitle": "Tree Inventory · Field app",
+  "treeInventory": "Tree Inventory",
+  "back": "Back",
+  "cancel": "Cancel",
+  "save": "Save",
+  "dash": "—",
+  "fix": "Fix",
+  "signInStaffIdLabel": "Staff ID or email",
+  "signInStaffIdHint": "e.g. name@mapskart.com",
+  "signInPasswordLabel": "Password",
+  "signInPasswordHint": "Enter password",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "keepSignedIn": "Keep me signed in",
+  "forgotPassword": "Forgot password?",
+  "forgotPasswordInfo": "Ask your project manager to reset your password.",
+  "signInButton": "Sign in",
+  "signInOfflineNote": "Sign in once with signal. After that the app works offline in the field and syncs when you're back online.",
+  "needAccount": "Need an account? Ask your project manager.",
+  "companyVersion": "Mapskart Technology Sdn. Bhd. · v1.0",
+  "signInMissing": "Enter your staff ID and password.",
+  "signInFailed": "Couldn't sign in. Check your details and try again.",
+  "settings": "Settings",
+  "toSync": "{count, plural, =1{1 to sync} other{{count} to sync}}",
+  "@toSync": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "allSynced": "All synced",
+  "project": "Project",
+  "treesToday": "Trees today",
+  "passedQc": "Passed QC",
+  "needFix": "Need a fix",
+  "dailyProgress": "{done} of {target} daily target",
+  "@dailyProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "recentTrees": "Recent trees",
+  "viewMap": "View map",
+  "newTree": "New tree",
+  "noTreesYet": "No trees yet today. Tap New tree to start.",
+  "statusReady": "Ready",
+  "statusFix": "Fix",
+  "statusDraft": "Draft",
+  "heightShort": "H {value} m",
+  "@heightShort": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "dbhShort": "DBH {value} cm",
+  "@dbhShort": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "speciesNotSet": "Species not set",
+  "treeTitleNew": "New tree · {tag}",
+  "@treeTitleNew": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "treeTitle": "Tree · {tag}",
+  "@treeTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "stepOf": "Step {step} of 5 · {name}",
+  "@stepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stepPhoto": "Photo & location",
+  "stepMeasure": "Measurements",
+  "stepSpecies": "Genus & species",
+  "stepCondition": "Condition & risk",
+  "stepReview": "Check & save",
+  "photoFullTree": "Full tree",
+  "photoTrunk": "Trunk",
+  "photoCanopy": "Canopy",
+  "photoTag": "Tag",
+  "photoNeed": "Need",
+  "photoOptional": "Optional",
+  "takePhotoOf": "Take {kind} photo",
+  "@takePhotoOf": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "capturePrompt": "Take the {kind} photo",
+  "@capturePrompt": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "allPhotosTaken": "All photos taken",
+  "noPhotoYet": "No photo yet",
+  "cameraFailed": "Camera isn't available. Check the camera permission.",
+  "gpsLocation": "GPS location",
+  "gpsFromDevice": "GPS fix",
+  "gpsTypedIn": "Typed in",
+  "gpsAccuracy": "Accuracy ±{meters} m (needs ±{required} m)",
+  "@gpsAccuracy": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      },
+      "required": {
+        "type": "String"
+      }
+    }
+  },
+  "gpsAccuracyUnknown": "Accuracy unknown · take a GPS fix (needs ±{required} m)",
+  "@gpsAccuracyUnknown": {
+    "placeholders": {
+      "required": {
+        "type": "String"
+      }
+    }
+  },
+  "gpsNone": "No location yet",
+  "takeGpsFix": "Take GPS fix",
+  "takingGpsFix": "Getting GPS fix…",
+  "typeCoordinates": "Type in",
+  "gpsServiceDisabled": "Location is turned off. Turn it on and try again.",
+  "gpsPermissionDenied": "Location permission denied. Allow it in the phone's settings.",
+  "gpsNoFix": "Couldn't get a GPS fix. Move to open sky and try again.",
+  "typeCoordsTitle": "Type in coordinates",
+  "latitude": "Latitude",
+  "longitude": "Longitude",
+  "invalidCoordinates": "Enter latitude −90 to 90 and longitude −180 to 180.",
+  "nextMeasurements": "Next: measurements",
+  "treeHeight": "Tree height",
+  "heightMethod": "Height method",
+  "methodClinometer": "Clinometer",
+  "methodLaser": "Laser",
+  "methodManual": "Manual",
+  "distanceM": "Distance (m)",
+  "angleTop": "Angle to top (°)",
+  "angleBase": "Angle to base (°)",
+  "readFromPhone": "Read angle from phone for {point}",
+  "@readFromPhone": {
+    "placeholders": {
+      "point": {
+        "type": "String"
+      }
+    }
+  },
+  "targetTop": "top",
+  "targetBase": "base",
+  "clinometerHelp": "Enter your distance from the trunk, then point the phone at the top and at the base.",
+  "laserHeightLabel": "Height from laser (m)",
+  "manualHeightLabel": "Height (m)",
+  "needed": "Needed",
+  "canopySpread": "Canopy spread",
+  "canopyNs": "North–South (m)",
+  "canopyEw": "East–West (m)",
+  "dbhAt": "DBH at {height} m",
+  "@dbhAt": {
+    "placeholders": {
+      "height": {
+        "type": "String"
+      }
+    }
+  },
+  "girthLabel": "Girth (cm)",
+  "girthHelp": "Wrap a tape round the trunk at {height} m.",
+  "@girthHelp": {
+    "placeholders": {
+      "height": {
+        "type": "String"
+      }
+    }
+  },
+  "multiStem": "Multi-stem",
+  "valueM": "{value} m",
+  "@valueM": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "valueCm": "{value} cm",
+  "@valueCm": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "measureAllDone": "All measurements done",
+  "measureMissing": "Still to measure: {items}",
+  "@measureMissing": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "itemHeight": "height",
+  "itemCanopy": "canopy",
+  "itemDbh": "DBH",
+  "tiltUnavailable": "No tilt sensor reading. Type the angle instead.",
+  "nextSpecies": "Next: genus & species",
+  "identifyFromLeaf": "Identify from leaf photo",
+  "retakeLeaf": "Retake leaf photo & identify",
+  "identifying": "Identifying…",
+  "plantNetSuggestions": "Pl@ntNet suggestions",
+  "plantNetHint": "Tap the right one",
+  "searchSpecies": "Search species",
+  "searchSpeciesHint": "Or search scientific / local name",
+  "genus": "Genus",
+  "species": "Species",
+  "unconfirmedFlagged": "Unconfirmed · flagged for arborist",
+  "confirmedByCollector": "Confirmed by collector",
+  "plantNetCredit": "Species identification based on the Pl@ntNet recognition API",
+  "identifyNotConfigured": "Photo ID needs a Pl@ntNet API key. Search the offline list instead.",
+  "identifyOffline": "No signal for photo ID. Search the offline list instead.",
+  "identifyFailed": "Photo ID failed ({code}). Search the offline list instead.",
+  "@identifyFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "identifyNoMatch": "No match found. Try a clearer leaf photo, or search.",
+  "noSearchResults": "No match in the offline list",
+  "percent": "{value}%",
+  "@percent": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "nextCondition": "Next: condition & risk",
+  "overallHealth": "Overall health",
+  "healthGood": "Good",
+  "healthFair": "Fair",
+  "healthPoor": "Poor",
+  "defectsSeen": "Defects seen",
+  "tapAllThatApply": "· tap all that apply",
+  "defectLean": "Lean",
+  "defectCavity": "Cavity / decay",
+  "defectDead": "Dead branches",
+  "defectCracks": "Cracks / splits",
+  "defectRoots": "Root damage",
+  "defectFungi": "Fungi",
+  "defectPests": "Termites / pests",
+  "defectWires": "Touches wires",
+  "leanAngle": "Lean angle (°)",
+  "leanAngleHint": "Phone on trunk",
+  "readLeanFromPhone": "Read lean from phone held flat on the trunk",
+  "leansTowards": "Leans towards",
+  "leansTowardsHint": "e.g. road",
+  "riskRating": "Risk rating",
+  "riskLow": "Low",
+  "riskModerate": "Moderate",
+  "riskHigh": "High",
+  "riskNoteLow": "No urgent action.",
+  "riskNoteLowWires": "No urgent action. Overhead cable noted for the utility owner.",
+  "riskNoteModerate": "Schedule an inspection by an arborist.",
+  "riskNoteHigh": "Flag for urgent arborist inspection before the next survey round.",
+  "suggestTiltSensor": "Suggest a Pulse Tree Tilt sensor",
+  "nextReview": "Next: check & save",
+  "onSiteChecks": "On-site checks",
+  "heightLabel": "Height",
+  "canopyLabel": "Canopy",
+  "dbhLabel": "DBH",
+  "qcPhotosOk": "All required photos taken",
+  "qcPhotosMissing": "Photos missing: {kinds}",
+  "@qcPhotosMissing": {
+    "placeholders": {
+      "kinds": {
+        "type": "String"
+      }
+    }
+  },
+  "qcGpsGood": "GPS ±{meters} m",
+  "@qcGpsGood": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      }
+    }
+  },
+  "qcGpsTyped": "GPS typed in, accuracy unknown",
+  "qcGpsCoarse": "GPS ±{meters} m, needs ±{required} m",
+  "@qcGpsCoarse": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      },
+      "required": {
+        "type": "String"
+      }
+    }
+  },
+  "qcGpsMissing": "No location recorded",
+  "qcHeightOk": "Height {value} m · {method}",
+  "@qcHeightOk": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "qcCanopyOk": "Canopy {value} m average",
+  "@qcCanopyOk": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "qcDbhOk": "DBH {value} cm",
+  "@qcDbhOk": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "qcMissing": "{item} not measured",
+  "@qcMissing": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "qcOutOfRange": "{item} looks out of range",
+  "@qcOutOfRange": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "qcProportion": "DBH looks high for height",
+  "qcProportionConfirmed": "Unusual DBH and height re-measured",
+  "confirmDims": "I re-measured; the values are correct",
+  "qcSpeciesConfirmed": "Species confirmed",
+  "qcSpeciesUnconfirmed": "Species unconfirmed, flagged",
+  "qcSpeciesMissing": "Species not set",
+  "qcCondition": "Condition: {health} · risk {risk}",
+  "@qcCondition": {
+    "placeholders": {
+      "health": {
+        "type": "String"
+      },
+      "risk": {
+        "type": "String"
+      }
+    }
+  },
+  "qcConditionWires": "Condition: {health} · risk {risk} (wires noted)",
+  "@qcConditionWires": {
+    "placeholders": {
+      "health": {
+        "type": "String"
+      },
+      "risk": {
+        "type": "String"
+      }
+    }
+  },
+  "qcConditionMissing": "Overall health not set",
+  "saveDraft": "Save as draft · finish on site",
+  "saveAndNext": "Save and start next tree",
+  "saveBlocked": "Fix the failed checks to save. You can still save a draft.",
+  "treeSaved": "{tag} saved",
+  "@treeSaved": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "draftSaved": "Draft saved",
+  "saveFailed": "Couldn't save on this phone. Try again.",
+  "dataAndSync": "Data & sync",
+  "autoSync": "Auto-sync when online",
+  "wifiOnly": "Upload photos on Wi-Fi only",
+  "treesWaiting": "{count, plural, =0{No trees waiting} =1{1 tree waiting} other{{count} trees waiting}}",
+  "@treesWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncStatusPending": "Saved on this phone until synced",
+  "syncStatusClear": "Everything is synced",
+  "syncNow": "Sync now",
+  "syncNotConfigured": "No sync server is set up yet. Records stay safe on this phone.",
+  "syncDone": "{count, plural, =1{1 tree synced} other{{count} trees synced}}",
+  "@syncDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncFailed": "Sync failed ({code}). Records stay safe on this phone.",
+  "@syncFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldDefaults": "Field defaults",
+  "dbhMeasuredAt": "DBH measured at",
+  "requiredGpsAccuracy": "Required GPS accuracy",
+  "accuracyValue": "±{meters} m",
+  "@accuracyValue": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      }
+    }
+  },
+  "qualityChecks": "Quality checks",
+  "blockSave": "Block save until checks pass",
+  "draftsStillAllowed": "Drafts are still allowed",
+  "offlineSpeciesList": "Offline species list",
+  "speciesListInfo": "{count} species · updated {date}",
+  "@speciesListInfo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "update": "Update",
+  "speciesListBundled": "The species list ships with the app and updates with it.",
+  "signOut": "Sign out",
+  "versionLine": "Mapskart Capture v1.0 · Mapskart Technology Sdn. Bhd.",
+  "treeMap": "Tree map",
+  "filterAll": "All {count}",
+  "@filterAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filterReady": "Ready {count}",
+  "@filterReady": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filterFix": "Need a fix {count}",
+  "@filterFix": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "legendReady": "Ready",
+  "legendFix": "Needs a fix",
+  "openRecord": "Open record",
+  "newTreeHere": "New tree here",
+  "mapNoLocations": "No trees with a location yet.",
+  "mapSelectHint": "Tap a pin to see the tree",
+  "statusReadyLine": "Ready · passed checks",
+  "statusFixLine": "Fix · {reason}",
+  "@statusFixLine": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "statusDraftLine": "Draft · {reason}",
+  "@statusDraftLine": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "treePinLabel": "{tag}, {status}",
+  "@treePinLabel": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "exampleValue": "e.g. {value}",
+  "@exampleValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
+}

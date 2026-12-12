@@ -1,0 +1,60 @@
+# Mapskart Capture — Tree Inventory field app
+
+Flutter app built from the **Mapskart Capture** design canvas (9 screens):
+sign in → home → photo & GPS → height/canopy/DBH → genus & species →
+condition & risk → on-site QC & save, plus tree map and settings.
+Works offline; every record is checked on site before the collector leaves
+the tree.
+
+## Run
+
+Flutter SDK is in `~/development/flutter` (add `~/development/flutter/bin` to PATH).
+
+```bash
+flutter pub get
+flutter run -d chrome                       # web, for a quick look
+flutter run                                 # phone / simulator (needs Xcode or Android SDK)
+flutter run --dart-define=PLANTNET_API_KEY=your-key   # enables leaf-photo species ID
+```
+
+Checks (the PR gate):
+
+```bash
+dart format --set-exit-if-changed lib test
+dart analyze --fatal-infos
+flutter test
+```
+
+## Layout
+
+```
+lib/
+  core/          theme (Mapskart Pulse tokens), router, Result/Failure, Clock, shared widgets
+  l10n/          app_en.arb — every user-facing string
+  features/
+    auth/        Session + AuthService (STUB) + sign-in screen
+    trees/       domain (record, measurements, QC rules, species list) + repository
+    capture/     the 5 capture steps, CaptureNotifier, camera/GPS/tilt/Pl@ntNet services
+    home/ map/ settings/ sync/
+```
+
+- **Single write path:** every record write goes through `TreeRepository.put`
+  (persist first, then the stream re-emits).
+- **QC rules** live in `features/trees/domain/qc.dart`: required photos,
+  GPS accuracy vs. the project setting, plausible height/canopy/DBH ranges,
+  DBH-vs-height proportion (collector can confirm a re-measure), species
+  confirmed, health set. Fails block a full save when "Block save until checks
+  pass" is on; drafts are always allowed.
+- **Height:** clinometer (tangent method, angles typed or read from the phone's
+  accelerometer), laser, or manual. **DBH** = girth ÷ π.
+
+## Stubs and limits (v1)
+
+| Area | Today | To make it real |
+|---|---|---|
+| Sign-in | `StubAuthService` accepts any non-empty ID/password | Implement `AuthService` against the Mapskart API |
+| Sync | `UnconfiguredSyncService` reports "no server"; records stay queued | Implement `SyncService.push` |
+| Storage | JSON in `shared_preferences`; photos as files (in memory on web) | Move to Drift/SQLite for large projects |
+| Species ID | Pl@ntNet API when `PLANTNET_API_KEY` is set; offline list of 24 Malaysian urban trees otherwise | Extend `species_catalog.dart` or load a project list |
+| Map | Offline schematic plot (pins fitted to tree GPS), no base map | Add offline map tiles if needed |
+| Tree numbers | `T-00001…` per device | Server-assigned IDs to avoid clashes between collectors |

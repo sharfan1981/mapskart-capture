@@ -1,0 +1,227 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mapskart_capture/app.dart';
+import 'package:mapskart_capture/core/clock.dart';
+import 'package:mapskart_capture/core/providers.dart';
+import 'package:mapskart_capture/core/result.dart';
+import 'package:mapskart_capture/features/capture/services/camera_service.dart';
+import 'package:mapskart_capture/features/capture/services/location_service.dart';
+import 'package:mapskart_capture/features/capture/services/tilt_service.dart';
+import 'package:mapskart_capture/features/trees/data/photo_storage_memory.dart';
+import 'package:mapskart_capture/features/trees/data/tree_repository.dart';
+import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
+import 'package:mapskart_capture/features/trees/domain/tree_values.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../fixtures.dart';
+
+/// A 1×1 PNG, so Image.memory has something real to decode.
+final Uint8List _png = base64Decode(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwAD'
+  'hgGAWjR9awAAAABJRU5ErkJggg==',
+);
+
+class FakeCamera implements CameraService {
+  @override
+  Future<Result<Uint8List?, CameraFailure>> takePhoto() async => Ok(_png);
+}
+
+class FakeLocation implements LocationService {
+  @override
+  Future<Result<GpsFix, LocationFailure>> takeFix({
+    required double targetAccuracyMeters,
+    Duration timeout = Duration.zero,
+  }) async => const Ok(
+    GpsFix(
+      latitude: 2.83648,
+      longitude: 101.78966,
+      accuracyMeters: 3.4,
+      source: GpsSource.device,
+    ),
+  );
+}
+
+class FakeTilt implements TiltService {
+  @override
+  Future<Result<double, TiltFailure>> readElevationDegrees() async =>
+      const Ok(38);
+  @override
+  Future<Result<double, TiltFailure>> readTiltFromVerticalDegrees() async =>
+      const Ok(12);
+}
+
+Future<void> _tapText(WidgetTester tester, String text) async {
+  final finder = find.text(text);
+  await tester.ensureVisible(finder.last);
+  await tester.pumpAndSettle();
+  await tester.tap(finder.last);
+  await tester.pumpAndSettle();
+}
+
+Future<void> _enter(WidgetTester tester, String label, String value) async {
+  final field = find.descendant(
+    of: find
+        .ancestor(of: find.text(label), matching: find.byType(Column))
+        .first,
+    matching: find.byType(TextField),
+  );
+  await tester.ensureVisible(field);
+  await tester.enterText(field, value);
+  await tester.pump();
+}
+
+void main() {
+  testWidgets('sign in, capture a full tree, save it, see it on Home', (
+    tester,
+  ) async {
+    tester.view
+      ..physicalSize = const Size(390 * 3, 844 * 3)
+      ..devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          clockProvider.overrideWithValue(FixedClock()),
+          cameraServiceProvider.overrideWithValue(FakeCamera()),
+          locationServiceProvider.overrideWithValue(FakeLocation()),
+          tiltServiceProvider.overrideWithValue(FakeTilt()),
+          photoStorageProvider.overrideWithValue(MemoryPhotoStorage()),
+        ],
+        child: const MapskartCaptureApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // 0 · Sign in (stub accepts any credentials).
+    expect(find.text('Sign in'), findsWidgets);
+    await tester.enterText(find.byType(TextField).at(0), 'aina@mapskart.com');
+    await tester.enterText(find.byType(TextField).at(1), 'secret');
+    await _tapText(tester, 'Sign in');
+
+    // 1 · Home, empty.
+    expect(find.text('POC Nilai'), findsOneWidget);
+    expect(
+      find.text('No trees yet today. Tap New tree to start.'),
+      findsOneWidget,
+    );
+    await _tapText(tester, 'New tree');
+
+    // 2 · Photos and GPS.
+    expect(find.text('New tree · T-00001'), findsOneWidget);
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(find.byIcon(Icons.photo_camera_outlined));
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('All photos taken'), findsOneWidget);
+    await _tapText(tester, 'Take GPS fix');
+    expect(find.textContaining('Accuracy ±3.4 m'), findsOneWidget);
+    await _tapText(tester, 'Next: measurements');
+
+    // 3 · Measurements: clinometer with the tilt read for the top angle.
+    await _enter(tester, 'Distance (m)', '15');
+    final readTop = find.byTooltip('Read angle from phone for top');
+    await tester.ensureVisible(readTop);
+    await tester.pumpAndSettle();
+    await tester.tap(readTop);
+    await tester.pumpAndSettle();
+    await _enter(tester, 'Angle to base (°)', '-6');
+    await _enter(tester, 'North–South (m)', '11');
+    await _enter(tester, 'East–West (m)', '10.5');
+    await _enter(tester, 'Girth (cm)', '81');
+    await tester.pumpAndSettle();
+    expect(find.text('13.3 m'), findsOneWidget);
+    expect(find.text('25.8 cm'), findsOneWidget);
+    expect(find.text('All measurements done'), findsOneWidget);
+    await _tapText(tester, 'Next: genus & species');
+
+    // 4 · Species from the offline list, then confirm.
+    await tester.enterText(find.byType(TextField).first, 'angsana');
+    await tester.pumpAndSettle();
+    await _tapText(tester, 'Pterocarpus indicus');
+    expect(find.text('Pterocarpus'), findsOneWidget);
+    await _tapText(tester, 'Unconfirmed · flagged for arborist');
+    expect(find.text('Confirmed by collector'), findsOneWidget);
+    await _tapText(tester, 'Next: condition & risk');
+
+    // 5 · Condition.
+    await _tapText(tester, 'Good');
+    await _tapText(tester, 'Touches wires');
+    expect(
+      find.text(
+        'No urgent action. Overhead cable noted for the utility owner.',
+      ),
+      findsOneWidget,
+    );
+    await _tapText(tester, 'Next: check & save');
+
+    // 6 · Review: every check passes; save and start the next tree.
+    expect(find.text('All required photos taken'), findsOneWidget);
+    expect(find.text('Species confirmed'), findsOneWidget);
+    await _tapText(tester, 'Save and start next tree');
+    expect(find.text('T-00001 saved'), findsOneWidget);
+    expect(find.text('New tree · T-00002'), findsOneWidget);
+
+    // Back to Home: one ready tree waiting to sync.
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    expect(find.text('T-00001 · Pterocarpus indicus'), findsOneWidget);
+    expect(find.text('Ready'), findsOneWidget);
+    expect(find.text('1 to sync'), findsOneWidget);
+  });
+
+  testWidgets('saving is blocked while checks fail; a draft is allowed', (
+    tester,
+  ) async {
+    tester.view
+      ..physicalSize = const Size(390 * 3, 844 * 3)
+      ..devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({
+      'session.v1':
+          '{"staffId":"a","displayName":"a","role":"r","projectName":"P"}',
+    });
+    final prefs = await SharedPreferences.getInstance();
+    final container = ProviderContainer.test(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        clockProvider.overrideWithValue(FixedClock()),
+        photoStorageProvider.overrideWithValue(MemoryPhotoStorage()),
+      ],
+    );
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MapskartCaptureApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await _tapText(tester, 'New tree');
+    for (final next in [
+      'Next: measurements',
+      'Next: genus & species',
+      'Next: condition & risk',
+      'Next: check & save',
+    ]) {
+      await _tapText(tester, next);
+    }
+    await _tapText(tester, 'Save and start next tree');
+    expect(
+      find.text('Fix the failed checks to save. You can still save a draft.'),
+      findsOneWidget,
+    );
+    await _tapText(tester, 'Save as draft · finish on site');
+    expect(find.text('Draft'), findsOneWidget);
+    expect(
+      container.read(treeRepositoryProvider).all.single.status,
+      RecordStatus.draft,
+    );
+  });
+}
