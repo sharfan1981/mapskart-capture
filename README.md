@@ -34,9 +34,11 @@ Optional: add `"PLANTNET_PROJECT": "all"` to the file for world flora.
 
 - **Phones** work straight away.
 - **Web builds** are blocked by Pl@ntNet until the site's domain (e.g.
-  `localhost`) is added under *Authorised domains* at my.plantnet.org. Note the
-  key is readable inside any web build, so restrict it to your domains before
-  publishing one.
+  `localhost`, `sharfan1981.github.io`) is added under *Authorised domains* at
+  my.plantnet.org. The key is readable inside any web build, so keep it
+  restricted to your domains.
+- **The live site** gets the key from the `PLANTNET_API_KEY` repository secret
+  (Settings → Secrets and variables → Actions).
 
 Checks (the PR gate):
 

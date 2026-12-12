@@ -1,7 +1,8 @@
 # Builds the Flutter web app and publishes it to GitHub Pages on every push
-# to main. The Pl@ntNet key is deliberately NOT included in the web build:
-# anything in a web bundle is public. The site falls back to the offline
-# species search.
+# to main. The Pl@ntNet key comes from the PLANTNET_API_KEY repository
+# secret. Anything in a web bundle is readable by visitors, so the key must
+# be restricted to sharfan1981.github.io under Authorised domains at
+# my.plantnet.org. Without the secret the site uses the offline species list.
 name: Deploy web
 
 on:
@@ -32,7 +33,13 @@ jobs:
       - run: dart format --set-exit-if-changed lib test
       - run: dart analyze --fatal-infos
       - run: flutter test
-      - run: flutter build web --release --base-href "/${{ github.event.repository.name }}/"
+      - name: flutter build web
+        env:
+          PLANTNET_API_KEY: ${{ secrets.PLANTNET_API_KEY }}
+          BASE_HREF: /${{ github.event.repository.name }}/
+        run: >-
+          flutter build web --release --base-href "$BASE_HREF"
+          --dart-define=PLANTNET_API_KEY="$PLANTNET_API_KEY"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/web
