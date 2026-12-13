@@ -39,6 +39,7 @@ double? heightMeters(HeightReading reading) => switch (reading.method) {
   ),
   HeightMethod.laser || HeightMethod.manual =>
     (reading.manualMeters ?? 0) > 0 ? reading.manualMeters : null,
+  HeightMethod.photo => null,
 };
 
 /// Diameter at breast height from girth (circumference), both in cm.
@@ -60,6 +61,43 @@ double cameraElevationDegrees(double y, double z) => _deg(math.atan2(-z, y));
 /// accelerometer sample. Used with the phone held flat against the trunk.
 double tiltFromVerticalDegrees(double x, double y, double z) =>
     _deg(math.atan2(math.sqrt(x * x + z * z), y.abs()));
+
+/// Shortest reference, in image pixels, that gives a usable scale.
+const minReferencePixels = 20.0;
+
+/// Metres per image pixel from a marked reference, or null when the
+/// reference is too short, its length isn't positive, or the size is unknown.
+double? metersPerPixel(PhotoScale s) {
+  if (s.meters <= 0 || s.imageWidth <= 0 || s.imageHeight <= 0) return null;
+  final px = _pixelDistance(s.a, s.b, s.imageWidth, s.imageHeight);
+  return px < minReferencePixels ? null : s.meters / px;
+}
+
+/// Real length between a photo measurement's two lines along [axis]:
+/// vertical for height, horizontal for DBH and canopy.
+double? photoLengthMeters(PhotoMeasure m, MeasureAxis axis) {
+  final mpp = metersPerPixel(m.scale);
+  if (mpp == null) return null;
+  final px = switch (axis) {
+    MeasureAxis.vertical => (m.a.y - m.b.y).abs() * m.scale.imageHeight,
+    MeasureAxis.horizontal => (m.a.x - m.b.x).abs() * m.scale.imageWidth,
+  };
+  return px > 0 ? px * mpp : null;
+}
+
+/// Normalised y of breast height, [dbhHeightMeters] above the reference's
+/// lower end (assumed to stand on the ground).
+double? breastHeightGuideY(PhotoScale s, double dbhHeightMeters) {
+  final mpp = metersPerPixel(s);
+  if (mpp == null) return null;
+  return math.max(s.a.y, s.b.y) - dbhHeightMeters / mpp / s.imageHeight;
+}
+
+double _pixelDistance(ImagePoint a, ImagePoint b, int w, int h) {
+  final dx = (a.x - b.x) * w;
+  final dy = (a.y - b.y) * h;
+  return math.sqrt(dx * dx + dy * dy);
+}
 
 /// Risk from health and defects, using the scoring in the design.
 RiskLevel riskFor(Health? health, Set<Defect> defects) {

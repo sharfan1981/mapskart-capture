@@ -583,6 +583,12 @@ abstract class AppLocalizations {
   /// **'Manual'**
   String get methodManual;
 
+  /// No description provided for @methodPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get methodPhoto;
+
   /// No description provided for @distanceM.
   ///
   /// In en, this message translates to:

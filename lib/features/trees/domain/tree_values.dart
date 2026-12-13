@@ -1,4 +1,5 @@
 import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
+import 'package:meta/meta.dart';
 
 /// A location fix. [accuracyMeters] is null when typed in by hand.
 class GpsFix {
@@ -125,6 +126,125 @@ class SpeciesChoice {
     'confirmed': confirmed,
     'src': source.name,
   };
+}
+
+/// A point on a photo in normalised image coordinates: (0, 0) is the
+/// top-left corner, (1, 1) the bottom-right.
+@immutable
+class ImagePoint {
+  const ImagePoint(this.x, this.y);
+
+  factory ImagePoint.fromJson(Object? json) {
+    final list = json! as List<Object?>;
+    return ImagePoint(
+      (list[0]! as num).toDouble(),
+      (list[1]! as num).toDouble(),
+    );
+  }
+
+  final double x;
+  final double y;
+
+  List<double> toJson() => [x, y];
+
+  @override
+  bool operator ==(Object other) =>
+      other is ImagePoint && other.x == x && other.y == y;
+
+  @override
+  int get hashCode => Object.hash(x, y);
+
+  @override
+  String toString() => 'ImagePoint($x, $y)';
+}
+
+/// A reference of known length marked on a photo: what turns pixels into
+/// metres. [imageWidth] and [imageHeight] are the photo's pixel size.
+@immutable
+class PhotoScale {
+  const PhotoScale({
+    required this.a,
+    required this.b,
+    required this.meters,
+    required this.imageWidth,
+    required this.imageHeight,
+  });
+
+  factory PhotoScale.fromJson(Map<String, Object?> json) => PhotoScale(
+    a: ImagePoint.fromJson(json['a']),
+    b: ImagePoint.fromJson(json['b']),
+    meters: (json['m']! as num).toDouble(),
+    imageWidth: json['w']! as int,
+    imageHeight: json['h']! as int,
+  );
+
+  final ImagePoint a;
+  final ImagePoint b;
+  final double meters;
+  final int imageWidth;
+  final int imageHeight;
+
+  Map<String, Object?> toJson() => {
+    'a': a.toJson(),
+    'b': b.toJson(),
+    'm': meters,
+    'w': imageWidth,
+    'h': imageHeight,
+  };
+
+  @override
+  bool operator ==(Object other) =>
+      other is PhotoScale &&
+      other.a == a &&
+      other.b == b &&
+      other.meters == meters &&
+      other.imageWidth == imageWidth &&
+      other.imageHeight == imageHeight;
+
+  @override
+  int get hashCode => Object.hash(a, b, meters, imageWidth, imageHeight);
+}
+
+/// The marks of one photo measurement: the reference and the two lines.
+/// The value is derived (see measurements.dart), never stored.
+@immutable
+class PhotoMeasure {
+  const PhotoMeasure({
+    required this.photo,
+    required this.scale,
+    required this.a,
+    required this.b,
+  });
+
+  factory PhotoMeasure.fromJson(Map<String, Object?> json) => PhotoMeasure(
+    photo: PhotoKind.values.byName(json['photo']! as String),
+    scale: PhotoScale.fromJson(json['scale']! as Map<String, Object?>),
+    a: ImagePoint.fromJson(json['a']),
+    b: ImagePoint.fromJson(json['b']),
+  );
+
+  final PhotoKind photo;
+  final PhotoScale scale;
+  final ImagePoint a;
+  final ImagePoint b;
+
+  Map<String, Object?> toJson() => {
+    'photo': photo.name,
+    'scale': scale.toJson(),
+    'a': a.toJson(),
+    'b': b.toJson(),
+  };
+
+  @override
+  bool operator ==(Object other) =>
+      other is PhotoMeasure &&
+      other.photo == photo &&
+      other.scale == scale &&
+      other.a == a &&
+      other.b == b;
+
+  @override
+  int get hashCode => Object.hash(photo, scale, a, b);
 }
 
 const Object _keep = Object();

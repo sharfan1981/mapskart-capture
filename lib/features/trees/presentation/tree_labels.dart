@@ -19,6 +19,7 @@ extension TreeLabels on AppLocalizations {
     HeightMethod.clinometer => methodClinometer,
     HeightMethod.laser => methodLaser,
     HeightMethod.manual => methodManual,
+    HeightMethod.photo => methodPhoto,
   };
 
   String healthLabel(Health h) => switch (h) {

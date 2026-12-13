@@ -168,6 +168,7 @@
   "methodClinometer": "Clinometer",
   "methodLaser": "Laser",
   "methodManual": "Manual",
+  "methodPhoto": "Photo",
   "distanceM": "Distance (m)",
   "angleTop": "Angle to top (°)",
   "angleBase": "Angle to base (°)",
