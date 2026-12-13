@@ -7,11 +7,13 @@ import 'package:mapskart_capture/features/capture/presentation/capture_notifier.
 import 'package:mapskart_capture/features/capture/presentation/condition_screen.dart';
 import 'package:mapskart_capture/features/capture/presentation/measure_screen.dart';
 import 'package:mapskart_capture/features/capture/presentation/photo_gps_screen.dart';
+import 'package:mapskart_capture/features/capture/presentation/photo_measure/photo_measure_screen.dart';
 import 'package:mapskart_capture/features/capture/presentation/review_screen.dart';
 import 'package:mapskart_capture/features/capture/presentation/species_screen.dart';
 import 'package:mapskart_capture/features/home/home_screen.dart';
 import 'package:mapskart_capture/features/map/map_screen.dart';
 import 'package:mapskart_capture/features/settings/presentation/settings_screen.dart';
+import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The single app router. Signed-out users go to sign-in; capture steps
@@ -51,6 +53,21 @@ final routerProvider = Provider<GoRouter>((ref) {
       route(Routes.captureSpecies, const SpeciesScreen()),
       route(Routes.captureCondition, const ConditionScreen()),
       route(Routes.captureReview, const ReviewScreen()),
+      GoRoute(
+        path: Routes.captureMeasurePhoto,
+        builder: (_, state) {
+          final query = state.uri.queryParameters;
+          final target =
+              PhotoTarget.values.asNameMap()[query['target']] ??
+              PhotoTarget.height;
+          return PhotoMeasureScreen(
+            target: target,
+            photo:
+                PhotoKind.values.asNameMap()[query['photo']] ??
+                target.defaultPhoto,
+          );
+        },
+      ),
     ],
   );
   ref.onDispose(router.dispose);

@@ -595,6 +595,120 @@ abstract class AppLocalizations {
   /// **' · photo'**
   String get qcFromPhoto;
 
+  /// No description provided for @photoScaleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark the ends of your reference'**
+  String get photoScaleTitle;
+
+  /// No description provided for @photoScaleHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the handles to both ends of the reference'**
+  String get photoScaleHelp;
+
+  /// No description provided for @photoRefLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference length (m)'**
+  String get photoRefLength;
+
+  /// No description provided for @photoMeasureHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag lines to the base and top'**
+  String get photoMeasureHeight;
+
+  /// No description provided for @photoMeasureDbh.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag lines to the trunk edges'**
+  String get photoMeasureDbh;
+
+  /// No description provided for @photoMeasureCanopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag lines to the crown edges'**
+  String get photoMeasureCanopy;
+
+  /// No description provided for @photoGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand the reference upright against the trunk. Step back until the whole tree fits, and keep the phone level.'**
+  String get photoGuidance;
+
+  /// No description provided for @photoNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get photoNext;
+
+  /// No description provided for @photoUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get photoUse;
+
+  /// No description provided for @photoUseNs.
+  ///
+  /// In en, this message translates to:
+  /// **'Use for N–S'**
+  String get photoUseNs;
+
+  /// No description provided for @photoUseEw.
+  ///
+  /// In en, this message translates to:
+  /// **'Use for E–W'**
+  String get photoUseEw;
+
+  /// No description provided for @photoBreastHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Breast height {value} m'**
+  String photoBreastHeight(String value);
+
+  /// No description provided for @photoNoPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo to measure on yet'**
+  String get photoNoPhoto;
+
+  /// No description provided for @photoLineBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Base'**
+  String get photoLineBase;
+
+  /// No description provided for @photoLineTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Top'**
+  String get photoLineTop;
+
+  /// No description provided for @photoLineLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get photoLineLeft;
+
+  /// No description provided for @photoLineRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Right'**
+  String get photoLineRight;
+
+  /// No description provided for @photoHandleReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference end'**
+  String get photoHandleReference;
+
+  /// No description provided for @photoHandleLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurement line {name}'**
+  String photoHandleLine(String name);
+
   /// No description provided for @distanceM.
   ///
   /// In en, this message translates to:

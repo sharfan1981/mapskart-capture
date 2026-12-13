@@ -298,6 +298,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String get qcFromPhoto => ' · photo';
 
   @override
+  String get photoScaleTitle => 'Mark the ends of your reference';
+
+  @override
+  String get photoScaleHelp => 'Drag the handles to both ends of the reference';
+
+  @override
+  String get photoRefLength => 'Reference length (m)';
+
+  @override
+  String get photoMeasureHeight => 'Drag lines to the base and top';
+
+  @override
+  String get photoMeasureDbh => 'Drag lines to the trunk edges';
+
+  @override
+  String get photoMeasureCanopy => 'Drag lines to the crown edges';
+
+  @override
+  String get photoGuidance =>
+      'Stand the reference upright against the trunk. Step back until the whole tree fits, and keep the phone level.';
+
+  @override
+  String get photoNext => 'Next';
+
+  @override
+  String get photoUse => 'Use';
+
+  @override
+  String get photoUseNs => 'Use for N–S';
+
+  @override
+  String get photoUseEw => 'Use for E–W';
+
+  @override
+  String photoBreastHeight(String value) {
+    return 'Breast height $value m';
+  }
+
+  @override
+  String get photoNoPhoto => 'No photo to measure on yet';
+
+  @override
+  String get photoLineBase => 'Base';
+
+  @override
+  String get photoLineTop => 'Top';
+
+  @override
+  String get photoLineLeft => 'Left';
+
+  @override
+  String get photoLineRight => 'Right';
+
+  @override
+  String get photoHandleReference => 'Reference end';
+
+  @override
+  String photoHandleLine(String name) {
+    return 'Measurement line $name';
+  }
+
+  @override
   String get distanceM => 'Distance (m)';
 
   @override
