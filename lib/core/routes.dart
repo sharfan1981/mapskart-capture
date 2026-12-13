@@ -1,3 +1,5 @@
+import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
+
 /// Route paths, in one place.
 abstract final class Routes {
   static const signIn = '/sign-in';
@@ -9,6 +11,12 @@ abstract final class Routes {
   static const captureSpecies = '/capture/species';
   static const captureCondition = '/capture/condition';
   static const captureReview = '/capture/review';
+
+  /// The photo measurement tool, pushed over Measure.
+  static const captureMeasurePhoto = '/capture/measure/photo';
+
+  static String measurePhoto(PhotoTarget target, PhotoKind photo) =>
+      '$captureMeasurePhoto?target=${target.name}&photo=${photo.name}';
 
   static bool isCapture(String path) => path.startsWith('/capture/');
 }

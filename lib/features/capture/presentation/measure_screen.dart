@@ -4,12 +4,17 @@ import 'package:mapskart_capture/core/l10n.dart';
 import 'package:mapskart_capture/core/routes.dart';
 import 'package:mapskart_capture/core/theme/pulse_tokens.dart';
 import 'package:mapskart_capture/core/widgets/pulse_card.dart';
+import 'package:mapskart_capture/core/widgets/segmented_picker.dart';
 import 'package:mapskart_capture/features/capture/presentation/capture_notifier.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/capture_scaffold.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/height_section.dart';
+import 'package:mapskart_capture/features/capture/presentation/widgets/measure_on_photo_button.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/number_field.dart';
 import 'package:mapskart_capture/features/settings/data/settings_repository.dart';
 import 'package:mapskart_capture/features/trees/domain/measurements.dart';
+import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
+import 'package:mapskart_capture/features/trees/domain/tree_record.dart';
+import 'package:mapskart_capture/features/trees/domain/tree_values.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Step 2: height, canopy spread and DBH.
@@ -58,7 +63,10 @@ class MeasureScreen extends ConsumerWidget {
                     hint: '11.0',
                     value: record.canopyNorthSouthMeters,
                     onChanged: (v) => notifier.edit(
-                      (r) => r.copyWith(canopyNorthSouthMeters: v),
+                      (r) => r.copyWith(
+                        canopyNorthSouthMeters: v,
+                        photoMeasures: _without(r, PhotoTarget.canopyNs),
+                      ),
                     ),
                   ),
                 ),
@@ -68,12 +76,16 @@ class MeasureScreen extends ConsumerWidget {
                     hint: '10.5',
                     value: record.canopyEastWestMeters,
                     onChanged: (v) => notifier.edit(
-                      (r) => r.copyWith(canopyEastWestMeters: v),
+                      (r) => r.copyWith(
+                        canopyEastWestMeters: v,
+                        photoMeasures: _without(r, PhotoTarget.canopyEw),
+                      ),
                     ),
                   ),
                 ),
               ],
             ),
+            const MeasureOnPhotoButton(target: PhotoTarget.canopyNs),
           ],
         ),
         MeasureSection(
@@ -85,19 +97,38 @@ class MeasureScreen extends ConsumerWidget {
               ? PulseColors.warning
               : PulseColors.pulseGreen,
           children: [
+            SegmentedPicker<DbhMethod>(
+              options: DbhMethod.values,
+              selected: record.dbhMethod,
+              labelOf: (m) => switch (m) {
+                DbhMethod.girth => l10n.dbhMethodGirth,
+                DbhMethod.photo => l10n.dbhMethodPhoto,
+              },
+              keyOf: (m) => Key('dbh-method-${m.name}'),
+              semanticLabel: l10n.dbhMethod,
+              onSelected: (m) => notifier.edit((r) => r.copyWith(dbhMethod: m)),
+            ),
+            if (record.dbhMethod == DbhMethod.photo)
+              MeasureOnPhotoButton(
+                target: PhotoTarget.dbh,
+                label: record.photoMeasures.containsKey(PhotoTarget.dbh)
+                    ? l10n.measureAgain
+                    : null,
+              ),
             Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               spacing: 10,
               children: [
-                Expanded(
-                  child: NumberField(
-                    label: l10n.girthLabel,
-                    hint: '81',
-                    value: record.girthCm,
-                    onChanged: (v) =>
-                        notifier.edit((r) => r.copyWith(girthCm: v)),
+                if (record.dbhMethod == DbhMethod.girth)
+                  Expanded(
+                    child: NumberField(
+                      label: l10n.girthLabel,
+                      hint: '81',
+                      value: record.girthCm,
+                      onChanged: (v) =>
+                          notifier.edit((r) => r.copyWith(girthCm: v)),
+                    ),
                   ),
-                ),
                 Expanded(
                   child: _MultiStem(
                     value: record.multiStem,
@@ -107,10 +138,14 @@ class MeasureScreen extends ConsumerWidget {
                 ),
               ],
             ),
-            Text(
-              l10n.girthHelp(dbhAt),
-              style: const TextStyle(fontSize: 12, color: PulseColors.inkMuted),
-            ),
+            if (record.dbhMethod == DbhMethod.girth)
+              Text(
+                l10n.girthHelp(dbhAt),
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: PulseColors.inkMuted,
+                ),
+              ),
           ],
         ),
         _StatusLine(missing: missing),
@@ -118,6 +153,12 @@ class MeasureScreen extends ConsumerWidget {
     );
   }
 }
+
+/// The record's photo marks minus [target]'s, after the value is typed.
+Map<PhotoTarget, PhotoMeasure> _without(TreeRecord r, PhotoTarget target) => {
+  for (final e in r.photoMeasures.entries)
+    if (e.key != target) e.key: e.value,
+};
 
 class _MultiStem extends StatelessWidget {
   const _MultiStem({required this.value, required this.onChanged});

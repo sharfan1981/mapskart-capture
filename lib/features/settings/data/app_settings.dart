@@ -12,6 +12,7 @@ class AppSettings {
     this.requiredGpsAccuracyMeters = 5,
     this.dailyTarget = 100,
     this.baseMap = BaseMap.osm,
+    this.referenceLengthMeters = 1.0,
   });
 
   factory AppSettings.fromJson(Map<String, Object?> json) => AppSettings(
@@ -25,6 +26,7 @@ class AppSettings {
     requiredGpsAccuracyMeters: (json['gpsAcc'] as num?)?.toDouble() ?? 5,
     dailyTarget: json['dailyTarget'] as int? ?? 100,
     baseMap: BaseMap.values.asNameMap()[json['baseMap']] ?? BaseMap.osm,
+    referenceLengthMeters: (json['refLen'] as num?)?.toDouble() ?? 1.0,
   );
 
   final bool autoSync;
@@ -38,6 +40,9 @@ class AppSettings {
   /// Background of the tree map.
   final BaseMap baseMap;
 
+  /// Length of the photo-measure reference, last used.
+  final double referenceLengthMeters;
+
   static const dbhHeightOptions = [1.3, 1.37, 1.4, 1.5];
   static const gpsAccuracyOptions = [3.0, 5.0, 10.0];
 
@@ -49,6 +54,7 @@ class AppSettings {
     double? dbhHeightMeters,
     double? requiredGpsAccuracyMeters,
     BaseMap? baseMap,
+    double? referenceLengthMeters,
   }) => AppSettings(
     autoSync: autoSync ?? this.autoSync,
     photosOnWifiOnly: photosOnWifiOnly ?? this.photosOnWifiOnly,
@@ -59,6 +65,7 @@ class AppSettings {
         requiredGpsAccuracyMeters ?? this.requiredGpsAccuracyMeters,
     dailyTarget: dailyTarget,
     baseMap: baseMap ?? this.baseMap,
+    referenceLengthMeters: referenceLengthMeters ?? this.referenceLengthMeters,
   );
 
   Map<String, Object?> toJson() => {
@@ -70,5 +77,6 @@ class AppSettings {
     'gpsAcc': requiredGpsAccuracyMeters,
     'dailyTarget': dailyTarget,
     'baseMap': baseMap.name,
+    'refLen': referenceLengthMeters,
   };
 }

@@ -91,4 +91,31 @@ void main() {
     expect(qc(r).whereType<SpeciesCheck>().single.severity, QcSeverity.warn);
     expect(qc(r).hasFailures, isFalse);
   });
+
+  test('DBH and canopy checks say when they came from a photo', () {
+    const scale = PhotoScale(
+      a: ImagePoint(0.5, 0.55),
+      b: ImagePoint(0.5, 0.75),
+      meters: 1,
+      imageWidth: 400,
+      imageHeight: 800,
+    );
+    const m = PhotoMeasure(
+      photo: PhotoKind.trunk,
+      scale: scale,
+      a: ImagePoint(0.4, 0.5),
+      b: ImagePoint(0.6, 0.5),
+    );
+    MeasureCheck check(TreeRecord r, MeasureKind k) =>
+        qc(r).whereType<MeasureCheck>().firstWhere((c) => c.kind == k);
+    final plain = completeTree();
+    expect(check(plain, MeasureKind.dbh).fromPhoto, isFalse);
+    expect(check(plain, MeasureKind.canopy).fromPhoto, isFalse);
+    final photo = plain.copyWith(
+      dbhMethod: DbhMethod.photo,
+      photoMeasures: {PhotoTarget.dbh: m, PhotoTarget.canopyEw: m},
+    );
+    expect(check(photo, MeasureKind.dbh).fromPhoto, isTrue);
+    expect(check(photo, MeasureKind.canopy).fromPhoto, isTrue);
+  });
 }

@@ -60,7 +60,16 @@ class CaptureNotifier extends Notifier<TreeRecord?> {
             return failure;
           case Ok():
             ref.invalidate(photoBytesProvider(key));
-            edit((r) => r.copyWith(photos: {...r.photos, kind: key}));
+            // Marks made on the old photo no longer match the new one.
+            edit(
+              (r) => r.copyWith(
+                photos: {...r.photos, kind: key},
+                photoMeasures: {
+                  for (final e in r.photoMeasures.entries)
+                    if (e.value.photo != kind) e.key: e.value,
+                },
+              ),
+            );
             return null;
         }
     }

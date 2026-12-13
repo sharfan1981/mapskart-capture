@@ -168,6 +168,56 @@
   "methodClinometer": "Clinometer",
   "methodLaser": "Laser",
   "methodManual": "Manual",
+  "methodPhoto": "Photo",
+  "qcFromPhoto": " · photo",
+  "measureOnPhoto": "Measure on photo",
+  "measureAgain": "Measure again",
+  "photoHeightHelp": "Stand a reference of known length against the trunk.",
+  "takePhotoFirst": "Take the {photo} photo first",
+  "@takePhotoFirst": {
+    "placeholders": {
+      "photo": {
+        "type": "String"
+      }
+    }
+  },
+  "takePhotoAction": "Take photo",
+  "dbhMethod": "DBH method",
+  "dbhMethodGirth": "Girth",
+  "dbhMethodPhoto": "Photo",
+  "photoScaleTitle": "Mark the ends of your reference",
+  "photoScaleHelp": "Drag the handles to both ends of the reference",
+  "photoRefLength": "Reference length (m)",
+  "photoMeasureHeight": "Drag lines to the base and top",
+  "photoMeasureDbh": "Drag lines to the trunk edges",
+  "photoMeasureCanopy": "Drag lines to the crown edges",
+  "photoGuidance": "Stand the reference upright against the trunk. Step back until the whole tree fits, and keep the phone level.",
+  "photoNext": "Next",
+  "photoUse": "Use",
+  "photoUseNs": "Use for N–S",
+  "photoUseEw": "Use for E–W",
+  "photoBreastHeight": "Breast height {value} m",
+  "@photoBreastHeight": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "photoNoPhoto": "No photo to measure on yet",
+  "photoLineBase": "Base",
+  "photoLineTop": "Top",
+  "photoLineLeft": "Left",
+  "photoLineRight": "Right",
+  "photoHandleReference": "Reference end",
+  "photoHandleLine": "Measurement line {name}",
+  "@photoHandleLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "distanceM": "Distance (m)",
   "angleTop": "Angle to top (°)",
   "angleBase": "Angle to base (°)",

@@ -8,7 +8,31 @@ enum PhotoKind {
   bool get isRequired => this != tag;
 }
 
-enum HeightMethod { clinometer, laser, manual }
+enum HeightMethod { clinometer, laser, manual, photo }
+
+/// How DBH is taken: from a typed girth or measured on the trunk photo.
+enum DbhMethod { girth, photo }
+
+/// Which direction a photo measurement runs in.
+enum MeasureAxis { vertical, horizontal }
+
+/// What a photo measurement is for. Canopy has one per axis.
+enum PhotoTarget {
+  height,
+  dbh,
+  canopyNs,
+  canopyEw;
+
+  /// The photo the tool opens by default.
+  PhotoKind get defaultPhoto => switch (this) {
+    height => PhotoKind.fullTree,
+    dbh => PhotoKind.trunk,
+    canopyNs || canopyEw => PhotoKind.canopy,
+  };
+
+  MeasureAxis get axis =>
+      this == height ? MeasureAxis.vertical : MeasureAxis.horizontal;
+}
 
 enum Health { good, fair, poor }
 

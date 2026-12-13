@@ -23,6 +23,8 @@ class TreeRecord {
     this.defects = const {},
     this.leanDegrees,
     this.leanToward,
+    this.dbhMethod = DbhMethod.girth,
+    this.photoMeasures = const {},
   });
 
   factory TreeRecord.fromJson(Map<String, Object?> json) {
@@ -56,6 +58,16 @@ class TreeRecord {
       },
       leanDegrees: (json['leanDeg'] as num?)?.toDouble(),
       leanToward: json['leanToward'] as String?,
+      dbhMethod:
+          DbhMethod.values.asNameMap()[json['dbhMethod']] ?? DbhMethod.girth,
+      photoMeasures: {
+        for (final MapEntry(:key, :value)
+            in (json['photoMeasures'] as Map<String, Object?>? ?? const {})
+                .entries)
+          ?PhotoTarget.values.asNameMap()[key]: PhotoMeasure.fromJson(
+            value! as Map<String, Object?>,
+          ),
+      },
     );
   }
 
@@ -87,6 +99,12 @@ class TreeRecord {
   final double? leanDegrees;
   final String? leanToward;
 
+  /// Whether DBH comes from [girthCm] or the DBH photo measure.
+  final DbhMethod dbhMethod;
+
+  /// Marks of photo measurements, kept so a reviewer can check them.
+  final Map<PhotoTarget, PhotoMeasure> photoMeasures;
+
   TreeRecord copyWith({
     DateTime? updatedAt,
     RecordStatus? status,
@@ -104,6 +122,8 @@ class TreeRecord {
     Set<Defect>? defects,
     Object? leanDegrees = keepValue,
     Object? leanToward = keepValue,
+    DbhMethod? dbhMethod,
+    Map<PhotoTarget, PhotoMeasure>? photoMeasures,
   }) => TreeRecord(
     id: id,
     tag: tag,
@@ -130,6 +150,8 @@ class TreeRecord {
     defects: defects ?? this.defects,
     leanDegrees: pickValue(leanDegrees, this.leanDegrees),
     leanToward: pickValue(leanToward, this.leanToward),
+    dbhMethod: dbhMethod ?? this.dbhMethod,
+    photoMeasures: photoMeasures ?? this.photoMeasures,
   );
 
   Map<String, Object?> toJson() => {
@@ -152,6 +174,8 @@ class TreeRecord {
     'defects': [for (final d in defects) d.name],
     'leanDeg': leanDegrees,
     'leanToward': leanToward,
+    'dbhMethod': dbhMethod.name,
+    'photoMeasures': photoMeasures.map((k, v) => MapEntry(k.name, v.toJson())),
   };
 }
 

@@ -11,6 +11,7 @@ class SegmentedPicker<T> extends StatelessWidget {
     required this.semanticLabel,
     super.key,
     this.height = 36,
+    this.keyOf,
   });
 
   final List<T> options;
@@ -19,6 +20,9 @@ class SegmentedPicker<T> extends StatelessWidget {
   final ValueChanged<T> onSelected;
   final String semanticLabel;
   final double height;
+
+  /// Optional key per option, e.g. for tests.
+  final Key? Function(T)? keyOf;
 
   @override
   Widget build(BuildContext context) {
@@ -38,6 +42,7 @@ class SegmentedPicker<T> extends StatelessWidget {
               for (final option in options)
                 Expanded(
                   child: _Segment(
+                    key: keyOf?.call(option),
                     label: labelOf(option),
                     selected: option == selected,
                     height: height,
@@ -58,6 +63,7 @@ class _Segment extends StatelessWidget {
     required this.selected,
     required this.height,
     required this.onTap,
+    super.key,
   });
 
   final String label;
@@ -79,12 +85,18 @@ class _Segment extends StatelessWidget {
           child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: height),
             child: Center(
-              child: Text(
-                label,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: selected ? PulseColors.onGreen : PulseColors.inkMuted,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: selected
+                        ? PulseColors.onGreen
+                        : PulseColors.inkMuted,
+                  ),
                 ),
               ),
             ),
