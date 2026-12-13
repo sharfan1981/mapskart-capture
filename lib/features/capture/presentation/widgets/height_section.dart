@@ -7,6 +7,7 @@ import 'package:mapskart_capture/core/widgets/pulse_card.dart';
 import 'package:mapskart_capture/core/widgets/segmented_picker.dart';
 import 'package:mapskart_capture/features/capture/presentation/capture_notifier.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/capture_scaffold.dart';
+import 'package:mapskart_capture/features/capture/presentation/widgets/measure_on_photo_button.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/number_field.dart';
 import 'package:mapskart_capture/features/capture/services/tilt_service.dart';
 import 'package:mapskart_capture/features/trees/domain/measurements.dart';
@@ -53,9 +54,10 @@ class _HeightSectionState extends ConsumerState<HeightSection> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final reading = ref.watch(captureProvider.select((r) => r?.height));
-    if (reading == null) return const SizedBox.shrink();
-    final height = heightMeters(reading);
+    final record = ref.watch(captureProvider);
+    final reading = record?.height;
+    if (record == null || reading == null) return const SizedBox.shrink();
+    final height = record.heightM;
     return MeasureSection(
       title: l10n.treeHeight,
       value: height == null
@@ -72,7 +74,18 @@ class _HeightSectionState extends ConsumerState<HeightSection> {
         ),
         if (reading.method == HeightMethod.clinometer)
           ..._clinometerFields(reading)
-        else
+        else if (reading.method == HeightMethod.photo) ...[
+          MeasureOnPhotoButton(
+            target: PhotoTarget.height,
+            label: record.photoMeasures.containsKey(PhotoTarget.height)
+                ? l10n.measureAgain
+                : null,
+          ),
+          Text(
+            l10n.photoHeightHelp,
+            style: const TextStyle(fontSize: 12, color: PulseColors.inkMuted),
+          ),
+        ] else
           NumberField(
             label: reading.method == HeightMethod.laser
                 ? l10n.laserHeightLabel

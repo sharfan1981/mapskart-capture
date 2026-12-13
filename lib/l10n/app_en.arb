@@ -170,6 +170,21 @@
   "methodManual": "Manual",
   "methodPhoto": "Photo",
   "qcFromPhoto": " · photo",
+  "measureOnPhoto": "Measure on photo",
+  "measureAgain": "Measure again",
+  "photoHeightHelp": "Stand a reference of known length against the trunk.",
+  "takePhotoFirst": "Take the {photo} photo first",
+  "@takePhotoFirst": {
+    "placeholders": {
+      "photo": {
+        "type": "String"
+      }
+    }
+  },
+  "takePhotoAction": "Take photo",
+  "dbhMethod": "DBH method",
+  "dbhMethodGirth": "Girth",
+  "dbhMethodPhoto": "Photo",
   "photoScaleTitle": "Mark the ends of your reference",
   "photoScaleHelp": "Drag the handles to both ends of the reference",
   "photoRefLength": "Reference length (m)",

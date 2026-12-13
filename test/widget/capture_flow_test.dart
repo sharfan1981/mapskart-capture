@@ -63,6 +63,13 @@ Future<void> _tapText(WidgetTester tester, String text) async {
   await tester.pumpAndSettle();
 }
 
+Future<void> _tap(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
 Future<void> _enter(WidgetTester tester, String label, String value) async {
   final field = find.descendant(
     of: find
@@ -265,5 +272,127 @@ void main() {
     expect(container.read(captureProvider)!.photoMeasures.keys, [
       PhotoTarget.height,
     ]);
+  });
+
+  group('Measure on photo', () {
+    const scale = PhotoScale(
+      a: ImagePoint(0.5, 0.55),
+      b: ImagePoint(0.5, 0.75),
+      meters: 1,
+      imageWidth: 400,
+      imageHeight: 800,
+    );
+    const canopyMarks = PhotoMeasure(
+      photo: PhotoKind.canopy,
+      scale: scale,
+      a: ImagePoint(0.35, 0.5),
+      b: ImagePoint(0.65, 0.5),
+    );
+
+    /// Signed in, a new tree open on the Measure step.
+    Future<ProviderContainer> openMeasure(WidgetTester tester) async {
+      tester.view
+        ..physicalSize = const Size(390 * 3, 844 * 3)
+        ..devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      SharedPreferences.setMockInitialValues({
+        'session.v1':
+            '{"staffId":"a","displayName":"a","role":"r","projectName":"P"}',
+      });
+      final prefs = await SharedPreferences.getInstance();
+      final container = ProviderContainer.test(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          clockProvider.overrideWithValue(FixedClock()),
+          cameraServiceProvider.overrideWithValue(FakeCamera()),
+          photoStorageProvider.overrideWithValue(MemoryPhotoStorage()),
+        ],
+      );
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const MapskartCaptureApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await _tapText(tester, 'New tree');
+      await _tapText(tester, 'Next: measurements');
+      return container;
+    }
+
+    Future<void> settleAsync(WidgetTester tester) async {
+      for (var i = 0; i < 5; i++) {
+        await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+        await tester.pump();
+      }
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('Photo height method shows Measure on photo and opens the '
+        'tool', (tester) async {
+      final container = await openMeasure(tester);
+      await tester.runAsync(
+        () => container
+            .read(captureProvider.notifier)
+            .takePhoto(PhotoKind.fullTree),
+      );
+      await tester.pumpAndSettle();
+      // The height picker comes before the DBH picker.
+      await _tap(tester, find.text('Photo').first);
+      expect(
+        container.read(captureProvider)!.height.method,
+        HeightMethod.photo,
+      );
+      expect(find.text('Distance (m)'), findsNothing);
+      await _tap(tester, find.byKey(const Key('measure-photo-height')));
+      await settleAsync(tester);
+      expect(find.text('Mark the ends of your reference'), findsOneWidget);
+    });
+
+    testWidgets('a missing canopy photo is offered first, then the tool '
+        'opens', (tester) async {
+      final container = await openMeasure(tester);
+      await _tap(tester, find.byKey(const Key('measure-photo-canopyNs')));
+      expect(find.text('Take the canopy photo first'), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, 'Take photo'));
+      await settleAsync(tester);
+      expect(
+        container.read(captureProvider)!.photos[PhotoKind.canopy],
+        isNotNull,
+      );
+      expect(find.text('Mark the ends of your reference'), findsOneWidget);
+    });
+
+    testWidgets('typing canopy N–S drops its photo marks', (tester) async {
+      final container = await openMeasure(tester);
+      container
+          .read(captureProvider.notifier)
+          .edit(
+            (r) => r.copyWith(
+              canopyNorthSouthMeters: 7.5,
+              photoMeasures: {PhotoTarget.canopyNs: canopyMarks},
+            ),
+          );
+      await tester.pumpAndSettle();
+      await _enter(tester, 'North–South (m)', '9');
+      final r = container.read(captureProvider)!;
+      expect(r.canopyNorthSouthMeters, 9);
+      expect(r.photoMeasures, isEmpty);
+    });
+
+    testWidgets('switching DBH back to girth keeps the girth value', (
+      tester,
+    ) async {
+      final container = await openMeasure(tester);
+      await _enter(tester, 'Girth (cm)', '81');
+      await _tap(tester, find.byKey(const Key('dbh-method-photo')));
+      expect(container.read(captureProvider)!.dbhMethod, DbhMethod.photo);
+      expect(find.text('Girth (cm)'), findsNothing);
+      await _tap(tester, find.byKey(const Key('dbh-method-girth')));
+      final r = container.read(captureProvider)!;
+      expect(r.dbhMethod, DbhMethod.girth);
+      expect(r.girthCm, 81);
+      expect(find.text('25.8 cm'), findsOneWidget);
+    });
   });
 }

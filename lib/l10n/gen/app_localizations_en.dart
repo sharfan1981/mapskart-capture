@@ -298,6 +298,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get qcFromPhoto => ' · photo';
 
   @override
+  String get measureOnPhoto => 'Measure on photo';
+
+  @override
+  String get measureAgain => 'Measure again';
+
+  @override
+  String get photoHeightHelp =>
+      'Stand a reference of known length against the trunk.';
+
+  @override
+  String takePhotoFirst(String photo) {
+    return 'Take the $photo photo first';
+  }
+
+  @override
+  String get takePhotoAction => 'Take photo';
+
+  @override
+  String get dbhMethod => 'DBH method';
+
+  @override
+  String get dbhMethodGirth => 'Girth';
+
+  @override
+  String get dbhMethodPhoto => 'Photo';
+
+  @override
   String get photoScaleTitle => 'Mark the ends of your reference';
 
   @override

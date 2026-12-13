@@ -595,6 +595,54 @@ abstract class AppLocalizations {
   /// **' · photo'**
   String get qcFromPhoto;
 
+  /// No description provided for @measureOnPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure on photo'**
+  String get measureOnPhoto;
+
+  /// No description provided for @measureAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure again'**
+  String get measureAgain;
+
+  /// No description provided for @photoHeightHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand a reference of known length against the trunk.'**
+  String get photoHeightHelp;
+
+  /// No description provided for @takePhotoFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the {photo} photo first'**
+  String takePhotoFirst(String photo);
+
+  /// No description provided for @takePhotoAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get takePhotoAction;
+
+  /// No description provided for @dbhMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'DBH method'**
+  String get dbhMethod;
+
+  /// No description provided for @dbhMethodGirth.
+  ///
+  /// In en, this message translates to:
+  /// **'Girth'**
+  String get dbhMethodGirth;
+
+  /// No description provided for @dbhMethodPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get dbhMethodPhoto;
+
   /// No description provided for @photoScaleTitle.
   ///
   /// In en, this message translates to:
