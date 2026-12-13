@@ -320,9 +320,14 @@ void main() {
       return container;
     }
 
+    /// Waits for the photo tool to finish loading its photo (real decoding,
+    /// slower in a browser than on the VM).
     Future<void> settleAsync(WidgetTester tester) async {
-      for (var i = 0; i < 5; i++) {
-        await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      final ready = find.byKey(const Key('ref-length'));
+      for (var i = 0; i < 300 && ready.evaluate().isEmpty; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
         await tester.pump();
       }
       await tester.pumpAndSettle();
@@ -344,7 +349,10 @@ void main() {
         HeightMethod.photo,
       );
       expect(find.text('Distance (m)'), findsNothing);
-      await _tap(tester, find.byKey(const Key('measure-photo-height')));
+      final open = find.byKey(const Key('measure-photo-height'));
+      await tester.ensureVisible(open);
+      await tester.pumpAndSettle();
+      await tester.tap(open);
       await settleAsync(tester);
       expect(find.text('Mark the ends of your reference'), findsOneWidget);
     });

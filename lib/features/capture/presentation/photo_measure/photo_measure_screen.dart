@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:typed_data';
-import 'dart:ui' as ui;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mapskart_capture/core/format.dart';
@@ -39,6 +38,7 @@ class _PhotoMeasureScreenState extends ConsumerState<PhotoMeasureScreen> {
   final GlobalKey _overlayKey = GlobalKey();
   PhotoMeasureDraft? _draft;
   Uint8List? _sizing;
+  bool _unreadable = false;
 
   MeasureHandle? _dragging;
   Offset _grab = Offset.zero;
@@ -50,14 +50,18 @@ class _PhotoMeasureScreenState extends ConsumerState<PhotoMeasureScreen> {
     super.dispose();
   }
 
-  /// Reads the photo's pixel size (without decoding it) and starts a draft.
+  /// Reads the photo's pixel size and starts a draft. Uses the same decode
+  /// as the photo on screen (ImageDescriptor sizes aren't available on web).
   Future<void> _startDraft(Uint8List bytes, TreeRecord record) async {
     _sizing = bytes;
-    final buffer = await ui.ImmutableBuffer.fromUint8List(bytes);
-    final descriptor = await ui.ImageDescriptor.encoded(buffer);
-    final (w, h) = (descriptor.width, descriptor.height);
-    descriptor.dispose();
-    buffer.dispose();
+    final int w;
+    final int h;
+    try {
+      (w, h) = await _imageSize(bytes);
+    } on Object {
+      if (mounted) setState(() => _unreadable = true);
+      return;
+    }
     if (!mounted) return;
     final saved =
         record.photoMeasures[widget.target] ??
@@ -76,6 +80,27 @@ class _PhotoMeasureScreenState extends ConsumerState<PhotoMeasureScreen> {
         saved: saved,
       ),
     );
+  }
+
+  static Future<(int, int)> _imageSize(Uint8List bytes) {
+    final done = Completer<(int, int)>();
+    final stream = MemoryImage(bytes).resolve(ImageConfiguration.empty);
+    late final ImageStreamListener listener;
+    listener = ImageStreamListener(
+      (info, _) {
+        stream.removeListener(listener);
+        if (!done.isCompleted) {
+          done.complete((info.image.width, info.image.height));
+        }
+        info.dispose();
+      },
+      onError: (error, stack) {
+        stream.removeListener(listener);
+        if (!done.isCompleted) done.completeError(error, stack);
+      },
+    );
+    stream.addListener(listener);
+    return done.future;
   }
 
   void _setDraft(PhotoMeasureDraft d) => setState(() => _draft = d);
@@ -164,7 +189,7 @@ class _PhotoMeasureScreenState extends ConsumerState<PhotoMeasureScreen> {
             Expanded(
               child: switch ((bytes, draft)) {
                 (final b?, final d?) => _photoArea(b, d),
-                (_, _) when key == null => Center(
+                (_, _) when key == null || _unreadable => Center(
                   child: Text(
                     l10n.photoNoPhoto,
                     style: const TextStyle(color: PulseColors.inkMuted),

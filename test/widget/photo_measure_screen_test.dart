@@ -89,9 +89,16 @@ Future<ProviderContainer> openTool(
   );
   await tester.tap(find.text('open'));
   await tester.pump();
-  // Photo bytes and image size load asynchronously.
-  for (var i = 0; i < 5; i++) {
-    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+  await tester.pump();
+  // Photo bytes and image size load asynchronously (real decoding).
+  for (
+    var i = 0;
+    i < 300 && find.byType(CircularProgressIndicator).evaluate().isNotEmpty;
+    i++
+  ) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
     await tester.pump();
   }
   await tester.pumpAndSettle();
