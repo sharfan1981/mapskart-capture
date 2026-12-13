@@ -88,12 +88,10 @@ extension TreeLabels on AppLocalizations {
         formatOneDecimal(value ?? 0),
         heightMethodLabel(method ?? HeightMethod.manual),
       ),
-    MeasureCheck(kind: MeasureKind.canopy, :final value) => qcCanopyOk(
-      formatOneDecimal(value ?? 0),
-    ),
-    MeasureCheck(kind: MeasureKind.dbh, :final value) => qcDbhOk(
-      formatOneDecimal(value ?? 0),
-    ),
+    MeasureCheck(kind: MeasureKind.canopy, :final value, :final fromPhoto) =>
+      qcCanopyOk(formatOneDecimal(value ?? 0)) + (fromPhoto ? qcFromPhoto : ''),
+    MeasureCheck(kind: MeasureKind.dbh, :final value, :final fromPhoto) =>
+      qcDbhOk(formatOneDecimal(value ?? 0)) + (fromPhoto ? qcFromPhoto : ''),
     ProportionCheck(:final confirmed) =>
       confirmed ? qcProportionConfirmed : qcProportion,
     SpeciesCheck(state: SpeciesState.confirmed) => qcSpeciesConfirmed,

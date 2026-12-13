@@ -169,6 +169,7 @@
   "methodLaser": "Laser",
   "methodManual": "Manual",
   "methodPhoto": "Photo",
+  "qcFromPhoto": " · photo",
   "distanceM": "Distance (m)",
   "angleTop": "Angle to top (°)",
   "angleBase": "Angle to base (°)",

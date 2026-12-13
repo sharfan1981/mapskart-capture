@@ -295,6 +295,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get methodPhoto => 'Photo';
 
   @override
+  String get qcFromPhoto => ' · photo';
+
+  @override
   String get distanceM => 'Distance (m)';
 
   @override

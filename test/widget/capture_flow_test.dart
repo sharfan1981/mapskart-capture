@@ -7,6 +7,7 @@ import 'package:mapskart_capture/app.dart';
 import 'package:mapskart_capture/core/clock.dart';
 import 'package:mapskart_capture/core/providers.dart';
 import 'package:mapskart_capture/core/result.dart';
+import 'package:mapskart_capture/features/capture/presentation/capture_notifier.dart';
 import 'package:mapskart_capture/features/capture/services/camera_service.dart';
 import 'package:mapskart_capture/features/capture/services/location_service.dart';
 import 'package:mapskart_capture/features/capture/services/tilt_service.dart';
@@ -223,5 +224,46 @@ void main() {
       container.read(treeRepositoryProvider).all.single.status,
       RecordStatus.draft,
     );
+  });
+
+  test('retaking a photo drops the marks made on it', () async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final container = ProviderContainer(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        clockProvider.overrideWithValue(FixedClock()),
+        cameraServiceProvider.overrideWithValue(FakeCamera()),
+        photoStorageProvider.overrideWithValue(MemoryPhotoStorage()),
+      ],
+    );
+    addTearDown(container.dispose);
+    const scale = PhotoScale(
+      a: ImagePoint(0.5, 0.55),
+      b: ImagePoint(0.5, 0.75),
+      meters: 1,
+      imageWidth: 400,
+      imageHeight: 800,
+    );
+    PhotoMeasure on(PhotoKind k) => PhotoMeasure(
+      photo: k,
+      scale: scale,
+      a: const ImagePoint(0.5, 0.1),
+      b: const ImagePoint(0.5, 0.9),
+    );
+    final notifier = container.read(captureProvider.notifier)
+      ..startNew()
+      ..edit(
+        (r) => r.copyWith(
+          photoMeasures: {
+            PhotoTarget.dbh: on(PhotoKind.trunk),
+            PhotoTarget.height: on(PhotoKind.fullTree),
+          },
+        ),
+      );
+    await notifier.takePhoto(PhotoKind.trunk);
+    expect(container.read(captureProvider)!.photoMeasures.keys, [
+      PhotoTarget.height,
+    ]);
   });
 }

@@ -589,6 +589,12 @@ abstract class AppLocalizations {
   /// **'Photo'**
   String get methodPhoto;
 
+  /// No description provided for @qcFromPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **' · photo'**
+  String get qcFromPhoto;
+
   /// No description provided for @distanceM.
   ///
   /// In en, this message translates to:

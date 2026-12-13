@@ -31,16 +31,18 @@ double? heightFromAngles({
 }
 
 /// Height in metres from whatever method the reading uses.
-double? heightMeters(HeightReading reading) => switch (reading.method) {
-  HeightMethod.clinometer => heightFromAngles(
-    distanceMeters: reading.distanceMeters,
-    angleTopDegrees: reading.angleTopDegrees,
-    angleBaseDegrees: reading.angleBaseDegrees,
-  ),
-  HeightMethod.laser || HeightMethod.manual =>
-    (reading.manualMeters ?? 0) > 0 ? reading.manualMeters : null,
-  HeightMethod.photo => null,
-};
+double? heightMeters(HeightReading reading, {PhotoMeasure? photo}) =>
+    switch (reading.method) {
+      HeightMethod.clinometer => heightFromAngles(
+        distanceMeters: reading.distanceMeters,
+        angleTopDegrees: reading.angleTopDegrees,
+        angleBaseDegrees: reading.angleBaseDegrees,
+      ),
+      HeightMethod.laser || HeightMethod.manual =>
+        (reading.manualMeters ?? 0) > 0 ? reading.manualMeters : null,
+      HeightMethod.photo =>
+        photo == null ? null : photoLengthMeters(photo, MeasureAxis.vertical),
+    };
 
 /// Diameter at breast height from girth (circumference), both in cm.
 double? dbhCmFromGirth(double? girthCm) =>
@@ -118,8 +120,18 @@ bool suggestsTiltSensor(Health? health, Set<Defect> defects) =>
 
 /// Convenience accessors on a record; always derived, never stored.
 extension TreeMeasurements on TreeRecord {
-  double? get heightM => heightMeters(height);
-  double? get dbhCm => dbhCmFromGirth(girthCm);
+  double? get heightM =>
+      heightMeters(height, photo: photoMeasures[PhotoTarget.height]);
+  double? get dbhCm => switch (dbhMethod) {
+    DbhMethod.girth => dbhCmFromGirth(girthCm),
+    DbhMethod.photo => switch (photoMeasures[PhotoTarget.dbh]) {
+      final m? => switch (photoLengthMeters(m, MeasureAxis.horizontal)) {
+        final meters? => meters * 100,
+        null => null,
+      },
+      null => null,
+    },
+  };
   double? get canopyM =>
       canopyMeanMeters(canopyNorthSouthMeters, canopyEastWestMeters);
   RiskLevel get risk => riskFor(health, defects);

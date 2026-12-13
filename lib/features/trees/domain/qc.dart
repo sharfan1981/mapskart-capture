@@ -36,12 +36,20 @@ enum MeasureKind { height, canopy, dbh }
 enum MeasureState { missing, outOfRange, ok }
 
 final class MeasureCheck extends QcCheck {
-  MeasureCheck(this.kind, this.state, {this.value, this.method})
-    : super(state == MeasureState.ok ? QcSeverity.pass : QcSeverity.fail);
+  MeasureCheck(
+    this.kind,
+    this.state, {
+    this.value,
+    this.method,
+    this.fromPhoto = false,
+  }) : super(state == MeasureState.ok ? QcSeverity.pass : QcSeverity.fail);
   final MeasureKind kind;
   final MeasureState state;
   final double? value;
   final HeightMethod? method;
+
+  /// The DBH or canopy value was measured on a photo.
+  final bool fromPhoto;
 }
 
 /// DBH that is large for the height, e.g. a mis-typed girth.
@@ -99,11 +107,19 @@ List<QcCheck> runQc(TreeRecord record, {required double requiredGpsMeters}) {
       value: h,
       method: record.height.method,
     ),
-    MeasureCheck(MeasureKind.canopy, _canopy(record), value: record.canopyM),
+    MeasureCheck(
+      MeasureKind.canopy,
+      _canopy(record),
+      value: record.canopyM,
+      fromPhoto:
+          record.photoMeasures.containsKey(PhotoTarget.canopyNs) ||
+          record.photoMeasures.containsKey(PhotoTarget.canopyEw),
+    ),
     MeasureCheck(
       MeasureKind.dbh,
       _range(dbh, QcLimits.dbhMinCm, QcLimits.dbhMaxCm),
       value: dbh,
+      fromPhoto: record.dbhMethod == DbhMethod.photo,
     ),
     if (h != null && dbh != null && dbh / h > QcLimits.dbhPerHeightMax)
       ProportionCheck(confirmed: record.dimensionsConfirmed),

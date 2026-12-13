@@ -1,7 +1,13 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mapskart_capture/features/settings/data/app_settings.dart';
 import 'package:mapskart_capture/features/trees/domain/measurements.dart';
 import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
+import 'package:mapskart_capture/features/trees/domain/tree_record.dart';
 import 'package:mapskart_capture/features/trees/domain/tree_values.dart';
+
+import '../fixtures.dart';
 
 /// 1 m reference, 160 px tall on a 400×800 image.
 const scale = PhotoScale(
@@ -110,5 +116,65 @@ void main() {
     expect(PhotoTarget.canopyNs.defaultPhoto, PhotoKind.canopy);
     expect(PhotoTarget.canopyEw.axis, MeasureAxis.horizontal);
     expect(PhotoTarget.height.axis, MeasureAxis.vertical);
+  });
+
+  group('records', () {
+    TreeRecord roundTrip(TreeRecord r) => TreeRecord.fromJson(
+      jsonDecode(jsonEncode(r.toJson())) as Map<String, Object?>,
+    );
+
+    test('JSON round-trips photoMeasures and dbhMethod', () {
+      final r = completeTree().copyWith(
+        dbhMethod: DbhMethod.photo,
+        photoMeasures: {PhotoTarget.dbh: widthMeasure},
+      );
+      final back = roundTrip(r);
+      expect(back.dbhMethod, DbhMethod.photo);
+      expect(back.photoMeasures, {PhotoTarget.dbh: widthMeasure});
+    });
+
+    test('old record JSON without the new keys loads with defaults', () {
+      final json = completeTree().toJson()
+        ..remove('photoMeasures')
+        ..remove('dbhMethod');
+      final r = TreeRecord.fromJson(json);
+      expect(r.photoMeasures, isEmpty);
+      expect(r.dbhMethod, DbhMethod.girth);
+    });
+
+    test('old settings JSON gets a 1.0 m reference length', () {
+      expect(AppSettings.fromJson(const {}).referenceLengthMeters, 1.0);
+      final s = AppSettings.fromJson(
+        const AppSettings().copyWith(referenceLengthMeters: 2).toJson(),
+      );
+      expect(s.referenceLengthMeters, 2);
+    });
+
+    test('heightM uses the height photo measure when the method is photo', () {
+      final r = emptyTree().copyWith(
+        height: const HeightReading(method: HeightMethod.photo),
+        photoMeasures: {PhotoTarget.height: heightMeasure},
+      );
+      expect(r.heightM, closeTo(4.0, 1e-9));
+    });
+
+    test('heightM is null for the photo method with no measure', () {
+      final r = emptyTree().copyWith(
+        height: const HeightReading(method: HeightMethod.photo),
+      );
+      expect(r.heightM, isNull);
+    });
+
+    test('dbhCm from photo is 75 cm and ignores girth', () {
+      final r = completeTree().copyWith(
+        dbhMethod: DbhMethod.photo,
+        photoMeasures: {PhotoTarget.dbh: widthMeasure},
+      );
+      expect(r.dbhCm, closeTo(75, 1e-9));
+      expect(
+        r.copyWith(dbhMethod: DbhMethod.girth).dbhCm,
+        closeTo(81 / 3.141592653589793, 1e-9),
+      );
+    });
   });
 }
