@@ -85,12 +85,18 @@ class _Segment extends StatelessWidget {
           child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: height),
             child: Center(
-              child: Text(
-                label,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: selected ? PulseColors.onGreen : PulseColors.inkMuted,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: selected
+                        ? PulseColors.onGreen
+                        : PulseColors.inkMuted,
+                  ),
                 ),
               ),
             ),

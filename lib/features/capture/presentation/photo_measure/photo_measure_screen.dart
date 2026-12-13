@@ -358,6 +358,16 @@ class _PhotoMeasureScreenState extends ConsumerState<PhotoMeasureScreen> {
                 padding: const EdgeInsets.only(bottom: 6),
                 child: ChoiceChip(
                   label: Text(l10n.valueM(formatWhole(m))),
+                  showCheckmark: false,
+                  backgroundColor: PulseColors.surfaceRaised,
+                  selectedColor: PulseColors.pulseGreen,
+                  side: const BorderSide(color: PulseColors.line),
+                  labelStyle: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: d.refMeters == m
+                        ? PulseColors.onGreen
+                        : PulseColors.ink,
+                  ),
                   selected: d.refMeters == m,
                   onSelected: (_) => _setDraft(d.withRefMeters(m)),
                 ),
