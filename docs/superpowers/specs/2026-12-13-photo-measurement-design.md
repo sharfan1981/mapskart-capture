@@ -139,6 +139,25 @@ the same range checks. The review screen labels a photo-derived value "photo".
   standing back reduces it.
 - Canopy from one photo gives one axis; both axes need two photos or one typed.
 
+## Phase 2 (separate spec): ARKit scale on iOS
+
+Not built in this phase; the data model leaves room for it. On iPhones/iPads
+the photo tool could get scale from ARKit instead of the pole:
+
+- **Distance:** world tracking + raycast to the detected ground plane (any
+  ARKit iPhone) or LiDAR `sceneDepth` with its confidence map (Pro models)
+  gives the 3D tree-base point; horizontal camera→base distance follows.
+- **Height:** tree tops are beyond LiDAR's ~5 m range and offer nothing to
+  raycast, so height stays trigonometric — ARKit distance to base + the
+  ARKit camera pitch to top and base (steadier than the accelerometer).
+- **DBH:** LiDAR depth to the trunk at breast height + camera intrinsics
+  (metres per pixel = depth / focal length) scales the dragged trunk edges;
+  correct for measuring the near surface (centre is ≈ one radius further).
+- Built as a Swift module behind a Dart interface (platform channel), with
+  device-capability detection; the pole method stays the fallback on
+  Android, web and older iPhones. ARCore on Android would follow the same
+  interface. `PhotoMeasure` gains a scale source (`reference` | `arkit`).
+
 ## Left to the builder
 
 - Visual styling within the existing Pulse theme; loupe size and zoom limits.
