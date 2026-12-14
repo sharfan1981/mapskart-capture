@@ -64,13 +64,9 @@ class SupabaseServerApi implements ServerApi {
         .from('profiles')
         .select('id, display_name, staff_id, must_change_password')
         .eq('id', uid)
-        .single();
-    return Profile(
-      userId: row['id'] as String,
-      displayName: row['display_name'] as String,
-      staffId: row['staff_id'] as String?,
-      mustChangePassword: row['must_change_password'] as bool,
-    );
+        .maybeSingle();
+    if (row == null) throw const _Fail('server', 'no profile row for user');
+    return profileFromRow(row);
   });
 
   @override
@@ -193,6 +189,16 @@ class SupabaseServerApi implements ServerApi {
   }
 }
 
+/// Parses a `profiles` row. `display_name` is nullable (accounts made by
+/// hand), so it falls back to the staff ID, then to an empty string.
+Profile profileFromRow(Map<String, dynamic> row) => Profile(
+  userId: row['id'] as String,
+  displayName:
+      row['display_name'] as String? ?? row['staff_id'] as String? ?? '',
+  staffId: row['staff_id'] as String?,
+  mustChangePassword: row['must_change_password'] as bool,
+);
+
 /// Gotrue error codes that mean the session can't be refreshed.
 const _expiredAuthCodes = {
   'refresh_token_not_found',
@@ -204,7 +210,7 @@ const _expiredAuthCodes = {
 
 /// Maps an exception from the Supabase client to a [ServerFailure].
 ServerFailure mapServerError(Object e) => switch (e) {
-  _Fail(:final code) => ServerFailure(code),
+  _Fail(:final code, :final cause) => ServerFailure(code, cause: cause),
   SocketException() ||
   ClientException() ||
   TimeoutException() ||
@@ -233,6 +239,7 @@ ServerFailure mapServerError(Object e) => switch (e) {
 
 /// A failure decided in this adapter, thrown inside [SupabaseServerApi._guard].
 class _Fail implements Exception {
-  const _Fail(this.code);
+  const _Fail(this.code, [this.cause]);
   final String code;
+  final String? cause;
 }
