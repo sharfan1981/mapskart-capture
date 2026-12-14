@@ -1,13 +1,21 @@
+import 'package:mapskart_capture/core/l10n.dart';
 import 'package:mapskart_capture/core/theme/pulse_tokens.dart';
 import 'package:mapskart_capture/features/auth/data/auth_service.dart';
+import 'package:mapskart_capture/features/auth/presentation/role_label.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ProfileCard extends StatelessWidget {
-  const ProfileCard({required this.session, super.key});
+  const ProfileCard({
+    required this.session,
+    required this.onSwitchProject,
+    super.key,
+  });
   final Session session;
+  final VoidCallback onSwitchProject;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -41,7 +49,7 @@ class ProfileCard extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '${session.role} · ${session.projectName}',
+                  '${roleLabel(l10n, session.role)} · ${session.projectName}',
                   style: const TextStyle(
                     fontSize: 12,
                     color: PulseColors.inkMuted,
@@ -49,6 +57,10 @@ class ProfileCard extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+          TextButton(
+            onPressed: onSwitchProject,
+            child: Text(l10n.switchProject),
           ),
         ],
       ),

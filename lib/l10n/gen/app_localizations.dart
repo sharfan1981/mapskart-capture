@@ -229,6 +229,108 @@ abstract class AppLocalizations {
   /// **'Couldn\'t sign in. Check your details and try again.'**
   String get signInFailed;
 
+  /// No description provided for @signInInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong staff ID or password. Try again.'**
+  String get signInInvalid;
+
+  /// No description provided for @signInOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Sign in once with signal.'**
+  String get signInOffline;
+
+  /// No description provided for @signInNoProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account isn\'t in any project yet. Ask your project manager.'**
+  String get signInNoProjects;
+
+  /// No description provided for @roleAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get roleAdmin;
+
+  /// No description provided for @roleUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Data collector'**
+  String get roleUser;
+
+  /// No description provided for @chooseProjectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a project'**
+  String get chooseProjectTitle;
+
+  /// No description provided for @chooseProjectSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trees you capture are saved to this project.'**
+  String get chooseProjectSubtitle;
+
+  /// No description provided for @chooseProjectEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re not in any project. Ask your project manager.'**
+  String get chooseProjectEmpty;
+
+  /// No description provided for @switchProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch project'**
+  String get switchProject;
+
+  /// No description provided for @changePasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a new password'**
+  String get changePasswordTitle;
+
+  /// No description provided for @changePasswordSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your own password before you start.'**
+  String get changePasswordSubtitle;
+
+  /// No description provided for @newPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get newPasswordLabel;
+
+  /// No description provided for @confirmPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get confirmPasswordLabel;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters.'**
+  String get passwordTooShort;
+
+  /// No description provided for @passwordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords don\'t match.'**
+  String get passwordMismatch;
+
+  /// No description provided for @savePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Save password'**
+  String get savePassword;
+
+  /// No description provided for @changePasswordFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t change the password. Try again.'**
+  String get changePasswordFailed;
+
   /// No description provided for @settings.
   ///
   /// In en, this message translates to:

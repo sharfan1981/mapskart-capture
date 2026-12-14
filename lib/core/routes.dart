@@ -3,6 +3,8 @@ import 'package:mapskart_core/mapskart_core.dart';
 /// Route paths, in one place.
 abstract final class Routes {
   static const signIn = '/sign-in';
+  static const changePassword = '/change-password';
+  static const chooseProject = '/choose-project';
   static const home = '/';
   static const map = '/map';
   static const settings = '/settings';

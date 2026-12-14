@@ -18,6 +18,24 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../fixtures.dart';
 
+/// A stored session in the stub's single project.
+final String _signedIn = jsonEncode({
+  'userId': 'local',
+  'displayName': 'a',
+  'staffId': 'a',
+  'memberships': [
+    {
+      'projectId': '00000000-0000-4000-8000-000000000001',
+      'projectName': 'POC Nilai',
+      'role': 'user',
+      'tagPrefix': 'T-',
+      'collectorCode': 'XX',
+    },
+  ],
+  'activeProjectId': '00000000-0000-4000-8000-000000000001',
+  'mustChangePassword': false,
+});
+
 /// A 1×1 PNG, so Image.memory has something real to decode.
 final Uint8List _png = base64Decode(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwAD'
@@ -59,10 +77,7 @@ Future<void> _pumpSignedIn(WidgetTester tester) async {
     ..physicalSize = const Size(390 * 3, 844 * 3)
     ..devicePixelRatio = 3;
   addTearDown(tester.view.reset);
-  SharedPreferences.setMockInitialValues({
-    'session.v1':
-        '{"staffId":"a","displayName":"a","role":"r","projectName":"P"}',
-  });
+  SharedPreferences.setMockInitialValues({'session.v2': _signedIn});
   final prefs = await SharedPreferences.getInstance();
   await tester.pumpWidget(
     ProviderScope(
@@ -282,10 +297,7 @@ void main() {
       ..physicalSize = const Size(390 * 3, 844 * 3)
       ..devicePixelRatio = 3;
     addTearDown(tester.view.reset);
-    SharedPreferences.setMockInitialValues({
-      'session.v1':
-          '{"staffId":"a","displayName":"a","role":"r","projectName":"P"}',
-    });
+    SharedPreferences.setMockInitialValues({'session.v2': _signedIn});
     final prefs = await SharedPreferences.getInstance();
     final container = ProviderContainer.test(
       overrides: [
@@ -385,10 +397,7 @@ void main() {
         ..physicalSize = const Size(390 * 3, 844 * 3)
         ..devicePixelRatio = 3;
       addTearDown(tester.view.reset);
-      SharedPreferences.setMockInitialValues({
-        'session.v1':
-            '{"staffId":"a","displayName":"a","role":"r","projectName":"P"}',
-      });
+      SharedPreferences.setMockInitialValues({'session.v2': _signedIn});
       final prefs = await SharedPreferences.getInstance();
       final container = ProviderContainer.test(
         overrides: [

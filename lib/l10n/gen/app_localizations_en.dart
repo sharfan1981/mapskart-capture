@@ -82,6 +82,62 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t sign in. Check your details and try again.';
 
   @override
+  String get signInInvalid => 'Wrong staff ID or password. Try again.';
+
+  @override
+  String get signInOffline => 'No connection. Sign in once with signal.';
+
+  @override
+  String get signInNoProjects =>
+      'Your account isn\'t in any project yet. Ask your project manager.';
+
+  @override
+  String get roleAdmin => 'Admin';
+
+  @override
+  String get roleUser => 'Data collector';
+
+  @override
+  String get chooseProjectTitle => 'Choose a project';
+
+  @override
+  String get chooseProjectSubtitle =>
+      'Trees you capture are saved to this project.';
+
+  @override
+  String get chooseProjectEmpty =>
+      'You\'re not in any project. Ask your project manager.';
+
+  @override
+  String get switchProject => 'Switch project';
+
+  @override
+  String get changePasswordTitle => 'Set a new password';
+
+  @override
+  String get changePasswordSubtitle =>
+      'Choose your own password before you start.';
+
+  @override
+  String get newPasswordLabel => 'New password';
+
+  @override
+  String get confirmPasswordLabel => 'Confirm new password';
+
+  @override
+  String get passwordTooShort => 'Use at least 8 characters.';
+
+  @override
+  String get passwordMismatch => 'The passwords don\'t match.';
+
+  @override
+  String get savePassword => 'Save password';
+
+  @override
+  String get changePasswordFailed =>
+      'Couldn\'t change the password. Try again.';
+
+  @override
   String get settings => 'Settings';
 
   @override

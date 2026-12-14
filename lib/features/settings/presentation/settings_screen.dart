@@ -71,7 +71,11 @@ class SettingsScreen extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: 20,
                 children: [
-                  if (session != null) ProfileCard(session: session),
+                  if (session != null)
+                    ProfileCard(
+                      session: session,
+                      onSwitchProject: () => context.go(Routes.chooseProject),
+                    ),
                   SettingsGroup(
                     title: l10n.dataAndSync,
                     children: [
