@@ -24,6 +24,16 @@ class TreeRepository {
   List<TreeRecord> _records;
   final _changes = StreamController<List<TreeRecord>>.broadcast();
 
+  /// Writes run one at a time, each starting from the records the previous
+  /// one left, so a sync marking records can't undo an edit saved meanwhile.
+  Future<void> _lastWrite = Future.value();
+
+  Future<T> _serial<T>(Future<T> Function() write) {
+    final result = _lastWrite.then((_) => write());
+    _lastWrite = result.then<void>((_) {}, onError: (Object _) {});
+    return result;
+  }
+
   /// Drafts from [newDraft] not saved yet: id → the number of their
   /// generated tag. The counter is raised on first save, so an abandoned
   /// draft doesn't burn a number.
@@ -81,7 +91,7 @@ class TreeRepository {
   Future<Result<TreeRecord, PersistFailure>> put(
     TreeRecord record, {
     required RecordStatus status,
-  }) async {
+  }) => _serial(() async {
     final saved = record.copyWith(
       status: status,
       synced: false,
@@ -102,20 +112,19 @@ class TreeRepository {
       case Err(:final failure):
         return Err(failure);
     }
-  }
+  });
 
   /// Replaces every record at once (used to adopt old records).
-  Future<Result<void, PersistFailure>> replaceAll(
-    List<TreeRecord> records,
-  ) async {
-    final next = [...records];
-    final result = await _store.writeAll(next);
-    if (result case Ok()) {
-      _records = next;
-      _changes.add(all);
-    }
-    return result;
-  }
+  Future<Result<void, PersistFailure>> replaceAll(List<TreeRecord> records) =>
+      _serial(() async {
+        final next = [...records];
+        final result = await _store.writeAll(next);
+        if (result case Ok()) {
+          _records = next;
+          _changes.add(all);
+        }
+        return result;
+      });
 
   Future<void> _raiseCounterFor(TreeRecord saved) async {
     final pending = _unsavedNumbers.remove(saved.id);
@@ -126,10 +135,23 @@ class TreeRepository {
   }
 
   /// Marks the given records as synced (called after a successful upload).
-  Future<Result<void, PersistFailure>> markSynced(Set<String> ids) async {
+  ///
+  /// With [versions] (id → the `updatedAt` that was uploaded), a record
+  /// edited since then is left unsynced, so the edit is uploaded next time.
+  Future<Result<void, PersistFailure>> markSynced(
+    Set<String> ids, {
+    Map<String, DateTime>? versions,
+  }) => _serial(() async {
+    bool uploaded(TreeRecord r) {
+      if (!ids.contains(r.id)) return false;
+      final sent = versions?[r.id];
+      return versions == null ||
+          (sent != null && r.updatedAt.isAtSameMomentAs(sent));
+    }
+
     final next = [
       for (final r in _records)
-        if (ids.contains(r.id)) r.copyWith(synced: true) else r,
+        if (uploaded(r)) r.copyWith(synced: true) else r,
     ];
     final result = await _store.writeAll(next);
     if (result case Ok()) {
@@ -137,7 +159,7 @@ class TreeRepository {
       _changes.add(all);
     }
     return result;
-  }
+  });
 
   Future<void> dispose() => _changes.close();
 

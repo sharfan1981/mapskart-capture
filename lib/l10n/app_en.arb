@@ -515,6 +515,31 @@
       }
     }
   },
+  "syncBusy": "A sync is already running.",
+  "syncRunning": "Syncing…",
+  "syncWaitingForWifi": "Waiting for Wi-Fi to send photos. Records stay safe on this phone.",
+  "syncOffline": "No connection. Records stay safe on this phone and sync when you're back online.",
+  "syncSignInAgain": "Your session has ended. Sign in again to sync. Records stay safe on this phone.",
+  "syncNeedsAttention": "{count, plural, =1{1 tree needs attention before it can sync.} other{{count} trees need attention before they can sync.}} Records stay safe on this phone.",
+  "@syncNeedsAttention": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pillSyncing": "Syncing",
+  "pillWaitingForWifi": "Waiting for Wi-Fi",
+  "pillOffline": "Offline",
+  "pillSignInAgain": "Sign in again",
+  "pillNeedsAttention": "{count, plural, =1{1 needs attention} other{{count} need attention}}",
+  "@pillNeedsAttention": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "fieldDefaults": "Field defaults",
   "dbhMeasuredAt": "DBH measured at",
   "requiredGpsAccuracy": "Required GPS accuracy",

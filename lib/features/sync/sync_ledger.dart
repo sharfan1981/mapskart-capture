@@ -1,0 +1,86 @@
+import 'dart:convert';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mapskart_capture/core/providers.dart';
+import 'package:mapskart_core/mapskart_core.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// What sync has confirmed so far for records not yet accepted: the photos
+/// the server has, and the server's last rejection. Kept in prefs
+/// (`sync.ledger.v1`), so a killed app doesn't upload photos twice.
+///
+/// Shape: `{treeId: {photos: {kind: photoKey}, rejection, rejectedAt}}`.
+class SyncLedger {
+  SyncLedger(this._prefs) : _trees = _read(_prefs);
+
+  static const _key = 'sync.ledger.v1';
+
+  final SharedPreferences _prefs;
+  final Map<String, Map<String, Object?>> _trees;
+
+  static Map<String, Map<String, Object?>> _read(SharedPreferences prefs) {
+    final raw = prefs.getString(_key);
+    if (raw == null) return {};
+    try {
+      return {
+        for (final MapEntry(:key, :value) in (jsonDecode(raw) as Map).entries)
+          key as String: (value as Map).cast<String, Object?>(),
+      };
+    } on Object {
+      // Losing the ledger only costs re-uploads; records are untouched.
+      return {};
+    }
+  }
+
+  Future<void> _write() => _prefs.setString(_key, jsonEncode(_trees));
+
+  Map<String, Object?> _entry(String treeId) =>
+      _trees.putIfAbsent(treeId, () => {});
+
+  /// Whether the server has the photo stored under [photoKey]. A retaken
+  /// photo has a new key, so it is uploaded again.
+  bool photoUploaded(String treeId, PhotoKind kind, String photoKey) {
+    final photos = _trees[treeId]?['photos'];
+    return photos is Map && photos[kind.name] == photoKey;
+  }
+
+  Future<void> markPhotoUploaded(
+    String treeId,
+    PhotoKind kind,
+    String photoKey,
+  ) async {
+    final entry = _entry(treeId);
+    final photos = (entry['photos'] as Map?)?.cast<String, Object?>() ?? {};
+    entry['photos'] = {...photos, kind.name: photoKey};
+    await _write();
+  }
+
+  /// The server's rejection code, or null.
+  String? rejection(String treeId) => _trees[treeId]?['rejection'] as String?;
+
+  /// The record's `updatedAt` when it was rejected.
+  DateTime? rejectedAt(String treeId) {
+    final raw = _trees[treeId]?['rejectedAt'];
+    return raw is String ? DateTime.tryParse(raw) : null;
+  }
+
+  Future<void> markRejected(
+    String treeId,
+    String code,
+    DateTime updatedAt,
+  ) async {
+    _entry(treeId)
+      ..['rejection'] = code
+      ..['rejectedAt'] = updatedAt.toUtc().toIso8601String();
+    await _write();
+  }
+
+  /// Forgets [treeId] (after the server accepted it).
+  Future<void> clear(String treeId) async {
+    if (_trees.remove(treeId) != null) await _write();
+  }
+}
+
+final syncLedgerProvider = Provider<SyncLedger>(
+  (ref) => SyncLedger(ref.watch(sharedPreferencesProvider)),
+);

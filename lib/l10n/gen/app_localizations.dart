@@ -1543,6 +1543,72 @@ abstract class AppLocalizations {
   /// **'Sync failed ({code}). Records stay safe on this phone.'**
   String syncFailed(String code);
 
+  /// No description provided for @syncBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'A sync is already running.'**
+  String get syncBusy;
+
+  /// No description provided for @syncRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get syncRunning;
+
+  /// No description provided for @syncWaitingForWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for Wi-Fi to send photos. Records stay safe on this phone.'**
+  String get syncWaitingForWifi;
+
+  /// No description provided for @syncOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Records stay safe on this phone and sync when you\'re back online.'**
+  String get syncOffline;
+
+  /// No description provided for @syncSignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has ended. Sign in again to sync. Records stay safe on this phone.'**
+  String get syncSignInAgain;
+
+  /// No description provided for @syncNeedsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 tree needs attention before it can sync.} other{{count} trees need attention before they can sync.}} Records stay safe on this phone.'**
+  String syncNeedsAttention(int count);
+
+  /// No description provided for @pillSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing'**
+  String get pillSyncing;
+
+  /// No description provided for @pillWaitingForWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for Wi-Fi'**
+  String get pillWaitingForWifi;
+
+  /// No description provided for @pillOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get pillOffline;
+
+  /// No description provided for @pillSignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again'**
+  String get pillSignInAgain;
+
+  /// No description provided for @pillNeedsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 needs attention} other{{count} need attention}}'**
+  String pillNeedsAttention(int count);
+
   /// No description provided for @fieldDefaults.
   ///
   /// In en, this message translates to:

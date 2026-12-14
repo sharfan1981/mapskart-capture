@@ -852,6 +852,58 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get syncBusy => 'A sync is already running.';
+
+  @override
+  String get syncRunning => 'Syncing…';
+
+  @override
+  String get syncWaitingForWifi =>
+      'Waiting for Wi-Fi to send photos. Records stay safe on this phone.';
+
+  @override
+  String get syncOffline =>
+      'No connection. Records stay safe on this phone and sync when you\'re back online.';
+
+  @override
+  String get syncSignInAgain =>
+      'Your session has ended. Sign in again to sync. Records stay safe on this phone.';
+
+  @override
+  String syncNeedsAttention(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trees need attention before they can sync.',
+      one: '1 tree needs attention before it can sync.',
+    );
+    return '$_temp0 Records stay safe on this phone.';
+  }
+
+  @override
+  String get pillSyncing => 'Syncing';
+
+  @override
+  String get pillWaitingForWifi => 'Waiting for Wi-Fi';
+
+  @override
+  String get pillOffline => 'Offline';
+
+  @override
+  String get pillSignInAgain => 'Sign in again';
+
+  @override
+  String pillNeedsAttention(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count need attention',
+      one: '1 needs attention',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get fieldDefaults => 'Field defaults';
 
   @override

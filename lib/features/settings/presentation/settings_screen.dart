@@ -27,12 +27,25 @@ class SettingsScreen extends ConsumerWidget {
     if (!context.mounted) return;
     final l10n = context.l10n;
     showMessage(context, switch (result) {
-      Ok(:final value) => l10n.syncDone(value),
-      Err(failure: SyncFailure(code: 'not_configured')) =>
-        l10n.syncNotConfigured,
-      Err(:final failure) => l10n.syncFailed(failure.code),
+      Done(:final count) => l10n.syncDone(count),
+      Running() => l10n.syncBusy,
+      SyncFailed(code: 'not_configured') => l10n.syncNotConfigured,
+      _ => _syncDetail(l10n, result) ?? l10n.syncDone(0),
     });
   }
+
+  /// The line under "trees waiting" for states worth saying; else null.
+  static String? _syncDetail(AppLocalizations l10n, SyncState state) =>
+      switch (state) {
+        Running() => l10n.syncRunning,
+        WaitingForWifi() => l10n.syncWaitingForWifi,
+        Offline() => l10n.syncOffline,
+        SignInAgain() => l10n.syncSignInAgain,
+        NeedsAttention(:final count) => l10n.syncNeedsAttention(count),
+        SyncFailed(code: 'not_configured') => null,
+        SyncFailed(:final code) => l10n.syncFailed(code),
+        Idle() || Done() => null,
+      };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -40,6 +53,7 @@ class SettingsScreen extends ConsumerWidget {
     final s = ref.watch(settingsProvider);
     final session = ref.watch(sessionProvider);
     final pending = ref.watch(pendingSyncProvider).length;
+    final syncState = ref.watch(syncStatusProvider);
     final settings = ref.read(settingsProvider.notifier);
     return Scaffold(
       body: SafeArea(
@@ -94,9 +108,11 @@ class SettingsScreen extends ConsumerWidget {
                       ),
                       ActionRow(
                         label: l10n.treesWaiting(pending),
-                        detail: pending == 0
-                            ? l10n.syncStatusClear
-                            : l10n.syncStatusPending,
+                        detail:
+                            _syncDetail(l10n, syncState) ??
+                            (pending == 0
+                                ? l10n.syncStatusClear
+                                : l10n.syncStatusPending),
                         action: l10n.syncNow,
                         onPressed: () => _sync(context, ref),
                       ),
