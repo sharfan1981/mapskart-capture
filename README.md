@@ -47,8 +47,9 @@ Optional: add `"PLANTNET_PROJECT": "all"` to the file for world flora.
   `localhost`, `sharfan1981.github.io`) is added under *Authorised domains* at
   my.plantnet.org. The key is readable inside any web build, so keep it
   restricted to your domains.
-- **The live site** gets the key from the `PLANTNET_API_KEY` repository secret
-  (Settings → Secrets and variables → Actions).
+- **The live site** (GitHub Pages) is built with no Pl@ntNet key, because
+  anything in a public web bundle is readable by visitors. Photo ID there
+  reports that it isn't set up; search the offline species list instead.
 
 Checks (the PR gate):
 
