@@ -149,8 +149,10 @@ Future<void> _review(
   String? note,
 }) => tx.execute(
   Sql.named('''
-    insert into public.reviews (tree_id, state, note, reviewer_id)
-    values (@t:uuid, @s, @n, auth.uid())'''),
+    insert into public.reviews
+      (tree_id, state, note, reviewer_id, tree_updated_at)
+    values (@t:uuid, @s, @n, auth.uid(),
+            (select t.updated_at from public.trees t where t.id = @t:uuid))'''),
   parameters: {'t': treeId, 's': state, 'n': note},
 );
 
@@ -292,6 +294,19 @@ void main() {
           _item(id: _pushed1, tag: 'T-AD-00002', project: projectB),
         ]),
         throwsA(isA<ServerException>().having((e) => e.code, 'code', '42501')),
+      );
+    });
+
+    test('push_rejects_batch_over_200', () async {
+      await expectLater(
+        pushAs(userA, projectA, [
+          for (var i = 0; i < 201; i++) <String, Object?>{},
+        ]),
+        throwsA(
+          isA<ServerException>()
+              .having((e) => e.code, 'code', '22023')
+              .having((e) => e.message, 'message', 'invalid'),
+        ),
       );
     });
 
@@ -540,16 +555,18 @@ void main() {
         );
         final history = await _rows(
           tx,
-          'select state, reviewer_id::text from public.reviews '
+          'select state, reviewer_id::text, '
+          'tree_updated_at = @u::timestamptz from public.reviews '
           'where tree_id = @t:uuid order by id',
-          {'t': _pushed1},
+          {'t': _pushed1, 'u': _t1},
         );
         return (state.single.first, history);
       });
       expect(state, 'resubmitted');
+      // The system row names the new version; the approval the old one.
       expect(history, [
-        ['approved', adminA],
-        ['resubmitted', null],
+        ['approved', adminA, false],
+        ['resubmitted', null, true],
       ]);
     });
 

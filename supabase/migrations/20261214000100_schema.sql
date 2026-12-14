@@ -177,7 +177,10 @@ create table public.qc_results (
   at       timestamptz not null default now(),
   constraint qc_results_pkey primary key (id),
   constraint qc_results_tree_id_fkey foreign key (tree_id)
-    references public.trees (id) on delete cascade
+    references public.trees (id) on delete cascade,
+  -- QcSeverity in mapskart_core.
+  constraint qc_results_severity_check
+    check (severity in ('pass', 'warn', 'fail'))
 );
 
 create index qc_results_tree_id_idx on public.qc_results (tree_id);
@@ -193,7 +196,13 @@ create table public.reviews (
   -- Null when the state was set by the system (e.g. resubmitted on sync).
   reviewer_id uuid,
   note        text,
-  at          timestamptz not null default now(),
+  -- The trees.updated_at the reviewer saw. A client review must name the
+  -- tree's current version (trigger in the RLS migration), so an approval
+  -- can't land on a version nobody reviewed.
+  tree_updated_at timestamptz,
+  -- clock_timestamp(), not now(): now() is the transaction start, which
+  -- could order a review before a push that committed after it.
+  at          timestamptz not null default clock_timestamp(),
   constraint reviews_pkey primary key (id),
   constraint reviews_tree_id_fkey foreign key (tree_id)
     references public.trees (id) on delete cascade,
@@ -252,6 +261,8 @@ create table public.species_list (
   project_id      uuid        not null,
   scientific_name text        not null,
   local_name      text,
+  -- Hidden species stay on the dashboard list but are not offered on phones.
+  shown_on_phones boolean     not null default true,
   created_at      timestamptz not null default now(),
   constraint species_list_pkey primary key (id),
   constraint species_list_project_id_fkey foreign key (project_id)

@@ -21,8 +21,30 @@ void main() {
   });
 
   test('summary_uses_photo_dbh_when_method_is_photo', () {
-    final r = completeTree().copyWith(dbhMethod: DbhMethod.photo);
-    expect(TreeSummary.of(r, requiredGpsMeters: 5).dbhCm, r.dbhCm);
+    // 1 m reference, 160 px tall on a 400x800 trunk photo; the trunk line
+    // is 120 px wide, so 0.75 m (75 cm).
+    const measure = PhotoMeasure(
+      photo: PhotoKind.trunk,
+      scale: PhotoScale(
+        a: ImagePoint(0.5, 0.55),
+        b: ImagePoint(0.5, 0.75),
+        meters: 1,
+        imageWidth: 400,
+        imageHeight: 800,
+      ),
+      a: ImagePoint(0.35, 0.5),
+      b: ImagePoint(0.65, 0.5),
+    );
+    final r = completeTree().copyWith(
+      dbhMethod: DbhMethod.photo,
+      photoMeasures: {PhotoTarget.dbh: measure},
+    );
+    final dbh = TreeSummary.of(r, requiredGpsMeters: 5).dbhCm;
+    expect(dbh, isNotNull);
+    expect(dbh, r.dbhCm);
+    expect(dbh, closeTo(75, 0.01));
+    // Not the girth-derived value (81 cm girth -> ~25.8 cm).
+    expect(dbh, isNot(closeTo(r.girthCm! / math.pi, 0.01)));
   });
 
   test('summary_qc_rows_cover_every_check', () {

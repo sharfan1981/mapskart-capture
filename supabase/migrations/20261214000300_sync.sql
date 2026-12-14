@@ -12,7 +12,8 @@
 -- sync_push error contract:
 --   * whole call: raises errcode 42501, message 'not_member', when the
 --     caller is not a member of p_project (Super Admin included); raises
---     errcode 22023, message 'invalid', when p_items is not a JSON array.
+--     errcode 22023, message 'invalid', when p_items is not a JSON array
+--     or holds more than 200 items.
 --   * per item, in `rejected` with the record id (the raw text when it is
 --     not a uuid, null when absent):
 --       wrong_project  record.projectId is not p_project
@@ -105,6 +106,11 @@ begin
   if p_items is null or jsonb_typeof(p_items) <> 'array' then
     raise exception 'invalid' using errcode = '22023',
       detail = 'p_items must be a JSON array';
+  end if;
+
+  if jsonb_array_length(p_items) > 200 then
+    raise exception 'invalid' using errcode = '22023',
+      detail = 'p_items may hold at most 200 items';
   end if;
 
   for v_item in select e.value from jsonb_array_elements(p_items) e loop
@@ -365,8 +371,9 @@ begin
       -- (same updatedAt) adds nothing.
       if v_state in ('approved', 'sent_back')
          and (v_old_updated is null or v_updated > v_old_updated) then
-        insert into public.reviews (tree_id, state, reviewer_id)
-        values (v_id, 'resubmitted', null);
+        insert into public.reviews
+          (tree_id, state, reviewer_id, tree_updated_at)
+        values (v_id, 'resubmitted', null, v_updated);
       end if;
 
       if v_dev_name is not null then

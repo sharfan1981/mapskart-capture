@@ -55,7 +55,7 @@ Future<void> _seedProjectBExtras(TxSession tx) => _asOwner(tx, '''
     ('$treeUserB', 'fullTree',
      'projects/$projectB/trees/$treeUserB/fullTree.jpg');
   insert into public.qc_results (tree_id, check_name, severity) values
-    ('$treeUserB', 'gps_accuracy', 'warning');
+    ('$treeUserB', 'gps_accuracy', 'warn');
   insert into public.reviews (tree_id, state, reviewer_id) values
     ('$treeUserB', 'sent_back', '$superId');
 ''');
@@ -72,13 +72,31 @@ Future<List<String>> _treeIds(TxSession tx) async {
   return [for (final r in rows) r.first! as String];
 }
 
-Future<void> _insertReview(TxSession tx, String treeId, String reviewer) =>
-    tx.execute(
-      Sql.named('''
-        insert into public.reviews (tree_id, state, reviewer_id)
-        values (@t:uuid, 'approved', @r:uuid)'''),
-      parameters: {'t': treeId, 'r': reviewer},
-    );
+/// Inserts a review naming the tree's current version (as the caller sees
+/// it; null when the caller can't see the tree).
+Future<void> _insertReview(
+  TxSession tx,
+  String treeId,
+  String reviewer, {
+  String state = 'approved',
+}) => tx.execute(
+  Sql.named('''
+    insert into public.reviews (tree_id, state, reviewer_id, tree_updated_at)
+    values (@t:uuid, @s, @r:uuid,
+            (select t.updated_at from public.trees t where t.id = @t:uuid))'''),
+  parameters: {'t': treeId, 's': state, 'r': reviewer},
+);
+
+/// The ids from org_candidates(project) as the caller.
+Future<List<String>> _candidates(TxSession tx, String project) async {
+  final rows = await tx.execute(
+    Sql.named(
+      'select user_id::text from public.org_candidates(@p:uuid) order by 1',
+    ),
+    parameters: {'p': project},
+  );
+  return [for (final r in rows) r.first! as String];
+}
 
 Future<void> _insertMember(
   TxSession tx, {
@@ -255,6 +273,72 @@ void main() {
       );
     });
 
+    test('admin_cannot_review_stale_tree_version', () async {
+      await expectLater(
+        asUser(adminA, (tx) async {
+          await seedFixture(tx);
+          // The version the Admin saw, one minute before the current one.
+          await tx.execute(
+            Sql.named('''
+              insert into public.reviews
+                (tree_id, state, reviewer_id, tree_updated_at)
+              select t.id, 'approved', @r:uuid,
+                     t.updated_at - interval '1 minute'
+                from public.trees t where t.id = @t:uuid'''),
+            parameters: {'t': treeUserA, 'r': adminA},
+          );
+        }),
+        throwsA(
+          isA<ServerException>()
+              .having((e) => e.code, 'code', '42501')
+              .having((e) => e.message, 'message', 'stale_tree_version'),
+        ),
+      );
+      // Without a version at all: also rejected.
+      await expectLater(
+        asUser(adminA, (tx) async {
+          await seedFixture(tx);
+          await tx.execute(
+            Sql.named('''
+              insert into public.reviews (tree_id, state, reviewer_id)
+              values (@t:uuid, 'approved', @r:uuid)'''),
+            parameters: {'t': treeUserA, 'r': adminA},
+          );
+        }),
+        _deniedRls,
+      );
+    });
+
+    test('review_at_uses_clock_time', () async {
+      // now() is the transaction start; the review is inserted later in the
+      // same transaction, so a clock_timestamp() default is strictly later.
+      final later = await asUser(adminA, (tx) async {
+        await seedFixture(tx);
+        await _insertReview(tx, treeUserA, adminA);
+        final rows = await tx.execute(
+          Sql.named(
+            'select at > now() from public.reviews where tree_id = @t:uuid',
+          ),
+          parameters: {'t': treeUserA},
+        );
+        return rows.single.first;
+      });
+      expect(later, isTrue);
+    });
+
+    test('user_or_admin_cannot_insert_resubmitted_review', () async {
+      for (final who in [userA, adminA]) {
+        await expectLater(
+          asUser(who, (tx) async {
+            await seedFixture(tx);
+            await _insertReview(tx, treeUserA, who, state: 'resubmitted');
+          }),
+          _deniedRls,
+          reason: who,
+        );
+      }
+    });
+
     test('user_cannot_insert_review', () async {
       await expectLater(
         asUser(userA, (tx) async {
@@ -298,6 +382,40 @@ void main() {
         }),
         _deniedRls,
       );
+    });
+
+    test('admin_lists_org_candidates', () async {
+      final ids = await asUser(adminA, (tx) async {
+        await seedFixture(tx);
+        return await _candidates(tx, projectA);
+      });
+      // userB is in pB (same organisation) and not in pA; adminA and userA
+      // are already in pA.
+      expect(ids, [userB]);
+    });
+
+    test('user_cannot_list_org_candidates', () async {
+      final result = await asUser(userA, (tx) async {
+        await seedFixture(tx);
+        return (
+          await _candidates(tx, projectA),
+          // shares_organisation answers nothing for a non-Admin either.
+          (await tx.execute(
+            Sql.named('select public.shares_organisation(@p:uuid, @u:uuid)'),
+            parameters: {'p': projectA, 'u': userB},
+          )).single.first,
+        );
+      });
+      expect(result.$1, isEmpty);
+      expect(result.$2, isFalse);
+    });
+
+    test('admin_cannot_list_candidates_of_other_project', () async {
+      final ids = await asUser(adminA, (tx) async {
+        await seedFixture(tx);
+        return await _candidates(tx, projectB);
+      });
+      expect(ids, isEmpty);
     });
 
     test('admin_cannot_add_user_from_other_organisation', () async {

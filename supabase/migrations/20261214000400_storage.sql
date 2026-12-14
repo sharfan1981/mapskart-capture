@@ -26,15 +26,6 @@ values
 on conflict (id) do nothing;
 
 -- ---------------------------------------------------------------------------
--- species_list: the spec's "shown on phones" flag, missing from the schema
--- migration and needed by the demo seed. Hidden species stay on the
--- dashboard list but are not offered on phones.
--- ---------------------------------------------------------------------------
-
-alter table public.species_list
-  add column shown_on_phones boolean not null default true;
-
--- ---------------------------------------------------------------------------
 -- Path helpers
 -- ---------------------------------------------------------------------------
 

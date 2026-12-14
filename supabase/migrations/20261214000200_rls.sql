@@ -64,6 +64,8 @@ $$;
 -- True when p_user is already a member of another project in the same
 -- organisation as p_project. An Admin may add only such people (R8); new
 -- accounts are created and added server-side.
+-- Answers only for an Admin of p_project or a Super Admin (false for anyone
+-- else), so it is not a membership oracle for arbitrary callers.
 create function public.shares_organisation(p_project uuid, p_user uuid)
 returns boolean
 language sql
@@ -71,7 +73,8 @@ stable
 security definer
 set search_path = ''
 as $$
-  select exists (
+  select (public.is_super_admin() or public.project_role(p_project) = 'admin')
+     and exists (
     select 1
       from public.project_members m
       join public.projects pm on pm.id = m.project_id
@@ -82,6 +85,37 @@ as $$
   );
 $$;
 
+-- The people an Admin may add to p_project (R8): members of OTHER projects
+-- in the same organisation who are not in p_project yet. Only an Admin of
+-- p_project or a Super Admin gets rows; anyone else gets zero rows.
+create function public.org_candidates(p_project uuid)
+returns table (user_id uuid, display_name text, staff_id text)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select p.id, p.display_name, p.staff_id
+    from public.profiles p
+   where (public.is_super_admin() or public.project_role(p_project) = 'admin')
+     and exists (
+       select 1
+         from public.project_members m
+         join public.projects pm on pm.id = m.project_id
+         join public.projects pt on pt.id = p_project
+        where m.user_id = p.id
+          and m.project_id <> p_project
+          and pm.organisation_id = pt.organisation_id
+     )
+     and not exists (
+       select 1
+         from public.project_members x
+        where x.project_id = p_project
+          and x.user_id = p.id
+     )
+   order by p.display_name, p.id;
+$$;
+
 revoke execute on function public.is_super_admin() from public, anon;
 revoke execute on function public.project_role(uuid) from public, anon;
 revoke execute on function public.can_see_project(uuid) from public, anon;
@@ -90,6 +124,9 @@ grant execute on function public.project_role(uuid) to authenticated, service_ro
 grant execute on function public.can_see_project(uuid) to authenticated, service_role;
 revoke execute on function public.shares_organisation(uuid, uuid) from public, anon;
 grant execute on function public.shares_organisation(uuid, uuid)
+  to authenticated, service_role;
+revoke execute on function public.org_candidates(uuid) from public, anon;
+grant execute on function public.org_candidates(uuid)
   to authenticated, service_role;
 
 -- ---------------------------------------------------------------------------
@@ -123,8 +160,14 @@ to authenticated;
 
 -- Reviews are append-only history. Only these columns: `id` and `at` stay
 -- server-set, so a client can't date a review to win "latest row wins".
-grant insert (tree_id, state, note, reviewer_id) on public.reviews
+-- tree_updated_at is the tree version the reviewer saw (checked below).
+grant insert (tree_id, state, note, reviewer_id, tree_updated_at)
+  on public.reviews
   to authenticated;
+
+-- Sequences: nothing by default (Supabase grants all on them), then only
+-- the usage that client inserts need (nextval for the bigserial ids).
+revoke all on all sequences in schema public from anon, authenticated;
 
 grant usage on sequence
   public.reviews_id_seq, public.species_list_id_seq
@@ -414,7 +457,8 @@ create policy species_checks_select on public.species_checks
 -- ---------------------------------------------------------------------------
 -- reviews: readable with the tree (Users see reviews on their own trees);
 -- written only by an Admin of the tree's project (or Super Admin), in their
--- own name, as approved or sent_back. 'resubmitted' is set by sync_push.
+-- own name, as approved or sent_back, for the tree's current version
+-- (tree_updated_at, trigger below). 'resubmitted' is set by sync_push.
 -- Append-only: no update or delete.
 -- ---------------------------------------------------------------------------
 
@@ -437,6 +481,75 @@ create policy reviews_insert on public.reviews
       )
     )
   );
+
+-- The tree's current version, locked `for share` until the caller's
+-- transaction ends, for a caller who may review the tree (Super Admin, or
+-- Admin of its project); null for anyone else, and then nothing is locked.
+-- The lock orders a review against sync_push, which holds the tree row
+-- `for update`: a review waits for an in-flight push and then sees its new
+-- version; a push waits for the review and then sees it, and marks the
+-- tree resubmitted.
+create function public.tree_version_for_review(p_tree uuid)
+returns timestamptz
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  v_project uuid;
+  v_updated timestamptz;
+begin
+  select t.project_id into v_project
+    from public.trees t
+   where t.id = p_tree;
+  if v_project is null
+     or not (public.is_super_admin()
+             or public.project_role(v_project) = 'admin') then
+    return null;
+  end if;
+  select t.updated_at into v_updated
+    from public.trees t
+   where t.id = p_tree
+     for share;
+  return v_updated;
+end;
+$$;
+
+revoke execute on function public.tree_version_for_review(uuid)
+  from public, anon;
+grant execute on function public.tree_version_for_review(uuid)
+  to authenticated, service_role;
+
+-- A client review must name the version of the tree it reviewed, and that
+-- must still be the tree's current version (else errcode 42501, message
+-- 'stale_tree_version': reload the tree and review again). Not security
+-- definer, so current_user is the caller: sync_push (security definer)
+-- and the owner are not checked here.
+create function public.reviews_guard_insert()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if current_user = 'authenticated'
+     and (new.tree_updated_at is null
+          or new.tree_updated_at is distinct from
+             public.tree_version_for_review(new.tree_id))
+  then
+    raise exception 'stale_tree_version'
+      using errcode = '42501',
+            detail = 'tree_updated_at must equal the tree''s updated_at';
+  end if;
+  return new;
+end;
+$$;
+
+revoke execute on function public.reviews_guard_insert() from public, anon;
+
+create trigger reviews_guard_insert
+  before insert on public.reviews
+  for each row execute function public.reviews_guard_insert();
 
 -- ---------------------------------------------------------------------------
 -- devices: a user reads their own; an Admin reads those of their project's
