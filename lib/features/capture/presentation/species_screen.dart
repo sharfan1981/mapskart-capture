@@ -8,7 +8,7 @@ import 'package:mapskart_capture/features/capture/presentation/species_id_notifi
 import 'package:mapskart_capture/features/capture/presentation/widgets/capture_scaffold.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/species_search.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/species_suggestions.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_values.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Step 3: genus and species, from a leaf photo or the offline list.

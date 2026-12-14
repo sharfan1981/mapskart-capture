@@ -13,7 +13,7 @@ import 'package:mapskart_capture/features/capture/presentation/species_screen.da
 import 'package:mapskart_capture/features/home/home_screen.dart';
 import 'package:mapskart_capture/features/map/map_screen.dart';
 import 'package:mapskart_capture/features/settings/presentation/settings_screen.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The single app router. Signed-out users go to sign-in; capture steps

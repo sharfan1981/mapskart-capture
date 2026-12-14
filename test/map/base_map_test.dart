@@ -3,12 +3,12 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:mapskart_capture/core/result.dart';
 import 'package:mapskart_capture/features/map/data/google_tile_session.dart';
 import 'package:mapskart_capture/features/map/data/map_keys.dart';
 import 'package:mapskart_capture/features/map/data/tile_source.dart';
 import 'package:mapskart_capture/features/map/domain/base_map.dart';
 import 'package:mapskart_capture/features/settings/data/app_settings.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 
 // The '' values look redundant to the analyzer (no --dart-define at analysis
 // time) but keep these tests independent of keys a build may be given.

@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:mapskart_capture/core/result.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 
 class CameraFailure extends Failure {
   const CameraFailure(super.code, {super.cause});

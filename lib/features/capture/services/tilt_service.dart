@@ -1,8 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mapskart_capture/core/result.dart';
-import 'package:mapskart_capture/features/trees/domain/measurements.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 
 class TiltFailure extends Failure {

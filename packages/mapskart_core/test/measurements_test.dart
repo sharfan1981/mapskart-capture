@@ -1,9 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter_test/flutter_test.dart';
-import 'package:mapskart_capture/features/trees/domain/measurements.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_values.dart';
+import 'package:mapskart_core/mapskart_core.dart';
+import 'package:test/test.dart';
 
 void main() {
   group('heightFromAngles', () {

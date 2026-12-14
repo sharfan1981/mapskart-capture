@@ -9,7 +9,7 @@ import 'package:mapskart_capture/features/capture/presentation/widgets/capture_s
 import 'package:mapskart_capture/features/capture/presentation/widgets/type_coordinates_dialog.dart';
 import 'package:mapskart_capture/features/capture/services/location_service.dart';
 import 'package:mapskart_capture/features/settings/data/settings_repository.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Location: current fix, its accuracy against the target, and actions.

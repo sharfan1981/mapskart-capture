@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mapskart_capture/core/providers.dart';
-import 'package:mapskart_capture/core/result.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthFailure extends Failure {

@@ -1,0 +1,16 @@
+name: mapskart_core
+description: "Shared tree domain for Mapskart Capture and the dashboard."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.14.3
+
+resolution: workspace
+
+dependencies:
+  meta: ^1.19.0
+
+dev_dependencies:
+  test: ^1.25.0
+  very_good_analysis: ^11.1.0

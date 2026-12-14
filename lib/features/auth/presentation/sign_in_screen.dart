@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mapskart_capture/core/l10n.dart';
-import 'package:mapskart_capture/core/result.dart';
 import 'package:mapskart_capture/core/theme/pulse_tokens.dart';
 import 'package:mapskart_capture/core/widgets/app_logo.dart';
 import 'package:mapskart_capture/core/widgets/pulse_buttons.dart';
@@ -8,6 +7,7 @@ import 'package:mapskart_capture/core/widgets/pulse_card.dart';
 import 'package:mapskart_capture/core/widgets/show_message.dart';
 import 'package:mapskart_capture/features/auth/data/auth_service.dart';
 import 'package:mapskart_capture/features/auth/presentation/sign_in_form.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Screen 0: sign in once with signal; the router redirects home after.

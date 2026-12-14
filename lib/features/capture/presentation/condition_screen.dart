@@ -8,9 +8,8 @@ import 'package:mapskart_capture/features/capture/presentation/capture_notifier.
 import 'package:mapskart_capture/features/capture/presentation/widgets/capture_scaffold.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/defect_grid.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/lean_fields.dart';
-import 'package:mapskart_capture/features/trees/domain/measurements.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
 import 'package:mapskart_capture/features/trees/presentation/tree_labels.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Step 4: overall health, defects and the derived risk rating.

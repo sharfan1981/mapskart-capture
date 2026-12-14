@@ -21,6 +21,9 @@ version: 1.0.0+1
 environment:
   sdk: ^3.14.3
 
+workspace:
+  - packages/mapskart_core
+
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
 # consider running `flutter pub upgrade --major-versions`. Alternatively,
@@ -42,6 +45,8 @@ dependencies:
   image_picker: ^1.2.4
   intl: ^0.20.3
   latlong2: ^0.10.1
+  mapskart_core:
+    path: packages/mapskart_core
   material_ui: ^1.1.0
   meta: ^1.19.0
   path_provider: ^2.1.6

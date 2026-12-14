@@ -1,9 +1,7 @@
 import 'package:mapskart_capture/core/format.dart';
 import 'package:mapskart_capture/core/l10n.dart';
 import 'package:mapskart_capture/core/theme/pulse_tokens.dart';
-import 'package:mapskart_capture/features/trees/domain/qc.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_status.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Localized labels for domain enums and QC results. Presentation only.

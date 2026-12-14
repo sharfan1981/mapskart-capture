@@ -1,5 +1,5 @@
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_values.dart';
+import 'package:mapskart_core/src/tree_enums.dart';
+import 'package:mapskart_core/src/tree_values.dart';
 
 /// One tree, as captured in the field. Immutable: edit with [copyWith].
 class TreeRecord {

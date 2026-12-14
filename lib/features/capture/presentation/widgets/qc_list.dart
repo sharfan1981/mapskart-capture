@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mapskart_capture/core/l10n.dart';
 import 'package:mapskart_capture/features/capture/presentation/capture_notifier.dart';
-import 'package:mapskart_capture/features/trees/domain/qc.dart';
 import 'package:mapskart_capture/features/trees/presentation/tree_labels.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The on-site checks, each with a pass / warn / fail mark.

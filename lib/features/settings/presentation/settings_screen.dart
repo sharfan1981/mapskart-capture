@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:mapskart_capture/core/format.dart';
 import 'package:mapskart_capture/core/l10n.dart';
-import 'package:mapskart_capture/core/result.dart';
 import 'package:mapskart_capture/core/routes.dart';
 import 'package:mapskart_capture/core/theme/pulse_tokens.dart';
 import 'package:mapskart_capture/core/widgets/show_message.dart';
@@ -15,9 +14,8 @@ import 'package:mapskart_capture/features/settings/data/app_settings.dart';
 import 'package:mapskart_capture/features/settings/data/settings_repository.dart';
 import 'package:mapskart_capture/features/settings/presentation/settings_widgets.dart';
 import 'package:mapskart_capture/features/sync/sync_service.dart';
-import 'package:mapskart_capture/features/trees/domain/species_catalog.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
 import 'package:mapskart_capture/features/trees/presentation/tree_labels.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Screen 7: profile, sync, field defaults and quality checks.

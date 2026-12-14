@@ -9,7 +9,7 @@ import 'package:mapskart_capture/features/map/widgets/base_map_sheet.dart';
 import 'package:mapskart_capture/features/map/widgets/map_canvas.dart';
 import 'package:mapskart_capture/features/map/widgets/map_filters.dart';
 import 'package:mapskart_capture/features/map/widgets/tree_sheet.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_status.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Trees on a plot map, filterable, with the selected tree's details.

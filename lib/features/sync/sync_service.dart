@@ -1,8 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mapskart_capture/core/result.dart';
 import 'package:mapskart_capture/features/trees/data/tree_repository.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_record.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 
 class SyncFailure extends Failure {
   const SyncFailure(super.code, {super.cause});

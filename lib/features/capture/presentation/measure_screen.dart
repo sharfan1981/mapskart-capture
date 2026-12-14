@@ -11,10 +11,7 @@ import 'package:mapskart_capture/features/capture/presentation/widgets/height_se
 import 'package:mapskart_capture/features/capture/presentation/widgets/measure_on_photo_button.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/number_field.dart';
 import 'package:mapskart_capture/features/settings/data/settings_repository.dart';
-import 'package:mapskart_capture/features/trees/domain/measurements.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_record.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_values.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Step 2: height, canopy spread and DBH.

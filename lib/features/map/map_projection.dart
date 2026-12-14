@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:mapskart_capture/features/trees/domain/tree_values.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 
 /// Fits GPS points into a box (equirectangular, fine at plot scale).
 /// Returns fractional (x, y) in 0–1 for each fix, y growing southwards.
