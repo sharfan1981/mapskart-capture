@@ -109,20 +109,27 @@ void main() {
     );
   });
 
-  test('plantnet_no_match_404_is_an_empty_answer', () {
+  test('plantnet_function_404_is_a_failure_not_no_match', () {
+    // The function answers no match as 200 {results: []}. A 404 means the
+    // function isn't deployed.
     expect(
-      plantnetNoMatch(
+      code(
         const FunctionsHttpException(status: 404, details: <String, Object?>{}),
       ),
-      isTrue,
+      'not_configured',
     );
+  });
+
+  test('plantnet_rejected_key_is_bad_key', () {
     expect(
-      plantnetNoMatch(
-        const FunctionsHttpException(status: 500, details: <String, Object?>{}),
+      code(
+        const FunctionsHttpException(
+          status: 502,
+          details: {'error': 'bad_key'},
+        ),
       ),
-      isFalse,
+      'bad_key',
     );
-    expect(plantnetNoMatch(StateError('x')), isFalse);
   });
 
   test('anything_else_maps_to_server_with_cause', () {

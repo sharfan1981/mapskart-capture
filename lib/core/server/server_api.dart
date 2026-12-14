@@ -8,7 +8,7 @@ import 'package:mapskart_core/mapskart_core.dart';
 
 /// A failed server call. Codes: `offline`, `invalid_credentials`,
 /// `session_expired`, `not_member`, `invalid`, `not_configured`, `server`;
-/// from `plantnet_identify` also `quota` and `upstream`.
+/// from `plantnet_identify` also `quota`, `upstream` and `bad_key`.
 class ServerFailure extends Failure {
   const ServerFailure(super.code, {super.cause});
 }
@@ -103,7 +103,8 @@ abstract interface class ServerApi {
 
   /// Raw Pl@ntNet JSON from the `plantnet_identify` Edge Function, for
   /// the Pl@ntNet [project] (the server's default when null). "No match"
-  /// is an answer with no `results`, not a failure.
+  /// is an answer with empty `results`, not a failure; a function that
+  /// isn't deployed (404) is `not_configured`.
   Future<Result<Map<String, Object?>, ServerFailure>> plantnetIdentify(
     List<({Uint8List jpeg, String organ})> images, {
     String? project,

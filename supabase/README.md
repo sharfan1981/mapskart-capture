@@ -38,8 +38,11 @@ schema extensions;` on a project with no PostGIS data yet).
 ## Deploying the Pl@ntNet function
 
 `plantnet_identify` forwards photos to Pl@ntNet with the key held as a
-Supabase secret. Only signed-in users can call it (`verify_jwt` is on, the
-default).
+Supabase secret. Only signed-in users can call it. `verify_jwt` (on, the
+default) is not enough by itself: it only checks the token's signature, and
+the public anon key passes that. So the function also asks Supabase Auth
+(`/auth/v1/user`) who the token belongs to, and answers 401
+`{"error":"unauthorized"}` unless it is a real user.
 
 1. Set the key (from my.plantnet.org) as a secret, in your own shell:
 
@@ -57,7 +60,10 @@ default).
    `supabase functions deploy plantnet_identify --use-api`.
 
 - Without the secret the function answers 503 `{"error":"not_configured"}`,
-  and the app shows "Photo ID needs a Pl@ntNet API key".
+  and the app shows "Photo ID needs a Pl@ntNet API key". The app shows the
+  same when the function isn't deployed (Supabase answers 404).
+- No match is 200 `{"results":[]}`. If Pl@ntNet refuses the key, the function
+  answers 502 `{"error":"bad_key"}`.
 - The phone sends the Pl@ntNet flora as `project` (`PLANTNET_PROJECT` in
   `config/secrets.json`, default `k-malesia`).
 - Tests (need [Deno](https://deno.com)):

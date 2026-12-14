@@ -1,8 +1,13 @@
 // `plantnet_identify` Edge Function: HTTP wiring only. The logic is in
-// `handler.ts`. Needs a signed-in user (verify_jwt, the default) and the
-// PLANTNET_API_KEY secret (`supabase secrets set PLANTNET_API_KEY=...`).
+// `handler.ts`. Needs the PLANTNET_API_KEY secret
+// (`supabase secrets set PLANTNET_API_KEY=...`).
+//
+// Callers must be signed-in users. `verify_jwt` (the default) only checks
+// the token's signature, and the public anon key passes that, so the
+// handler also asks Supabase Auth who the token belongs to.
+// SUPABASE_URL and SUPABASE_ANON_KEY are set for every Edge Function.
 
-import { handle } from './handler.ts';
+import { handle, userIdFor } from './handler.ts';
 
 // The web dashboard calls this from a browser.
 const CORS_HEADERS: Record<string, string> = {
@@ -39,6 +44,12 @@ Deno.serve(async (req: Request) => {
   const res = await handle(body, {
     fetch,
     apiKey: Deno.env.get('PLANTNET_API_KEY'),
+    getUser: () =>
+      userIdFor(req.headers.get('Authorization'), {
+        fetch,
+        supabaseUrl: Deno.env.get('SUPABASE_URL') ?? '',
+        anonKey: Deno.env.get('SUPABASE_ANON_KEY') ?? '',
+      }),
   });
   return withCors(res);
 });

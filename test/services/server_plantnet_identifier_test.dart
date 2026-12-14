@@ -60,6 +60,21 @@ void main() {
     expect(args[1], 'k-malesia');
   });
 
+  test('empty_results_is_no_match', () async {
+    api.plantnetResult = {'results': <Object?>[]};
+    final result = await ServerPlantNetIdentifier(api).identifyLeaf(_jpeg);
+    expect(
+      (result as Ok<List<SpeciesSuggestion>, IdentifyFailure>).value,
+      isEmpty,
+    );
+  });
+
+  test('bad_key_passes_through', () async {
+    api.failNext('plantnetIdentify', const ServerFailure('bad_key'));
+    final result = await ServerPlantNetIdentifier(api).identifyLeaf(_jpeg);
+    expect((result as Err).failure.code, 'bad_key');
+  });
+
   test('offline_maps_to_identify_failure', () async {
     api.failNext('plantnetIdentify', const ServerFailure('offline'));
     final result = await ServerPlantNetIdentifier(api).identifyLeaf(_jpeg);
