@@ -2,13 +2,16 @@
 
 Migrations, demo seed and database tests for Mapskart Capture.
 
-- `migrations/`: schema, row-level security, sync RPCs, photo storage.
+- `migrations/`: schema, row-level security, sync RPCs, photo storage,
+  phone sign-in support (password-change flag, tag high-water).
 - `seed/demo.sql`: a demo organisation, project, zones and species list.
 - `test/`: Dart tests that run against a real Postgres (Supabase) database.
 
 ## Applying the migrations
 
-Push all four migrations together:
+Push all five migrations together (they apply in file-name order:
+`...0100_schema`, `...0200_rls`, `...0300_sync`, `...0400_storage`,
+`20261215000100_phone`):
 
 ```sh
 supabase link --project-ref <your project ref>
