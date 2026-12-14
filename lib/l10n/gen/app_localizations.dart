@@ -1710,6 +1710,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{map} couldn\'t load ({code}). Showing the offline grid.'**
   String mapUnavailable(String map, String code);
+
+  /// No description provided for @home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get home;
+
+  /// No description provided for @photosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get photosTitle;
+
+  /// No description provided for @photoPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} · {index} of {count}'**
+  String photoPosition(String kind, int index, int count);
+
+  /// No description provided for @zoomHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinch or double-tap to zoom'**
+  String get zoomHint;
+
+  /// No description provided for @closePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Close photo'**
+  String get closePhoto;
+
+  /// No description provided for @viewPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'View {kind} photo'**
+  String viewPhoto(String kind);
+
+  /// No description provided for @previousPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous photo'**
+  String get previousPhoto;
+
+  /// No description provided for @nextPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Next photo'**
+  String get nextPhoto;
 }
 
 class _AppLocalizationsDelegate

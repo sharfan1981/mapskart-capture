@@ -55,6 +55,33 @@ class FakeTilt implements TiltService {
       const Ok(12);
 }
 
+/// Starts the app already signed in, with fake camera, GPS and tilt.
+Future<void> _pumpSignedIn(WidgetTester tester) async {
+  tester.view
+    ..physicalSize = const Size(390 * 3, 844 * 3)
+    ..devicePixelRatio = 3;
+  addTearDown(tester.view.reset);
+  SharedPreferences.setMockInitialValues({
+    'session.v1':
+        '{"staffId":"a","displayName":"a","role":"r","projectName":"P"}',
+  });
+  final prefs = await SharedPreferences.getInstance();
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        clockProvider.overrideWithValue(FixedClock()),
+        cameraServiceProvider.overrideWithValue(FakeCamera()),
+        locationServiceProvider.overrideWithValue(FakeLocation()),
+        tiltServiceProvider.overrideWithValue(FakeTilt()),
+        photoStorageProvider.overrideWithValue(MemoryPhotoStorage()),
+      ],
+      child: const MapskartCaptureApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
 Future<void> _tapText(WidgetTester tester, String text) async {
   final finder = find.text(text);
   await tester.ensureVisible(finder.last);
@@ -183,6 +210,71 @@ void main() {
     expect(find.text('T-00001 · Pterocarpus indicus'), findsOneWidget);
     expect(find.text('Ready'), findsOneWidget);
     expect(find.text('1 to sync'), findsOneWidget);
+
+    // Open the saved record: its photos are listed and open full screen.
+    await _tapText(tester, 'T-00001 · Pterocarpus indicus');
+    expect(find.text('Tree · T-00001'), findsOneWidget);
+    expect(find.text('Photos'), findsOneWidget);
+    await _tapText(tester, 'Trunk');
+    expect(find.text('Trunk · 2 of 3'), findsOneWidget);
+    expect(find.text('Pinch or double-tap to zoom'), findsOneWidget);
+
+    // Double-tap zooms in and locks paging so panning doesn't turn pages.
+    final photo = find.byType(InteractiveViewer);
+    double scale() => tester
+        .widget<InteractiveViewer>(photo)
+        .transformationController!
+        .value
+        .getMaxScaleOnAxis();
+    PageView pages() => tester.widget<PageView>(find.byType(PageView));
+    await tester.tap(photo);
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.tap(photo);
+    await tester.pumpAndSettle();
+    expect(scale(), closeTo(2.5, 0.01));
+    expect(pages().physics, isA<NeverScrollableScrollPhysics>());
+
+    // Double-tap again zooms out; then swipe to the next photo.
+    await tester.tap(photo);
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.tap(photo);
+    await tester.pumpAndSettle();
+    expect(scale(), closeTo(1, 0.01));
+    await tester.fling(find.byType(PageView), const Offset(-300, 0), 1000);
+    await tester.pumpAndSettle();
+    expect(find.text('Canopy · 3 of 3'), findsOneWidget);
+
+    // The arrow buttons page too (mouse users, screen readers).
+    await tester.tap(find.byTooltip('Previous photo'));
+    await tester.pumpAndSettle();
+    expect(find.text('Trunk · 2 of 3'), findsOneWidget);
+    await tester.tap(find.byTooltip('Next photo'));
+    await tester.pumpAndSettle();
+    expect(find.text('Canopy · 3 of 3'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Close photo'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tree · T-00001'), findsOneWidget);
+
+    // Home leaves the record unchanged.
+    await tester.tap(find.byTooltip('Home'));
+    await tester.pumpAndSettle();
+    expect(find.text('Recent trees'), findsOneWidget);
+    expect(find.text('Ready'), findsOneWidget);
+  });
+
+  testWidgets('Home mid-capture keeps the new tree as a draft', (tester) async {
+    await _pumpSignedIn(tester);
+    await _tapText(tester, 'New tree');
+    await tester.tap(find.byIcon(Icons.photo_camera_outlined));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Home'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Recent trees'), findsOneWidget);
+    expect(find.text('Draft'), findsOneWidget);
+    expect(find.textContaining('T-00001'), findsOneWidget);
   });
 
   testWidgets('saving is blocked while checks fail; a draft is allowed', (

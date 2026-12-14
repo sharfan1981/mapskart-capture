@@ -85,10 +85,12 @@ class StoredPhoto extends ConsumerWidget {
     required this.photoKey,
     required this.semanticLabel,
     super.key,
+    this.fit = BoxFit.cover,
   });
 
   final String photoKey;
   final String semanticLabel;
+  final BoxFit fit;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -96,7 +98,7 @@ class StoredPhoto extends ConsumerWidget {
     if (bytes == null) return const ColoredBox(color: PulseColors.fieldGreen);
     return Image.memory(
       bytes,
-      fit: BoxFit.cover,
+      fit: fit,
       semanticLabel: semanticLabel,
       gaplessPlayback: true,
     );

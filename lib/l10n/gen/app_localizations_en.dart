@@ -955,4 +955,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String mapUnavailable(String map, String code) {
     return '$map couldn\'t load ($code). Showing the offline grid.';
   }
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get photosTitle => 'Photos';
+
+  @override
+  String photoPosition(String kind, int index, int count) {
+    return '$kind · $index of $count';
+  }
+
+  @override
+  String get zoomHint => 'Pinch or double-tap to zoom';
+
+  @override
+  String get closePhoto => 'Close photo';
+
+  @override
+  String viewPhoto(String kind) {
+    return 'View $kind photo';
+  }
+
+  @override
+  String get previousPhoto => 'Previous photo';
+
+  @override
+  String get nextPhoto => 'Next photo';
 }

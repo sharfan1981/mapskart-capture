@@ -4,6 +4,7 @@ import 'package:mapskart_capture/core/l10n.dart';
 import 'package:mapskart_capture/core/theme/pulse_tokens.dart';
 import 'package:mapskart_capture/core/widgets/pulse_card.dart';
 import 'package:mapskart_capture/features/capture/presentation/capture_notifier.dart';
+import 'package:mapskart_capture/features/capture/presentation/widgets/photo_gallery.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/photo_viewer.dart';
 import 'package:mapskart_capture/features/trees/domain/measurements.dart';
 import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
@@ -34,14 +35,26 @@ class ReviewSummary extends ConsumerWidget {
           Row(
             spacing: 12,
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: SizedBox.square(
-                  dimension: 56,
-                  child: switch (r.photos[PhotoKind.fullTree]) {
-                    final key? => StoredPhoto(photoKey: key, semanticLabel: ''),
-                    null => const ColoredBox(color: PulseColors.fieldGreen),
-                  },
+              GestureDetector(
+                onTap: r.photos.isEmpty
+                    ? null
+                    : () => showPhotoGallery(
+                        context,
+                        photos: orderedPhotos(r.photos),
+                        initial: PhotoKind.fullTree,
+                      ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: SizedBox.square(
+                    dimension: 56,
+                    child: switch (r.photos[PhotoKind.fullTree]) {
+                      final key? => StoredPhoto(
+                        photoKey: key,
+                        semanticLabel: '',
+                      ),
+                      null => const ColoredBox(color: PulseColors.fieldGreen),
+                    },
+                  ),
                 ),
               ),
               Expanded(

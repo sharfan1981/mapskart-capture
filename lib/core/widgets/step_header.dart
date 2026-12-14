@@ -10,6 +10,7 @@ class StepHeader extends StatelessWidget {
     required this.stepName,
     required this.onBack,
     super.key,
+    this.onHome,
   });
 
   static const stepCount = 5;
@@ -18,6 +19,9 @@ class StepHeader extends StatelessWidget {
   final int step;
   final String stepName;
   final VoidCallback onBack;
+
+  /// Shows a Home button at the end of the title row when set.
+  final VoidCallback? onHome;
 
   @override
   Widget build(BuildContext context) {
@@ -64,6 +68,16 @@ class StepHeader extends StatelessWidget {
                 ],
               ),
             ),
+            if (onHome case final goHome?)
+              IconButton(
+                onPressed: goHome,
+                tooltip: l10n.home,
+                icon: const Icon(Icons.home_outlined),
+                constraints: const BoxConstraints.tightFor(
+                  width: kMinTouchTarget,
+                  height: kMinTouchTarget,
+                ),
+              ),
           ],
         ),
         ExcludeSemantics(child: _ProgressBar(step: step)),

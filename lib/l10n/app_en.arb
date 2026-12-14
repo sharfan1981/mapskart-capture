@@ -621,5 +621,33 @@
         "type": "String"
       }
     }
-  }
+  },
+  "home": "Home",
+  "photosTitle": "Photos",
+  "photoPosition": "{kind} · {index} of {count}",
+  "@photoPosition": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "zoomHint": "Pinch or double-tap to zoom",
+  "closePhoto": "Close photo",
+  "viewPhoto": "View {kind} photo",
+  "@viewPhoto": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "previousPhoto": "Previous photo",
+  "nextPhoto": "Next photo"
 }

@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mapskart_capture/core/l10n.dart';
+import 'package:mapskart_capture/core/routes.dart';
 import 'package:mapskart_capture/core/widgets/pulse_buttons.dart';
+import 'package:mapskart_capture/core/widgets/show_message.dart';
 import 'package:mapskart_capture/core/widgets/step_header.dart';
 import 'package:mapskart_capture/features/capture/presentation/capture_notifier.dart';
 import 'package:material_ui/material_ui.dart';
@@ -54,6 +56,19 @@ class _CaptureScaffoldState extends ConsumerState<CaptureScaffold> {
     }
   }
 
+  /// Saves what's been entered so far, closes the record and goes Home.
+  Future<void> _home() async {
+    final notifier = ref.read(captureProvider.notifier);
+    final ok = await notifier.persistProgress();
+    if (!mounted) return;
+    if (!ok) {
+      showMessage(context, context.l10n.saveFailed);
+      return;
+    }
+    notifier.close();
+    context.go(Routes.home);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -75,6 +90,7 @@ class _CaptureScaffoldState extends ConsumerState<CaptureScaffold> {
                 step: widget.step,
                 stepName: widget.stepName,
                 onBack: () => context.go(widget.backRoute),
+                onHome: _home,
               ),
               Expanded(
                 child: ListView(

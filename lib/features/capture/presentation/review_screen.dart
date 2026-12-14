@@ -7,6 +7,7 @@ import 'package:mapskart_capture/core/widgets/pulse_buttons.dart';
 import 'package:mapskart_capture/features/capture/presentation/capture_notifier.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/capture_scaffold.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/qc_list.dart';
+import 'package:mapskart_capture/features/capture/presentation/widgets/review_photos.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/review_summary.dart';
 import 'package:mapskart_capture/features/trees/domain/qc.dart';
 import 'package:mapskart_capture/features/trees/presentation/tree_labels.dart';
@@ -86,6 +87,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
       ),
       children: [
         const ReviewSummary(),
+        ReviewPhotos(photos: ref.watch(captureProvider)?.photos ?? const {}),
         Text(
           l10n.onSiteChecks,
           style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
