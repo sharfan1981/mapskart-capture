@@ -61,12 +61,36 @@ as $$
   select public.is_super_admin() or public.project_role(p) is not null;
 $$;
 
+-- True when p_user is already a member of another project in the same
+-- organisation as p_project. An Admin may add only such people (R8); new
+-- accounts are created and added server-side.
+create function public.shares_organisation(p_project uuid, p_user uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1
+      from public.project_members m
+      join public.projects pm on pm.id = m.project_id
+      join public.projects pt on pt.id = p_project
+     where m.user_id = p_user
+       and m.project_id <> p_project
+       and pm.organisation_id = pt.organisation_id
+  );
+$$;
+
 revoke execute on function public.is_super_admin() from public, anon;
 revoke execute on function public.project_role(uuid) from public, anon;
 revoke execute on function public.can_see_project(uuid) from public, anon;
 grant execute on function public.is_super_admin() to authenticated, service_role;
 grant execute on function public.project_role(uuid) to authenticated, service_role;
 grant execute on function public.can_see_project(uuid) to authenticated, service_role;
+revoke execute on function public.shares_organisation(uuid, uuid) from public, anon;
+grant execute on function public.shares_organisation(uuid, uuid)
+  to authenticated, service_role;
 
 -- ---------------------------------------------------------------------------
 -- Table privileges. Start from nothing for the client roles, then grant only
@@ -97,8 +121,10 @@ grant insert, update, delete on
   public.project_members, public.zones, public.species_list
 to authenticated;
 
--- Reviews are append-only history.
-grant insert on public.reviews to authenticated;
+-- Reviews are append-only history. Only these columns: `id` and `at` stay
+-- server-set, so a client can't date a review to win "latest row wins".
+grant insert (tree_id, state, note, reviewer_id) on public.reviews
+  to authenticated;
 
 grant usage on sequence
   public.reviews_id_seq, public.species_list_id_seq
@@ -185,11 +211,9 @@ as $$
 begin
   if current_user = 'authenticated'
      and not public.is_super_admin()
-     and (new.id, new.organisation_id, new.name, new.client, new.tag_prefix,
-          new.target_trees, new.status, new.created_at)
-         is distinct from
-         (old.id, old.organisation_id, old.name, old.client, old.tag_prefix,
-          old.target_trees, old.status, old.created_at)
+     -- Fail closed: every column except settings, including future ones.
+     and (to_jsonb(new) - 'settings') is distinct from
+         (to_jsonb(old) - 'settings')
   then
     raise exception 'only a Super Admin may change this project field'
       using errcode = '42501';
@@ -245,11 +269,9 @@ as $$
 begin
   if current_user = 'authenticated'
      and not public.is_super_admin()
-     and (new.id, new.staff_id, new.email, new.is_super_admin,
-          new.must_change_password, new.created_at)
-         is distinct from
-         (old.id, old.staff_id, old.email, old.is_super_admin,
-          old.must_change_password, old.created_at)
+     -- Fail closed: every column except display_name, including future ones.
+     and (to_jsonb(new) - 'display_name') is distinct from
+         (to_jsonb(old) - 'display_name')
   then
     raise exception 'only display_name may be changed on your profile'
       using errcode = '42501';
@@ -267,7 +289,8 @@ create trigger profiles_guard_update
 -- ---------------------------------------------------------------------------
 -- project_members: a user reads their own membership rows; an Admin reads
 -- every row of their project and may add or remove role 'user' rows there
--- only. Super Admin appoints Admins and changes any row.
+-- only, and only people already in another project of the same
+-- organisation (R8). Super Admin appoints Admins and changes any row.
 -- ---------------------------------------------------------------------------
 
 create policy project_members_select on public.project_members
@@ -282,7 +305,11 @@ create policy project_members_insert on public.project_members
   for insert to authenticated
   with check (
     (select public.is_super_admin())
-    or (role = 'user' and public.project_role(project_id) = 'admin')
+    or (
+      role = 'user'
+      and public.project_role(project_id) = 'admin'
+      and public.shares_organisation(project_id, user_id)
+    )
   );
 
 create policy project_members_update on public.project_members

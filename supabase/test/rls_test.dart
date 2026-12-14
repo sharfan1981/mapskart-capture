@@ -27,6 +27,11 @@ const _relations = [
 
 const _zoneB = '40000000-0000-4000-8000-00000000000b';
 
+// A second organisation, with one project and one user, for R8.
+const _orgO2 = '10000000-0000-4000-8000-000000000002';
+const _projectC = '20000000-0000-4000-8000-00000000000c';
+const _userC = '30000000-0000-4000-8000-0000000000c1';
+
 final Matcher _deniedRls = throwsA(
   isA<ServerException>().having((e) => e.code, 'code', '42501'),
 );
@@ -263,6 +268,7 @@ void main() {
     test('admin_can_add_user_member_not_admin', () async {
       final count = await asUser(adminA, (tx) async {
         await seedFixture(tx);
+        // userB is already a member of pB, in pA's organisation o1 (R8).
         await _insertMember(
           tx,
           project: projectA,
@@ -288,6 +294,52 @@ void main() {
             user: userB,
             role: 'admin',
             code: 'NC',
+          );
+        }),
+        _deniedRls,
+      );
+    });
+
+    test('admin_cannot_add_user_from_other_organisation', () async {
+      await expectLater(
+        asUser(adminA, (tx) async {
+          await seedFixture(tx);
+          await _asOwner(tx, '''
+            insert into auth.users (id, instance_id, aud, role, email)
+            values ('$_userC', '00000000-0000-0000-0000-000000000000',
+                    'authenticated', 'authenticated', 'user.c@mapskart.test');
+            insert into public.organisations (id, name)
+            values ('$_orgO2', 'Org Two');
+            insert into public.projects (id, organisation_id, name)
+            values ('$_projectC', '$_orgO2', 'Project C');
+            insert into public.profiles (id, display_name, staff_id)
+            values ('$_userC', 'User C', 'S005');
+            insert into public.project_members
+              (project_id, user_id, role, collector_code)
+            values ('$_projectC', '$_userC', 'user', 'UC');
+          ''');
+          await _insertMember(
+            tx,
+            project: projectA,
+            user: _userC,
+            role: 'user',
+            code: 'UC',
+          );
+        }),
+        _deniedRls,
+      );
+    });
+
+    test('admin_cannot_backdate_or_forward_date_review', () async {
+      await expectLater(
+        asUser(adminA, (tx) async {
+          await seedFixture(tx);
+          await tx.execute(
+            Sql.named('''
+              insert into public.reviews (tree_id, state, reviewer_id, at)
+              values (@t:uuid, 'approved', @r:uuid,
+                      '2999-01-01T00:00:00Z'::timestamptz)'''),
+            parameters: {'t': treeUserA, 'r': adminA},
           );
         }),
         _deniedRls,
