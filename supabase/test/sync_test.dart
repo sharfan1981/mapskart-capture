@@ -38,6 +38,7 @@ Map<String, Object?> _item({
   String project = projectA,
   String collector = userA,
   ({double lat, double lng}) at = _insideA,
+  String createdAt = _t0,
   String updatedAt = _t0,
   double girthCm = 120,
   Map<String, Object?>? device,
@@ -46,7 +47,7 @@ Map<String, Object?> _item({
   'record': {
     'id': id,
     'tag': tag,
-    'createdAt': _t0,
+    'createdAt': createdAt,
     'updatedAt': updatedAt,
     'status': 'saved',
     'synced': false,
@@ -178,7 +179,8 @@ void main() {
       final (result, row) = await asUser(userA, (tx) async {
         await seedFixture(tx);
         final result = await _push(tx, projectA, [
-          _item(id: _pushed1, tag: 'T-AR-00002'),
+          // The record names someone else; the server stamps the caller.
+          _item(id: _pushed1, tag: 'T-AR-00002', collector: superId),
         ]);
         final rows = await _rows(
           tx,
@@ -187,7 +189,7 @@ void main() {
                  height_m, girth_cm, canopy_ns_m, health, risk,
                  species_scientific, species_confirmed, defects,
                  extensions.st_y(location::extensions.geometry),
-                 gps_accuracy_m
+                 gps_accuracy_m, record->>'collectorId'
             from public.trees where id = @t:uuid''',
           {'t': _pushed1},
         );
@@ -210,6 +212,7 @@ void main() {
         ['deadBranches'],
         closeTo(3.14, 1e-9),
         3.5,
+        userA,
       ]);
     });
 
@@ -290,6 +293,64 @@ void main() {
         ]),
         throwsA(isA<ServerException>().having((e) => e.code, 'code', '42501')),
       );
+    });
+
+    test('push_rejects_timestamp_without_offset', () async {
+      final result = await pushAs(userA, projectA, [
+        // Local time from toIso8601String(): no Z, no offset.
+        _item(
+          id: _pushed1,
+          tag: 'T-AR-00002',
+          updatedAt: '2026-12-14T18:00:00.000',
+        ),
+        _item(
+          id: _pushed2,
+          tag: 'T-AR-00003',
+          createdAt: '2026-12-14T18:00:00.000',
+        ),
+        // Explicit offsets are fine, with or without the colon.
+        _item(
+          id: _pushed3,
+          tag: 'T-AR-00004',
+          createdAt: '2026-12-14T18:00:00.000+0800',
+          updatedAt: '2026-12-14T18:00:00.000+08:00',
+        ),
+      ]);
+      expect(result['accepted'], [_pushed3]);
+      expect(_rejected(result), [
+        {'id': _pushed1, 'code': 'invalid'},
+        {'id': _pushed2, 'code': 'invalid'},
+      ]);
+    });
+
+    test('push_ignores_older_version_of_tree', () async {
+      final (result, row) = await asUser(userA, (tx) async {
+        await seedFixture(tx);
+        await _push(tx, projectA, [
+          _item(id: _pushed1, tag: 'T-AR-00002', updatedAt: _t1, girthCm: 130),
+        ]);
+        // v1 arrives late (an old retry): it must not undo v2.
+        final result = await _push(tx, projectA, [
+          _item(
+            id: _pushed1,
+            tag: 'T-AR-00002',
+            girthCm: 120,
+            device: {'name': 'Pixel 8', 'appVersion': '1.2.0'},
+          ),
+        ]);
+        final rows = await _rows(
+          tx,
+          'select girth_cm, updated_at = @u::timestamptz, '
+          "record->>'updatedAt', "
+          '(select count(*) from public.devices where user_id = @me:uuid) '
+          'from public.trees where id = @t:uuid',
+          {'t': _pushed1, 'u': _t1, 'me': userA},
+        );
+        return (result, rows.single);
+      });
+      expect(result['accepted'], [_pushed1]);
+      expect(result['rejected'], isEmpty);
+      expect(row, [130.0, true, _t1, 0]);
     });
 
     test('push_rejects_item_for_other_project', () async {

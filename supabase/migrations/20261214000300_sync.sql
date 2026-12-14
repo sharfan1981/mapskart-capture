@@ -20,6 +20,8 @@
 --       duplicate_tag  another tree of the project has the tag
 --       invalid        malformed record, summary, photo or device
 --     A rejected item changes nothing; the other items still commit.
+--   * an item older than the stored tree (record.updatedAt < updated_at) is
+--     listed in `accepted` but writes nothing.
 
 -- ---------------------------------------------------------------------------
 -- my_projects
@@ -134,6 +136,16 @@ begin
         raise exception 'wrong_project';
       end if;
 
+      -- Timestamps must carry their offset (trailing Z or +-hh[:]mm);
+      -- without one the session TimeZone would silently misread them (R9).
+      -- createdAt is optional, but when present it must have one too.
+      if (v_rec ->> 'updatedAt') !~ '(Z|[+-][0-9]{2}:?[0-9]{2})$'
+         or (v_rec ? 'createdAt' and v_rec -> 'createdAt' <> 'null'::jsonb
+             and (v_rec ->> 'createdAt') !~ '(Z|[+-][0-9]{2}:?[0-9]{2})$')
+      then
+        raise exception 'invalid';
+      end if;
+
       v_tag := nullif(btrim(v_rec ->> 'tag'), '');
       v_updated := (v_rec ->> 'updatedAt')::timestamptz;
       if v_tag is null or v_updated is null then
@@ -154,6 +166,14 @@ begin
       if v_exists and (v_old_collector <> v_uid
                        or v_old_project <> p_project) then
         raise exception 'not_owner';
+      end if;
+
+      -- An older version than the stored one: accept (so the phone stops
+      -- retrying) but write nothing (R10). An equal updatedAt is a retry
+      -- and goes through as before.
+      if v_exists and v_old_updated is not null
+         and v_old_updated > v_updated then
+        raise exception 'stale';
       end if;
 
       if exists (
@@ -254,7 +274,8 @@ begin
         v_species ->> 'local',
         (v_species ->> 'confirmed')::boolean,
         v_species ->> 'src',
-        v_rec,
+        -- record.collectorId always agrees with collector_id.
+        jsonb_set(v_rec, '{collectorId}', to_jsonb(v_uid::text)),
         v_sum
       )
       on conflict (id) do update set
@@ -370,7 +391,8 @@ begin
         v_code := 'invalid';
     end;
 
-    if v_code is null then
+    -- 'stale' was rolled back with nothing written, and counts as accepted.
+    if v_code is null or v_code = 'stale' then
       v_accepted := v_accepted || to_jsonb(v_id);
     else
       v_rejected := v_rejected || jsonb_build_object(
