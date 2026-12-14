@@ -1,0 +1,411 @@
+// Row-level security: who can read and write what.
+//
+// Every test seeds the shared fixture inside `asUser(...)` and acts as one
+// role. Rows the role must not see are added as the owner with [_asOwner].
+import 'package:postgres/postgres.dart' show QueryMode;
+import 'package:test/test.dart';
+
+import 'db.dart';
+
+/// Every public table and view; anon must see none of their rows.
+const _relations = [
+  'organisations',
+  'projects',
+  'profiles',
+  'project_members',
+  'zones',
+  'trees',
+  'tree_photos',
+  'qc_results',
+  'reviews',
+  'species_checks',
+  'species_list',
+  'devices',
+  'audit_log',
+  'tree_review_state',
+];
+
+const _zoneB = '40000000-0000-4000-8000-00000000000b';
+
+final Matcher _deniedRls = throwsA(
+  isA<ServerException>().having((e) => e.code, 'code', '42501'),
+);
+
+/// Runs [sql] as the connecting (owner) role inside [tx], then returns to
+/// the role the test acts as. The JWT claims are left untouched.
+Future<void> _asOwner(TxSession tx, String sql) async {
+  final current = await tx.execute('select current_user');
+  final role = current.first.first! as String;
+  await tx.execute('reset role');
+  await tx.execute(sql, queryMode: QueryMode.simple);
+  await tx.execute('set local role "${role.replaceAll('"', '""')}"');
+}
+
+/// Adds rows in project B that userA and adminA must never reach: a zone,
+/// a photo, a QC result and a review on userB's tree.
+Future<void> _seedProjectBExtras(TxSession tx) => _asOwner(tx, '''
+  insert into public.zones (id, project_id, name) values
+    ('$_zoneB', '$projectB', 'Zone B');
+  insert into public.tree_photos (tree_id, kind, storage_path) values
+    ('$treeUserB', 'fullTree',
+     'projects/$projectB/trees/$treeUserB/fullTree.jpg');
+  insert into public.qc_results (tree_id, check_name, severity) values
+    ('$treeUserB', 'gps_accuracy', 'warning');
+  insert into public.reviews (tree_id, state, reviewer_id) values
+    ('$treeUserB', 'sent_back', '$superId');
+''');
+
+Future<int> _count(TxSession tx, String sql, [Map<String, Object?>? p]) async {
+  final rows = await tx.execute(Sql.named(sql), parameters: p);
+  return rows.first.first! as int;
+}
+
+Future<List<String>> _treeIds(TxSession tx) async {
+  final rows = await tx.execute(
+    'select id::text from public.trees order by id',
+  );
+  return [for (final r in rows) r.first! as String];
+}
+
+Future<void> _insertReview(TxSession tx, String treeId, String reviewer) =>
+    tx.execute(
+      Sql.named('''
+        insert into public.reviews (tree_id, state, reviewer_id)
+        values (@t:uuid, 'approved', @r:uuid)'''),
+      parameters: {'t': treeId, 'r': reviewer},
+    );
+
+Future<void> _insertMember(
+  TxSession tx, {
+  required String project,
+  required String user,
+  required String role,
+  required String code,
+}) => tx.execute(
+  Sql.named('''
+    insert into public.project_members
+      (project_id, user_id, role, collector_code)
+    values (@p:uuid, @u:uuid, @role, @code)'''),
+  parameters: {'p': project, 'u': user, 'role': role, 'code': code},
+);
+
+void main() {
+  group('rls', skip: dbMissing, () {
+    tearDownAll(closeDb);
+
+    test('user_cannot_read_other_project_trees', () async {
+      final counts = await asUser(userA, (tx) async {
+        await seedFixture(tx);
+        return [
+          await _count(
+            tx,
+            'select count(*) from public.trees where project_id = @p:uuid',
+            {'p': projectB},
+          ),
+          // Guessing the id does not help.
+          await _count(
+            tx,
+            'select count(*) from public.trees where id = @t:uuid',
+            {'t': treeUserB},
+          ),
+          await _count(
+            tx,
+            'select count(*) from public.tree_review_state '
+            'where tree_id = @t:uuid',
+            {'t': treeUserB},
+          ),
+        ];
+      });
+      expect(counts, [0, 0, 0]);
+    });
+
+    test('user_cannot_read_other_project_photos', () async {
+      final counts = await asUser(userA, (tx) async {
+        await seedFixture(tx);
+        await _seedProjectBExtras(tx);
+        return [
+          await _count(
+            tx,
+            'select count(*) from public.tree_photos where tree_id = @t:uuid',
+            {'t': treeUserB},
+          ),
+          await _count(
+            tx,
+            'select count(*) from public.qc_results where tree_id = @t:uuid',
+            {'t': treeUserB},
+          ),
+        ];
+      });
+      expect(counts, [0, 0]);
+    });
+
+    test('user_sees_only_own_trees', () async {
+      final ids = await asUser(userA, (tx) async {
+        await seedFixture(tx);
+        return await _treeIds(tx);
+      });
+      expect(ids, [treeUserA]);
+    });
+
+    test('user_cannot_read_other_project_members', () async {
+      final count = await asUser(userA, (tx) async {
+        await seedFixture(tx);
+        return await _count(
+          tx,
+          'select count(*) from public.project_members '
+          'where project_id = @p:uuid',
+          {'p': projectB},
+        );
+      });
+      expect(count, 0);
+    });
+
+    test('user_cannot_read_other_project_reviews', () async {
+      final count = await asUser(userA, (tx) async {
+        await seedFixture(tx);
+        await _seedProjectBExtras(tx);
+        return await _count(
+          tx,
+          'select count(*) from public.reviews where tree_id = @t:uuid',
+          {'t': treeUserB},
+        );
+      });
+      expect(count, 0);
+    });
+
+    test('user_cannot_read_other_project_zones', () async {
+      final counts = await asUser(userA, (tx) async {
+        await seedFixture(tx);
+        await _seedProjectBExtras(tx);
+        return [
+          await _count(
+            tx,
+            'select count(*) from public.zones where project_id = @p:uuid',
+            {'p': projectB},
+          ),
+          await _count(
+            tx,
+            'select count(*) from public.zones where id = @z:uuid',
+            {'z': _zoneB},
+          ),
+          // Their own project's zone stays visible.
+          await _count(
+            tx,
+            'select count(*) from public.zones where id = @z:uuid',
+            {'z': zoneA},
+          ),
+        ];
+      });
+      expect(counts, [0, 0, 1]);
+    });
+
+    test('user_reads_reviews_on_own_trees', () async {
+      final count = await asUser(userA, (tx) async {
+        await seedFixture(tx);
+        await _asOwner(tx, '''
+          insert into public.reviews (tree_id, state, reviewer_id) values
+            ('$treeUserA', 'sent_back', '$adminA'),
+            ('$treeAdminA', 'approved', '$adminA');
+        ''');
+        return await _count(tx, 'select count(*) from public.reviews');
+      });
+      expect(count, 1);
+    });
+
+    test('admin_reads_all_trees_in_own_project', () async {
+      final ids = await asUser(adminA, (tx) async {
+        await seedFixture(tx);
+        return await _treeIds(tx);
+      });
+      expect(ids, containsAll(<String>[treeUserA, treeAdminA]));
+      expect(ids, isNot(contains(treeUserB)));
+    });
+
+    test('admin_can_review_own_project', () async {
+      final count = await asUser(adminA, (tx) async {
+        await seedFixture(tx);
+        await _insertReview(tx, treeUserA, adminA);
+        return await _count(tx, 'select count(*) from public.reviews');
+      });
+      expect(count, 1);
+    });
+
+    test('admin_cannot_review_other_project', () async {
+      await expectLater(
+        asUser(adminA, (tx) async {
+          await seedFixture(tx);
+          await _insertReview(tx, treeUserB, adminA);
+        }),
+        _deniedRls,
+      );
+    });
+
+    test('admin_cannot_review_as_someone_else', () async {
+      await expectLater(
+        asUser(adminA, (tx) async {
+          await seedFixture(tx);
+          await _insertReview(tx, treeUserA, superId);
+        }),
+        _deniedRls,
+      );
+    });
+
+    test('user_cannot_insert_review', () async {
+      await expectLater(
+        asUser(userA, (tx) async {
+          await seedFixture(tx);
+          await _insertReview(tx, treeUserA, userA);
+        }),
+        _deniedRls,
+      );
+    });
+
+    test('admin_can_add_user_member_not_admin', () async {
+      final count = await asUser(adminA, (tx) async {
+        await seedFixture(tx);
+        await _insertMember(
+          tx,
+          project: projectA,
+          user: userB,
+          role: 'user',
+          code: 'NC',
+        );
+        return await _count(
+          tx,
+          'select count(*) from public.project_members '
+          'where project_id = @p:uuid',
+          {'p': projectA},
+        );
+      });
+      expect(count, 3);
+
+      await expectLater(
+        asUser(adminA, (tx) async {
+          await seedFixture(tx);
+          await _insertMember(
+            tx,
+            project: projectA,
+            user: userB,
+            role: 'admin',
+            code: 'NC',
+          );
+        }),
+        _deniedRls,
+      );
+    });
+
+    test('admin_cannot_add_member_to_other_project', () async {
+      await expectLater(
+        asUser(adminA, (tx) async {
+          await seedFixture(tx);
+          await _insertMember(
+            tx,
+            project: projectB,
+            user: userA,
+            role: 'user',
+            code: 'AR',
+          );
+        }),
+        _deniedRls,
+      );
+    });
+
+    test('admin_cannot_write_other_project_zones', () async {
+      await expectLater(
+        asUser(adminA, (tx) async {
+          await seedFixture(tx);
+          await tx.execute(
+            Sql.named('''
+              insert into public.zones (project_id, name)
+              values (@p:uuid, 'Sneaky')'''),
+            parameters: {'p': projectB},
+          );
+        }),
+        _deniedRls,
+      );
+    });
+
+    test('super_admin_sees_everything', () async {
+      final ids = await asUser(superId, (tx) async {
+        await seedFixture(tx);
+        return await _treeIds(tx);
+      });
+      expect(ids, unorderedEquals(<String>[treeAdminA, treeUserA, treeUserB]));
+    });
+
+    test('anon_sees_nothing', () async {
+      final counts = await asUser(null, (tx) async {
+        await seedFixture(tx);
+        await _seedProjectBExtras(tx);
+        return {
+          for (final name in _relations)
+            name: await _count(tx, 'select count(*) from public.$name'),
+        };
+      });
+      expect(counts.values.toSet(), {0}, reason: '$counts');
+    });
+
+    test('user_cannot_write_trees_directly', () async {
+      await expectLater(
+        asUser(userA, (tx) async {
+          await seedFixture(tx);
+          await insertTree(
+            tx,
+            id: '50000000-0000-4000-8000-0000000000fd',
+            projectId: projectA,
+            collectorId: userA,
+            tag: 'T-AR-00099',
+          );
+        }),
+        _deniedRls,
+      );
+      await expectLater(
+        asUser(userA, (tx) async {
+          await seedFixture(tx);
+          await tx.execute(
+            Sql.named(
+              'update public.trees set height_m = 99 where id = @t:uuid',
+            ),
+            parameters: {'t': treeUserA},
+          );
+        }),
+        _deniedRls,
+      );
+    });
+
+    test('user_can_rename_self_but_not_promote', () async {
+      final name = await asUser(userA, (tx) async {
+        await seedFixture(tx);
+        await tx.execute(
+          Sql.named(
+            "update public.profiles set display_name = 'Renamed' "
+            'where id = @u:uuid',
+          ),
+          parameters: {'u': userA},
+        );
+        final rows = await tx.execute(
+          Sql.named(
+            'select display_name from public.profiles where id = @u:uuid',
+          ),
+          parameters: {'u': userA},
+        );
+        return rows.first.first;
+      });
+      expect(name, 'Renamed');
+
+      await expectLater(
+        asUser(userA, (tx) async {
+          await seedFixture(tx);
+          await tx.execute(
+            Sql.named(
+              'update public.profiles set is_super_admin = true '
+              'where id = @u:uuid',
+            ),
+            parameters: {'u': userA},
+          );
+        }),
+        _deniedRls,
+      );
+    });
+  });
+}
