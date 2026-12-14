@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mapskart_capture/features/auth/data/auth_service.dart';
 import 'package:mapskart_capture/features/capture/services/camera_service.dart';
 import 'package:mapskart_capture/features/capture/services/location_service.dart';
 import 'package:mapskart_capture/features/settings/data/settings_repository.dart';
@@ -18,9 +19,16 @@ class CaptureNotifier extends Notifier<TreeRecord?> {
   @override
   TreeRecord? build() => null;
 
+  /// Opens a new draft in the active project, stamped with the user.
+  /// Does nothing before a project is chosen (the router prevents that).
   void startNew() {
+    final session = ref.read(sessionProvider);
+    final project = session?.active;
+    if (session == null || project == null) return;
     state = _repo.newDraft(
       heightMethod: ref.read(settingsProvider).defaultHeightMethod,
+      project: project,
+      collectorId: session.userId,
     );
   }
 

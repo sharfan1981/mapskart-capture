@@ -5,6 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mapskart_capture/core/providers.dart';
 import 'package:mapskart_capture/core/server/server_api.dart';
 import 'package:mapskart_capture/core/server/server_config.dart';
+import 'package:mapskart_capture/features/trees/data/legacy_adoption.dart';
+import 'package:mapskart_capture/features/trees/data/tag_counter.dart';
+import 'package:mapskart_capture/features/trees/data/tree_repository.dart';
 import 'package:mapskart_core/mapskart_core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -272,11 +275,36 @@ class SessionNotifier extends Notifier<Session?> {
     return session;
   }
 
+  /// The single write path once signed in. When [value] makes a project
+  /// active, that project is prepared first (see [_activate]), so no draft
+  /// can be numbered before old records are adopted.
   Future<void> _set(Session? value) async {
+    final project = value?.active;
+    if (project != null && project.projectId != state?.activeProjectId) {
+      await _activate(project, value!.userId);
+      if (!ref.mounted) return;
+    }
     state = value;
     if (value != null && _keep) {
       await _prefs.setString(_key, jsonEncode(value.toJson()));
     }
+  }
+
+  /// Raises the tag counter to the server's high-water mark (kept as is
+  /// when the server can't say), then adopts records made before sign-in.
+  Future<void> _activate(Membership project, String collectorId) async {
+    final tags = ref.read(tagCounterProvider);
+    await refreshTagHighWater(
+      tags,
+      ref.read(serverApiProvider),
+      project.projectId,
+    );
+    await adoptLegacyRecords(
+      ref.read(treeRepositoryProvider),
+      tags,
+      project: project,
+      collectorId: collectorId,
+    );
   }
 
   Future<Result<Session, AuthFailure>> signIn(

@@ -6,19 +6,28 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show FutureProviderFamily;
 import 'package:mapskart_capture/core/clock.dart';
 import 'package:mapskart_capture/core/providers.dart';
+import 'package:mapskart_capture/core/server/server_api.dart';
 import 'package:mapskart_capture/features/trees/data/photo_storage.dart';
+import 'package:mapskart_capture/features/trees/data/tag_counter.dart';
 import 'package:mapskart_capture/features/trees/data/tree_store.dart';
 import 'package:mapskart_core/mapskart_core.dart';
+import 'package:uuid/uuid.dart';
 
 /// The only route a tree record reaches storage: persist first, then emit.
 class TreeRepository {
-  TreeRepository(this._store, this._clock) : _records = _store.readAll();
+  TreeRepository(this._store, this._clock, this._tags)
+    : _records = _store.readAll();
 
   final TreeStore _store;
   final Clock _clock;
+  final TagCounter _tags;
   List<TreeRecord> _records;
   final _changes = StreamController<List<TreeRecord>>.broadcast();
-  final _random = math.Random();
+
+  /// Drafts from [newDraft] not saved yet: id → the number of their
+  /// generated tag. The counter is raised on first save, so an abandoned
+  /// draft doesn't burn a number.
+  final _unsavedNumbers = <String, ({Membership project, int n})>{};
 
   /// Newest first.
   List<TreeRecord> get all => List.unmodifiable(_sorted(_records));
@@ -35,18 +44,37 @@ class TreeRepository {
     return null;
   }
 
-  /// A fresh, unsaved draft with the next tree number.
-  TreeRecord newDraft({required HeightMethod heightMethod}) {
+  /// A fresh, unsaved draft in [project] with the next tag number.
+  TreeRecord newDraft({
+    required HeightMethod heightMethod,
+    required Membership project,
+    required String collectorId,
+  }) {
     final now = _clock.now();
-    final next =
-        _records.fold<int>(0, (m, r) => math.max(m, _tagNumber(r.tag))) + 1;
-    return TreeRecord(
-      id: '${now.microsecondsSinceEpoch}-${_random.nextInt(0x7fffffff)}',
-      tag: 'T-${next.toString().padLeft(5, '0')}',
+    final n = nextTagNumber(project);
+    final draft = TreeRecord(
+      id: const Uuid().v4(),
+      tag: TagCounter.format(project, n),
       createdAt: now,
       updatedAt: now,
       height: HeightReading(method: heightMethod),
+      projectId: project.projectId,
+      collectorId: collectorId,
     );
+    _unsavedNumbers[draft.id] = (project: project, n: n);
+    return draft;
+  }
+
+  /// `max(counter, highest local tag in [project]'s series) + 1`. Other
+  /// projects and typed tags don't count.
+  int nextTagNumber(Membership project) {
+    var highest = _tags.highWater(project.projectId);
+    for (final r in _records) {
+      if (r.projectId != project.projectId) continue;
+      final n = TagCounter.numberOf(project, r.tag);
+      if (n != null) highest = math.max(highest, n);
+    }
+    return highest + 1;
   }
 
   /// Saves [record] with [status]; marks it as needing sync.
@@ -69,10 +97,32 @@ class TreeRepository {
       case Ok():
         _records = next;
         _changes.add(all);
+        await _raiseCounterFor(saved);
         return Ok(saved);
       case Err(:final failure):
         return Err(failure);
     }
+  }
+
+  /// Replaces every record at once (used to adopt old records).
+  Future<Result<void, PersistFailure>> replaceAll(
+    List<TreeRecord> records,
+  ) async {
+    final next = [...records];
+    final result = await _store.writeAll(next);
+    if (result case Ok()) {
+      _records = next;
+      _changes.add(all);
+    }
+    return result;
+  }
+
+  Future<void> _raiseCounterFor(TreeRecord saved) async {
+    final pending = _unsavedNumbers.remove(saved.id);
+    if (pending == null) return;
+    // A typed tag replaced the generated one: its number is not used.
+    if (saved.tag != TagCounter.format(pending.project, pending.n)) return;
+    await _tags.raiseTo(pending.project.projectId, pending.n);
   }
 
   /// Marks the given records as synced (called after a successful upload).
@@ -91,9 +141,6 @@ class TreeRepository {
 
   Future<void> dispose() => _changes.close();
 
-  static int _tagNumber(String tag) =>
-      int.tryParse(tag.replaceFirst('T-', '')) ?? 0;
-
   static List<TreeRecord> _sorted(List<TreeRecord> list) =>
       [...list]..sort((a, b) => b.createdAt.compareTo(a.createdAt));
 }
@@ -106,6 +153,7 @@ final treeRepositoryProvider = Provider<TreeRepository>((ref) {
   final repo = TreeRepository(
     PrefsTreeStore(ref.watch(sharedPreferencesProvider)),
     ref.watch(clockProvider),
+    ref.watch(tagCounterProvider),
   );
   ref.onDispose(repo.dispose);
   return repo;

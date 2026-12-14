@@ -163,7 +163,7 @@ void main() {
     await _tapText(tester, 'New tree');
 
     // 2 · Photos and GPS.
-    expect(find.text('New tree · T-00001'), findsOneWidget);
+    expect(find.text('New tree · T-XX-00001'), findsOneWidget);
     for (var i = 0; i < 3; i++) {
       await tester.tap(find.byIcon(Icons.photo_camera_outlined));
       await tester.pumpAndSettle();
@@ -214,19 +214,19 @@ void main() {
     expect(find.text('All required photos taken'), findsOneWidget);
     expect(find.text('Species confirmed'), findsOneWidget);
     await _tapText(tester, 'Save and start next tree');
-    expect(find.text('T-00001 saved'), findsOneWidget);
-    expect(find.text('New tree · T-00002'), findsOneWidget);
+    expect(find.text('T-XX-00001 saved'), findsOneWidget);
+    expect(find.text('New tree · T-XX-00002'), findsOneWidget);
 
     // Back to Home: one ready tree waiting to sync.
     await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
-    expect(find.text('T-00001 · Pterocarpus indicus'), findsOneWidget);
+    expect(find.text('T-XX-00001 · Pterocarpus indicus'), findsOneWidget);
     expect(find.text('Ready'), findsOneWidget);
     expect(find.text('1 to sync'), findsOneWidget);
 
     // Open the saved record: its photos are listed and open full screen.
-    await _tapText(tester, 'T-00001 · Pterocarpus indicus');
-    expect(find.text('Tree · T-00001'), findsOneWidget);
+    await _tapText(tester, 'T-XX-00001 · Pterocarpus indicus');
+    expect(find.text('Tree · T-XX-00001'), findsOneWidget);
     expect(find.text('Photos'), findsOneWidget);
     await _tapText(tester, 'Trunk');
     expect(find.text('Trunk · 2 of 3'), findsOneWidget);
@@ -267,7 +267,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Close photo'));
     await tester.pumpAndSettle();
-    expect(find.text('Tree · T-00001'), findsOneWidget);
+    expect(find.text('Tree · T-XX-00001'), findsOneWidget);
 
     // Home leaves the record unchanged.
     await tester.tap(find.byTooltip('Home'));
@@ -287,7 +287,7 @@ void main() {
 
     expect(find.text('Recent trees'), findsOneWidget);
     expect(find.text('Draft'), findsOneWidget);
-    expect(find.textContaining('T-00001'), findsOneWidget);
+    expect(find.textContaining('T-XX-00001'), findsOneWidget);
   });
 
   testWidgets('saving is blocked while checks fail; a draft is allowed', (
@@ -336,7 +336,8 @@ void main() {
   });
 
   test('retaking a photo drops the marks made on it', () async {
-    SharedPreferences.setMockInitialValues({});
+    // A new tree needs an active project.
+    SharedPreferences.setMockInitialValues({'session.v2': _signedIn});
     final prefs = await SharedPreferences.getInstance();
     final container = ProviderContainer(
       overrides: [
