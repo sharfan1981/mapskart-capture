@@ -92,6 +92,45 @@ class TreeRepository {
     TreeRecord record, {
     required RecordStatus status,
   }) => _serial(() async {
+    final result = await _save(record, status: status);
+    if (result case Ok(:final value)) await _raiseCounterFor(value);
+    return result;
+  });
+
+  /// Gives record [id] the next number in [project]'s series (the
+  /// [newDraft] rule) and raises the counter to it, but only when the
+  /// record is still the version uploaded at [sentUpdatedAt]. Checked and
+  /// written in one queued step, so an edit saved meanwhile always wins.
+  /// Returns the renamed record, or null when it was left alone.
+  Future<Result<TreeRecord?, PersistFailure>> renumberIfUnchanged(
+    String id,
+    DateTime sentUpdatedAt,
+    Membership project,
+  ) => _serial(() async {
+    final current = byId(id);
+    if (current == null || !current.updatedAt.isAtSameMomentAs(sentUpdatedAt)) {
+      return const Ok(null);
+    }
+    final n = nextTagNumber(project);
+    final renamed = TreeRecord.fromJson({
+      ...current.toJson(),
+      'tag': TagCounter.format(project, n),
+    });
+    final result = await _save(renamed, status: current.status);
+    switch (result) {
+      case Ok(:final value):
+        await _tags.raiseTo(project.projectId, n);
+        return Ok(value);
+      case Err(:final failure):
+        return Err(failure);
+    }
+  });
+
+  /// Only call inside [_serial].
+  Future<Result<TreeRecord, PersistFailure>> _save(
+    TreeRecord record, {
+    required RecordStatus status,
+  }) async {
     final saved = record.copyWith(
       status: status,
       synced: false,
@@ -107,12 +146,11 @@ class TreeRepository {
       case Ok():
         _records = next;
         _changes.add(all);
-        await _raiseCounterFor(saved);
         return Ok(saved);
       case Err(:final failure):
         return Err(failure);
     }
-  });
+  }
 
   /// Replaces every record at once (used to adopt old records).
   Future<Result<void, PersistFailure>> replaceAll(List<TreeRecord> records) =>

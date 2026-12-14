@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -32,7 +33,15 @@ class SyncLedger {
     }
   }
 
-  Future<void> _write() => _prefs.setString(_key, jsonEncode(_trees));
+  final _changes = StreamController<void>.broadcast();
+
+  /// Fires after every change.
+  Stream<void> get changes => _changes.stream;
+
+  Future<void> _write() async {
+    await _prefs.setString(_key, jsonEncode(_trees));
+    _changes.add(null);
+  }
 
   Map<String, Object?> _entry(String treeId) =>
       _trees.putIfAbsent(treeId, () => {});
@@ -64,6 +73,15 @@ class SyncLedger {
     return raw is String ? DateTime.tryParse(raw) : null;
   }
 
+  /// [r]'s rejection code while it still applies: [r] is unsynced and
+  /// not edited since the server refused it. Null otherwise.
+  String? activeRejection(TreeRecord r) {
+    final code = rejection(r.id);
+    final at = rejectedAt(r.id);
+    if (code == null || at == null || r.synced) return null;
+    return at.isAtSameMomentAs(r.updatedAt) ? code : null;
+  }
+
   Future<void> markRejected(
     String treeId,
     String code,
@@ -84,3 +102,12 @@ class SyncLedger {
 final syncLedgerProvider = Provider<SyncLedger>(
   (ref) => SyncLedger(ref.watch(sharedPreferencesProvider)),
 );
+
+/// Counts ledger changes, so views that read the ledger can watch it.
+final syncLedgerRevisionProvider = StreamProvider<int>((ref) async* {
+  var revision = 0;
+  yield revision;
+  await for (final _ in ref.watch(syncLedgerProvider).changes) {
+    yield ++revision;
+  }
+});

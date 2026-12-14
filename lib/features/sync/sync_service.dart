@@ -122,12 +122,7 @@ class ServerSyncService implements SyncService {
   ];
 
   /// Rejected, and not edited since.
-  bool _waitsForEdit(TreeRecord r) {
-    final at = _ledger.rejectedAt(r.id);
-    return _ledger.rejection(r.id) != null &&
-        at != null &&
-        at.isAtSameMomentAs(r.updatedAt);
-  }
+  bool _waitsForEdit(TreeRecord r) => _ledger.activeRejection(r) != null;
 
   @override
   Future<SyncState> run() async {
@@ -242,7 +237,7 @@ class ServerSyncService implements SyncService {
             refreshedHighWater = true;
             await refreshTagHighWater(_tags, _api, project.projectId);
           }
-          await _renumber(r, project);
+          await _repo.renumberIfUnchanged(r.id, r.updatedAt, project);
         } else {
           await _ledger.markRejected(id, code, r.updatedAt);
         }
@@ -251,24 +246,6 @@ class ServerSyncService implements SyncService {
 
     if (photoFailure != null) return _stateFor(photoFailure, project);
     return _finished(project, synced);
-  }
-
-  /// Gives [sent] the next number in its series. Saving changes its
-  /// `updatedAt`, so the next sync sends it again. An edit made during the
-  /// sync is left alone: it is sent next time anyway.
-  Future<void> _renumber(TreeRecord sent, Membership project) async {
-    final current = _repo.byId(sent.id);
-    if (current == null ||
-        !current.updatedAt.isAtSameMomentAs(sent.updatedAt)) {
-      return;
-    }
-    final n = _repo.nextTagNumber(project);
-    final renamed = TreeRecord.fromJson({
-      ...current.toJson(),
-      'tag': TagCounter.format(project, n),
-    });
-    final saved = await _repo.put(renamed, status: current.status);
-    if (saved case Ok()) await _tags.raiseTo(project.projectId, n);
   }
 
   SyncState _finished(Membership project, int synced) {

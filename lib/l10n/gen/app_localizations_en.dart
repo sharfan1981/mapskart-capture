@@ -904,6 +904,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get rejectedDuplicateTag => 'Tag already used. Pick another tag.';
+
+  @override
+  String get rejectedInvalid =>
+      'Server refused this record. Edit and save it to retry.';
+
+  @override
+  String get rejectedNotOwner => 'Belongs to another collector.';
+
+  @override
+  String get rejectedWrongProject => 'Saved under another project.';
+
+  @override
+  String get rejectedOther => 'Not accepted by the server.';
+
+  @override
   String get fieldDefaults => 'Field defaults';
 
   @override

@@ -1609,6 +1609,36 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 needs attention} other{{count} need attention}}'**
   String pillNeedsAttention(int count);
 
+  /// No description provided for @rejectedDuplicateTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag already used. Pick another tag.'**
+  String get rejectedDuplicateTag;
+
+  /// No description provided for @rejectedInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Server refused this record. Edit and save it to retry.'**
+  String get rejectedInvalid;
+
+  /// No description provided for @rejectedNotOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Belongs to another collector.'**
+  String get rejectedNotOwner;
+
+  /// No description provided for @rejectedWrongProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved under another project.'**
+  String get rejectedWrongProject;
+
+  /// No description provided for @rejectedOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Not accepted by the server.'**
+  String get rejectedOther;
+
   /// No description provided for @fieldDefaults.
   ///
   /// In en, this message translates to:

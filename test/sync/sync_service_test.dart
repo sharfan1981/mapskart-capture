@@ -62,6 +62,33 @@ class _GatedApi extends FakeServerApi {
   }
 }
 
+/// [PrefsTreeStore] whose writes wait for [gate] while it is set.
+class _GatedStore implements TreeStore {
+  _GatedStore(this._inner);
+  final TreeStore _inner;
+  Completer<void>? gate;
+
+  @override
+  List<TreeRecord> readAll() => _inner.readAll();
+
+  @override
+  Future<Result<void, PersistFailure>> writeAll(List<TreeRecord> r) async {
+    if (gate case final g?) await g.future;
+    return await _inner.writeAll(r);
+  }
+}
+
+/// Runs [onHighWater] inside `myTagHighWater`, i.e. during a renumber.
+class _HookedApi extends FakeServerApi {
+  void Function()? onHighWater;
+
+  @override
+  Future<Result<int, ServerFailure>> myTagHighWater(String projectId) async {
+    onHighWater?.call();
+    return await super.myTagHighWater(projectId);
+  }
+}
+
 void main() {
   late SharedPreferences prefs;
   late FakeServerApi api;
@@ -438,5 +465,41 @@ void main() {
       updatedAt: a.updatedAt.add(const Duration(minutes: 1)),
     );
     expect(savedSince([a], [edited]), isTrue);
+  });
+
+  test('renumber_never_overwrites_an_edit_saved_meanwhile', () async {
+    final store = _GatedStore(PrefsTreeStore(prefs));
+    repo = TreeRepository(store, clock, tags);
+    await tags.raiseTo(_ar.projectId, 9);
+    await seed([await build(5)]);
+    final hooked = _HookedApi()..rejectOnPush = {_id(5): 'duplicate_tag'};
+
+    Future<void>? userSave;
+    hooked.onHighWater = () {
+      // The user saves an edit; its write is still on its way to disk when
+      // the renumber looks at the record.
+      final gate = Completer<void>();
+      store.gate = gate;
+      clock.advance(const Duration(minutes: 1));
+      userSave = repo.put(
+        repo.byId(_id(5))!.copyWith(girthCm: 99),
+        status: RecordStatus.saved,
+      );
+      Timer(const Duration(milliseconds: 20), () {
+        store.gate = null;
+        gate.complete();
+      });
+    };
+
+    await service(hooked).run();
+    await userSave;
+
+    for (final r in [
+      repo.byId(_id(5))!,
+      TreeRepository(PrefsTreeStore(prefs), clock, tags).byId(_id(5))!,
+    ]) {
+      expect(r.girthCm, 99);
+      expect(r.synced, isFalse);
+    }
   });
 }

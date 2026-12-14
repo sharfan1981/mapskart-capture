@@ -24,7 +24,13 @@ class TreeListTile extends StatelessWidget {
       if (r.dbhCm case final d?) l10n.dbhShort(formatWhole(d)),
       formatTime(r.createdAt),
     ].join(' · ');
+    final rejection = view.rejection;
     final showProblem = view.status != TreeStatus.ready && failure != null;
+    final (detail, detailColor) = rejection != null
+        ? (rejectionReason(l10n, rejection), PulseColors.danger)
+        : showProblem
+        ? (l10n.qcMessage(failure), color)
+        : (facts, PulseColors.inkMuted);
     return Material(
       color: PulseColors.surfaceRaised,
       shape: RoundedRectangleBorder(
@@ -65,13 +71,10 @@ class TreeListTile extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      showProblem ? l10n.qcMessage(failure) : facts,
+                      detail,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: showProblem ? color : PulseColors.inkMuted,
-                      ),
+                      style: TextStyle(fontSize: 12, color: detailColor),
                     ),
                   ],
                 ),
@@ -91,3 +94,12 @@ class TreeListTile extends StatelessWidget {
     );
   }
 }
+
+/// One short line for a server rejection code.
+String rejectionReason(AppLocalizations l10n, String code) => switch (code) {
+  'duplicate_tag' => l10n.rejectedDuplicateTag,
+  'invalid' => l10n.rejectedInvalid,
+  'not_owner' => l10n.rejectedNotOwner,
+  'wrong_project' => l10n.rejectedWrongProject,
+  _ => l10n.rejectedOther,
+};

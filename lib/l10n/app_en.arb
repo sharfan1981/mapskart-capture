@@ -540,6 +540,11 @@
       }
     }
   },
+  "rejectedDuplicateTag": "Tag already used. Pick another tag.",
+  "rejectedInvalid": "Server refused this record. Edit and save it to retry.",
+  "rejectedNotOwner": "Belongs to another collector.",
+  "rejectedWrongProject": "Saved under another project.",
+  "rejectedOther": "Not accepted by the server.",
   "fieldDefaults": "Field defaults",
   "dbhMeasuredAt": "DBH measured at",
   "requiredGpsAccuracy": "Required GPS accuracy",
