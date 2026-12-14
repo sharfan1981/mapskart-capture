@@ -1711,6 +1711,18 @@ abstract class AppLocalizations {
   /// **'Sign out'**
   String get signOut;
 
+  /// No description provided for @signOutUnsyncedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get signOutUnsyncedTitle;
+
+  /// No description provided for @signOutUnsyncedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 tree not uploaded yet.} other{{count} trees not uploaded yet.}} They stay on this phone and upload when you sign in again.'**
+  String signOutUnsyncedBody(int count);
+
   /// No description provided for @versionLine.
   ///
   /// In en, this message translates to:

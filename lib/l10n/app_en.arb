@@ -574,6 +574,15 @@
   "update": "Update",
   "speciesListBundled": "The species list ships with the app and updates with it.",
   "signOut": "Sign out",
+  "signOutUnsyncedTitle": "Sign out?",
+  "signOutUnsyncedBody": "{count, plural, =1{1 tree not uploaded yet.} other{{count} trees not uploaded yet.}} They stay on this phone and upload when you sign in again.",
+  "@signOutUnsyncedBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "versionLine": "Mapskart Capture v1.0 · Mapskart Technology Sdn. Bhd.",
   "treeMap": "Tree map",
   "filterAll": "All {count}",

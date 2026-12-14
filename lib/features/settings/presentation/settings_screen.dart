@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:mapskart_capture/core/format.dart';
 import 'package:mapskart_capture/core/l10n.dart';
 import 'package:mapskart_capture/core/routes.dart';
+import 'package:mapskart_capture/core/server/server_config.dart';
 import 'package:mapskart_capture/core/theme/pulse_tokens.dart';
 import 'package:mapskart_capture/core/widgets/show_message.dart';
 import 'package:mapskart_capture/features/auth/data/auth_service.dart';
@@ -144,8 +145,14 @@ class SettingsScreen extends ConsumerWidget {
                     ],
                   ),
                   _SignOut(
-                    onPressed: () =>
-                        ref.read(sessionProvider.notifier).signOut(),
+                    onPressed: () async {
+                      final unsynced =
+                          ref.read(serverConfigProvider).isConfigured
+                          ? ref.read(unsyncedTreesOfUserProvider)
+                          : 0;
+                      if (!await confirmSignOut(context, unsynced)) return;
+                      await ref.read(sessionProvider.notifier).signOut();
+                    },
                   ),
                 ],
               ),
@@ -155,6 +162,32 @@ class SettingsScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Asks before signing out while [unsynced] trees are not uploaded yet.
+/// True to sign out: at once when there are none, else for the dialog's
+/// "Sign out"; false for Cancel or dismiss.
+Future<bool> confirmSignOut(BuildContext context, int unsynced) async {
+  if (unsynced == 0) return true;
+  final l10n = context.l10n;
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(l10n.signOutUnsyncedTitle),
+      content: Text(l10n.signOutUnsyncedBody(unsynced)),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(l10n.cancel),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(true),
+          child: Text(l10n.signOut),
+        ),
+      ],
+    ),
+  );
+  return ok ?? false;
 }
 
 class _FieldDefaults extends ConsumerWidget {

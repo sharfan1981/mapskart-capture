@@ -143,6 +143,12 @@ void main() {
           '{"staffId":"a","displayName":"a","role":"r","projectName":"P"}',
     });
     expect(c.read(sessionProvider), isNull);
+    await pumpEventQueue();
+    expect(
+      c.read(sharedPreferencesProvider).containsKey('session.v1'),
+      isFalse,
+      reason: 'the old key is removed',
+    );
   });
 
   test('not_kept_session_signs_out_on_next_cold_start', () async {

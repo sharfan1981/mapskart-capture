@@ -961,6 +961,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signOut => 'Sign out';
 
   @override
+  String get signOutUnsyncedTitle => 'Sign out?';
+
+  @override
+  String signOutUnsyncedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trees not uploaded yet.',
+      one: '1 tree not uploaded yet.',
+    );
+    return '$_temp0 They stay on this phone and upload when you sign in again.';
+  }
+
+  @override
   String get versionLine =>
       'Mapskart Capture v1.0 · Mapskart Technology Sdn. Bhd.';
 

@@ -241,6 +241,9 @@ final authServiceProvider = Provider<AuthService>(
 class SessionNotifier extends Notifier<Session?> {
   static const _key = 'session.v2';
 
+  /// The stub-era session; unreadable now, so it is removed.
+  static const _oldKey = 'session.v1';
+
   /// Set while a session is kept in memory only; the next cold start
   /// signs the server session out.
   static const _ephemeralKey = 'session.ephemeral';
@@ -254,6 +257,7 @@ class SessionNotifier extends Notifier<Session?> {
 
   @override
   Session? build() {
+    if (_prefs.containsKey(_oldKey)) unawaited(_prefs.remove(_oldKey));
     if (_prefs.getBool(_ephemeralKey) ?? false) {
       unawaited(_prefs.remove(_ephemeralKey));
       unawaited(_auth.signOut());
