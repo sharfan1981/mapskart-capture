@@ -109,4 +109,12 @@ void main() {
       isA<PlantNetIdentifier>(),
     );
   });
+
+  test('plantnet_key_only_in_builds_without_a_server', () {
+    expect(directPlantNetKey(supabaseUrl: '', plantNetKey: 'k'), 'k');
+    expect(
+      directPlantNetKey(supabaseUrl: 'https://x.supabase.co', plantNetKey: 'k'),
+      '',
+    );
+  });
 }

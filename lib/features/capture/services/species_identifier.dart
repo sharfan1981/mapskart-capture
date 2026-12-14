@@ -149,9 +149,24 @@ class PlantNetIdentifier implements SpeciesIdentifier {
       parsePlantNetResults((jsonDecode(body) as Map).cast<String, Object?>());
 }
 
+/// The Pl@ntNet key a build may hold: [plantNetKey] only when there is no
+/// [supabaseUrl]. A build with a server never holds the key, even when
+/// `secrets.json` still has it. [_directPlantNetKey] is the same rule.
+String directPlantNetKey({
+  required String supabaseUrl,
+  required String plantNetKey,
+}) => supabaseUrl.isEmpty ? plantNetKey : '';
+
+/// [directPlantNetKey] as a compile-time constant, so a build with
+/// `SUPABASE_URL` does not compile the key in. The only place that reads
+/// `PLANTNET_API_KEY`.
+const _directPlantNetKey = String.fromEnvironment('SUPABASE_URL') == ''
+    ? String.fromEnvironment('PLANTNET_API_KEY')
+    : '';
+
 /// Through the server when the build has one; else Pl@ntNet directly.
 final speciesIdentifierProvider = Provider<SpeciesIdentifier>(
   (ref) => ref.watch(serverConfigProvider).isConfigured
       ? ServerPlantNetIdentifier(ref.watch(serverApiProvider))
-      : PlantNetIdentifier(const String.fromEnvironment('PLANTNET_API_KEY')),
+      : PlantNetIdentifier(_directPlantNetKey),
 );

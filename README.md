@@ -23,13 +23,16 @@ Leaf-photo identification uses the [Pl@ntNet API](https://my.plantnet.org)
 
 - **Builds with a server** (`SUPABASE_URL` and `SUPABASE_ANON_KEY` set) send
   photos through the `plantnet_identify` Edge Function. The key is a Supabase
-  secret, not part of the app: see `supabase/README.md`.
-- **Builds without a server** call Pl@ntNet directly, with a key passed as
-  `--dart-define=PLANTNET_API_KEY=...`. The rest of this section is about
-  those builds.
+  secret, not part of the app: see `supabase/README.md`. If your
+  `config/secrets.json` still has `PLANTNET_API_KEY` from before, delete that
+  line. (A build with `SUPABASE_URL` ignores it anyway.)
+- **Builds without a server** call Pl@ntNet directly. The rest of this
+  section is about those builds.
 
-1. Copy `config/secrets.example.json` to `config/secrets.json` and fill it in.
-   That file is git-ignored — never commit it.
+1. Copy `config/secrets.example.json` to `config/secrets.json`, leave
+   `SUPABASE_URL` and `SUPABASE_ANON_KEY` empty, and add your key as
+   `"PLANTNET_API_KEY": "..."` (the example no longer lists it). That file is
+   git-ignored — never commit it.
 2. Run or build with it:
 
 ```bash
