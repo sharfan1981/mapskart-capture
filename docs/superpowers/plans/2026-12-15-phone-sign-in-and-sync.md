@@ -826,3 +826,88 @@ These steps need the user's Supabase project, so they are not tasks:
   3. Send one back from SQL (`insert into reviews ...`), sync again, and
      see it in "To fix".
   4. Fix it, sync, and see the state `resubmitted`.
+
+## Carried forward from Plan 2
+
+**Decisions made during the build:**
+- **Tests follow the new behaviour.** Old tests expecting tags like
+  `T-00001` and the old sign-in data were updated to match the new
+  behaviour.
+- **Deno tests not run.** The Edge Function's Deno tests are written but
+  have not run, because Deno is not installed. The first `deno test` or
+  deploy checks them.
+- **SQL not run.** The SQL was reviewed by reading; no database was
+  available. It runs for the first time with `supabase/test` against the
+  real project.
+- **Photo paths.** Only the ids in a photo path are lower-cased. The kind
+  keeps its name, e.g. `fullTree.jpg`.
+- **Rejection reasons are shown on Home now,** instead of waiting for a
+  later plan.
+- **The public web deploy no longer includes the PlantNet key,** so it has
+  no species ID until it is set up with a server.
+- **The PlantNet key must be rotated.** The old one was in the public web
+  build.
+
+**To fix before the first field release:**
+- On the first `supabase db push`:
+  - Check that the `auth.users` password trigger works on hosted Supabase.
+  - Check how `verify_jwt` behaves with the project's key type.
+- On the first deploy, check the Edge Function's `Uint8Array<ArrayBuffer>`
+  type. It needs Deno 2.2 or later.
+- A tree open in capture when a cold-start refresh removes its project
+  sends the collector to the project chooser, and the unsaved step is lost.
+
+**Plan 3:**
+- An Admin password reset must set `must_change_password` back to true.
+
+**Deferred minors:**
+- **Sign-in:**
+  - Server 5xx shows as offline.
+  - A 401 at sign-in reads as "session expired".
+  - A weak-password 422 and a Storage expired-JWT 400/403 map to `server`.
+    Check both live.
+  - The change-password offline message reuses the sign-in text.
+  - An unknown role is shown raw.
+  - The cold-start ephemeral `signOut` is not awaited.
+- **Tags and adoption:**
+  - Tag numbering is per project, not per user. On a shared phone, B's
+    series can jump; tags stay unique.
+  - Tags longer than 9 digits are ignored.
+  - `_set` calls are not serialized.
+  - There is no adoption retry at cold start.
+  - A late adoption can duplicate a record that is open in capture.
+  - `startNew` does nothing, silently, when no project is set.
+  - `_unsavedNumbers` leaks.
+- **Sync:**
+  - The "Sync now" snackbar can show the follow-up pass's count, or 0
+    after a stop caused by a user change.
+  - A user change in the middle of a push marks a `duplicate_tag` record as
+    rejected instead of skipping it.
+  - Activation causes one redundant follow-up run.
+  - `SyncLedger` grows without limit and needs pruning.
+  - `SyncLedger._changes` is never closed.
+  - `syncLedgerRevisionProvider` has a gap between yielding and
+    subscribing.
+  - A photo whose bytes are missing is dropped.
+  - Tree views recompute on every photo upload.
+  - A rejected row keeps the "ready" border.
+- **Reviews:**
+  - When two reviews have the same `at`, the first one is kept.
+  - Dates are shown month first.
+  - Clock skew can mislabel "edited".
+- **PlantNet:**
+  - A 404 for an unknown PlantNet `project` reads as "no match".
+  - A URL-encoded key is not redacted.
+  - The gate test mirrors the constant through a helper.
+- **Tests:**
+  - Missing tests:
+    - a prefix containing pattern characters
+    - a 400 with no code
+    - the `maybeSingle` null path
+    - timeouts and idempotent writes
+    - the ledger after rejected → accepted
+    - a chunk-2 failure
+  - `FakeServerApi` has a single `failNext` slot.
+  - `sign_in_then_choose_project_reaches_home` failed once in 8 full-suite
+    runs. It passes on its own.
+- **Comment:** `phone.sql` should name `profiles_guard_update`.
