@@ -94,7 +94,7 @@ of M1.
   `tree_id` keeping the newest `at`, then store the new watermark as the
   newest `at` seen.
 - **Staff ID sign-in (builder's call, see Decisions):** input without `@`
-  signs in as `{staffId lower-cased, trimmed}@staff.mapskart.com`. Input
+  signs in as `{staffId lower-cased, trimmed}@staff.mapskart.com.my`. Input
   with `@` is used as the email.
 
 ## Decisions made in this plan (check these)
@@ -107,7 +107,7 @@ of M1.
     for everyone's sign-ins, so Supabase's per-IP sign-in limit could block
     a whole crew at once.
   - So staff-ID accounts use the login email
-    `{staffid}@staff.mapskart.com`. The real email, if any, is stored on the
+    `{staffid}@staff.mapskart.com.my`. The real email, if any, is stored on the
     profile for invites.
   - Plan 3's "create collector" function must create accounts this way.
   - Cost if wrong: one helper (`loginEmailFor`) and the create function
@@ -324,7 +324,7 @@ final serverApiProvider = Provider<ServerApi>(...); // Supabase when configured,
     - The same with an empty key.
   - `configured_with_both`: `isConfigured` is true.
   - `login_email_for_staff_id`:
-    - `loginEmailFor(' AR123 ')` → `ar123@staff.mapskart.com`.
+    - `loginEmailFor(' AR123 ')` → `ar123@staff.mapskart.com.my`.
     - `loginEmailFor('Siti@Mapskart.com')` → `siti@mapskart.com`.
 - [ ] **Step 2: Run them and see them fail:** `flutter test test/core/server_config_test.dart`
 - [ ] **Step 3: Implement the files above.** `SupabaseServerApi` takes
@@ -819,7 +819,7 @@ These steps need the user's Supabase project, so they are not tasks:
   3. Runs `supabase secrets set PLANTNET_API_KEY=...` and
      `supabase functions deploy plantnet_identify`.
 - **The user and Claude together**, with seed data (one Admin, one
-  collector with staff ID `AR123` → `ar123@staff.mapskart.com`):
+  collector with staff ID `AR123` → `ar123@staff.mapskart.com.my`):
   1. Sign in on a phone (or in Chrome) and capture 2 trees offline.
   2. Sync, then check the trees, photos and QC rows in the Supabase table
      editor.
