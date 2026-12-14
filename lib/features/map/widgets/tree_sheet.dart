@@ -8,6 +8,8 @@ import 'package:mapskart_capture/core/widgets/pulse_buttons.dart';
 import 'package:mapskart_capture/features/capture/presentation/capture_notifier.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/photo_viewer.dart';
 import 'package:mapskart_capture/features/home/home_summary.dart';
+import 'package:mapskart_capture/features/reviews/review_store.dart';
+import 'package:mapskart_capture/features/reviews/to_fix_section.dart';
 import 'package:mapskart_capture/features/trees/presentation/tree_labels.dart';
 import 'package:mapskart_core/mapskart_core.dart';
 import 'package:material_ui/material_ui.dart';
@@ -48,8 +50,12 @@ class TreeSheet extends ConsumerWidget {
                   label: l10n.openRecord,
                   onPressed: v == null
                       ? null
-                      : () {
-                          if (capture.open(v.record.id)) {
+                      : () async {
+                          if (v.review == ReviewChip.approved &&
+                              !await confirmEditApproved(context)) {
+                            return;
+                          }
+                          if (context.mounted && capture.open(v.record.id)) {
                             context.go(Routes.captureReview);
                           }
                         },

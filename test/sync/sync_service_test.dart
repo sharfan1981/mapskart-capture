@@ -507,7 +507,7 @@ void main() {
     late ReviewStore reviews;
     final at = DateTime.utc(2026, 12, 14, 9);
 
-    setUp(() => reviews = ReviewStore(prefs));
+    setUp(() => reviews = ReviewStore(prefs, userId: 'user-1'));
 
     ServerSyncService withReviews([FakeServerApi? with_]) => ServerSyncService(
       api: with_ ?? api,

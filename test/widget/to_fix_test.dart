@@ -7,6 +7,8 @@ import 'package:mapskart_capture/core/routes.dart';
 import 'package:mapskart_capture/core/server/server_api.dart';
 import 'package:mapskart_capture/features/auth/data/auth_service.dart';
 import 'package:mapskart_capture/features/home/home_screen.dart';
+import 'package:mapskart_capture/features/home/home_summary.dart';
+import 'package:mapskart_capture/features/map/widgets/tree_sheet.dart';
 import 'package:mapskart_capture/features/reviews/review_store.dart';
 import 'package:mapskart_capture/features/trees/data/photo_storage_memory.dart';
 import 'package:mapskart_capture/features/trees/data/tree_repository.dart';
@@ -46,8 +48,9 @@ class _SignedIn extends SessionNotifier {
 /// Home with a fake review route; returns the container.
 Future<ProviderContainer> _pumpHome(
   WidgetTester tester,
-  FixedClock clock,
-) async {
+  FixedClock clock, {
+  Widget home = const HomeScreen(),
+}) async {
   tester.view
     ..physicalSize = const Size(390 * 3, 844 * 3)
     ..devicePixelRatio = 3;
@@ -65,7 +68,7 @@ Future<ProviderContainer> _pumpHome(
   addTearDown(container.dispose);
   final router = GoRouter(
     routes: [
-      GoRoute(path: '/', builder: (_, _) => const HomeScreen()),
+      GoRoute(path: '/', builder: (_, _) => home),
       GoRoute(
         path: Routes.captureReview,
         builder: (_, _) => const Scaffold(body: Text('review screen')),
@@ -220,6 +223,43 @@ void main() {
 
     // Edit anyway opens the review screen.
     await tester.tap(find.textContaining('T-AR-00002'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Edit anyway'));
+    await tester.pumpAndSettle();
+    expect(find.text('review screen'), findsOneWidget);
+  });
+
+  testWidgets('map_sheet_asks_before_editing_approved', (tester) async {
+    final c = await _pumpHome(
+      tester,
+      FixedClock(),
+      home: Scaffold(
+        body: Align(
+          alignment: Alignment.bottomCenter,
+          child: Consumer(
+            builder: (_, ref, _) =>
+                TreeSheet(view: ref.watch(treeViewsProvider).firstOrNull),
+          ),
+        ),
+      ),
+    );
+    final ok = await _save(c, tester, 'ok', 'T-AR-00002');
+    await _review(c, tester, [
+      ReviewUpdate(treeId: ok.id, state: 'approved', at: _after(ok, 30)),
+    ]);
+
+    await tester.tap(find.text('Open record'));
+    await tester.pumpAndSettle();
+    expect(find.text('Edit an approved record?'), findsOneWidget);
+
+    // Cancel keeps the sheet.
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(find.text('review screen'), findsNothing);
+    expect(find.text('Open record'), findsOneWidget);
+
+    // Edit anyway opens the record.
+    await tester.tap(find.text('Open record'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Edit anyway'));
     await tester.pumpAndSettle();

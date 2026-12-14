@@ -11,23 +11,34 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// The latest review of each of the collector's trees, as pulled from the
 /// server, and the newest review time seen (the watermark). Kept in prefs
-/// (`reviews.v1`, `reviews.watermark`).
+/// per user (`reviews.v1.<userId>`, `reviews.watermark.<userId>`), so a
+/// second collector on the same phone starts fresh. The old unkeyed
+/// `reviews.v1` / `reviews.watermark` are left in place, unread.
 ///
-/// Shape of `reviews.v1`: `{treeId: {state, note, at}}`, `at` in UTC ISO.
+/// With no `userId` (signed out) the store is empty and keeps nothing.
+///
+/// Shape of the reviews entry: `{treeId: {state, note, at}}`, `at` in UTC
+/// ISO.
 class ReviewStore {
-  ReviewStore(this._prefs)
-    : _reviews = _read(_prefs),
-      _watermark = DateTime.tryParse(_prefs.getString(_watermarkKey) ?? '');
+  ReviewStore(this._prefs, {String? userId})
+    : _key = userId == null ? null : 'reviews.v1.$userId',
+      _watermarkKey = userId == null ? null : 'reviews.watermark.$userId',
+      _reviews = userId == null ? {} : _read(_prefs, 'reviews.v1.$userId'),
+      _watermark = userId == null
+          ? null
+          : DateTime.tryParse(
+              _prefs.getString('reviews.watermark.$userId') ?? '',
+            );
 
-  static const _key = 'reviews.v1';
-  static const _watermarkKey = 'reviews.watermark';
+  final String? _key;
+  final String? _watermarkKey;
 
   final SharedPreferences _prefs;
   final Map<String, ReviewUpdate> _reviews;
   DateTime? _watermark;
 
-  static Map<String, ReviewUpdate> _read(SharedPreferences prefs) {
-    final raw = prefs.getString(_key);
+  static Map<String, ReviewUpdate> _read(SharedPreferences prefs, String key) {
+    final raw = prefs.getString(key);
     if (raw == null) return {};
     try {
       return {
@@ -74,8 +85,14 @@ class ReviewStore {
       }
     }
     if (!changed) return;
+    final key = _key;
+    final watermarkKey = _watermarkKey;
+    if (key == null || watermarkKey == null) {
+      _changes.add(null);
+      return;
+    }
     await _prefs.setString(
-      _key,
+      key,
       jsonEncode({
         for (final u in _reviews.values)
           u.treeId: {
@@ -86,7 +103,7 @@ class ReviewStore {
       }),
     );
     if (_watermark case final w?) {
-      await _prefs.setString(_watermarkKey, w.toUtc().toIso8601String());
+      await _prefs.setString(watermarkKey, w.toUtc().toIso8601String());
     }
     _changes.add(null);
   }
@@ -113,17 +130,23 @@ Future<void> pullReviews(
   }
 }
 
+/// The signed-in user's reviews; an empty store when signed out.
 final reviewStoreProvider = Provider<ReviewStore>(
-  (ref) => ReviewStore(ref.watch(sharedPreferencesProvider)),
+  (ref) => ReviewStore(
+    ref.watch(sharedPreferencesProvider),
+    userId: ref.watch(sessionProvider.select((s) => s?.userId)),
+  ),
 );
 
-/// Every tree's latest review, updated after each pull.
-final reviewsProvider = StreamProvider<Map<String, ReviewUpdate>>((ref) async* {
+/// Every tree's latest review, updated after each pull. Listens to the
+/// store at once, so a merge right after the first value is not missed.
+final reviewsProvider = StreamProvider<Map<String, ReviewUpdate>>((ref) {
   final store = ref.watch(reviewStoreProvider);
-  yield store.all;
-  await for (final _ in store.changes) {
-    yield store.all;
-  }
+  return Stream.multi((out) {
+    out.add(store.all);
+    final changes = store.changes.listen((_) => out.add(store.all));
+    out.onCancel = changes.cancel;
+  });
 });
 
 /// What the state chip on a record shows.
