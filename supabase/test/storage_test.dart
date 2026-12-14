@@ -154,7 +154,7 @@ void main() {
     });
 
     test('malformed_path_is_denied', () async {
-      const bad = [
+      final bad = [
         'projects/not-a-uuid/trees/x/fullTree.jpg',
         '',
         '/',
@@ -168,6 +168,9 @@ void main() {
         'other/$projectA/trees/$treeUserA/fullTree.jpg',
         'projects/$projectA/trees/../fullTree.jpg',
         "projects/$projectA'/trees/$treeUserA/fullTree.jpg",
+        // Upper-case uuids: sync_push never references such a path.
+        'projects/${projectA.toUpperCase()}/trees/$treeUserA/fullTree.jpg',
+        'projects/$projectA/trees/${treeUserA.toUpperCase()}/fullTree.jpg',
       ];
       final results = await asUser(userA, (tx) async {
         await seedFixture(tx);

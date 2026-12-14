@@ -38,7 +38,8 @@ alter table public.species_list
 -- Path helpers
 -- ---------------------------------------------------------------------------
 
--- s as a uuid, or null when s is not a canonical uuid. Never raises.
+-- s as a uuid, or null when s is not a canonical lower-case uuid (the form
+-- sync_push writes into paths). Never raises.
 create function public.safe_uuid(s text)
 returns uuid
 language sql
@@ -46,7 +47,7 @@ immutable
 set search_path = ''
 as $$
   select case
-    when s ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+    when s ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
       then s::uuid
   end;
 $$;

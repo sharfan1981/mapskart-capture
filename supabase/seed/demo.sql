@@ -5,14 +5,20 @@
 -- fixed id (or natural key) and `on conflict do nothing`.
 --
 -- No people are created here. Accounts are made through the app / the Edge
--- Function later. To make your first Super Admin:
---   1. Sign up in the dashboard with your own email address.
---   2. In the SQL editor, run:
---        update public.profiles
---           set is_super_admin = true
---         where email = '<their email>';
---      replacing <their email> with the address you signed up with.
---   3. Sign out and in again; you can now add Admins and Users to the
+-- Function later. No trigger makes a profile on sign-up, so to make your
+-- first Super Admin:
+--   1. Supabase Dashboard > Authentication > Add user: enter your email
+--      address and a password.
+--   2. In the SQL editor, run (replace <their email> with that address):
+--        insert into public.profiles
+--          (id, display_name, email, is_super_admin, must_change_password)
+--        select id, split_part(email, '@', 1), email, true, false
+--          from auth.users
+--         where email = '<their email>'
+--        on conflict (id) do update set is_super_admin = true;
+--      (Only id is required in profiles; staff_id is optional and unique,
+--      so it is left empty.)
+--   3. Sign in to the dashboard; you can now add Admins and Users to the
 --      project below.
 
 -- ---------------------------------------------------------------------------
