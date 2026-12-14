@@ -406,3 +406,47 @@ M1 dashboard screens (Plan 3).
     - 3 Tree records + map + basemaps
     - 4 Review with the PlantNet check again
     - 5 Users & access
+
+## Carried into Plans 2 and 3 (from M0 execution, 2026-12-15)
+
+**Before the first `db push`:**
+- Run `cd supabase/test && dart test .` against a dev project. Set
+  `MAPSKART_DB_URL` to the direct 5432 connection.
+- The SQL has never been executed, so fix any first-run errors there.
+- If `sync_test` fails on `@u::timestamptz`, switch it to the `@u:timestamptz`
+  form.
+
+**Plan 2 (phone):**
+- **Timestamps:** send them in UTC (`toUtc()`). The server rejects timestamps
+  without an offset.
+- **Records:**
+  - Stamp `projectId` on records made before this change. A record with a
+    null projectId is rejected as `wrong_project`.
+  - Send an install id as `device.name`.
+- **Reviews sync:** overlap the `my_reviews_since` watermark by 5 minutes.
+- **Server-side functions** for:
+  - the first-sign-in password change (`must_change_password`)
+  - creating collectors (Edge Function, service role)
+  - staff-ID lookup
+  - the PlantNet proxy
+- **Batch size:** keep pushes to 200 items or fewer.
+
+**Plan 3 (dashboard):**
+- **Reviews:**
+  - Send `tree_updated_at` with each one. A stale version is rejected with
+    42501 `stale_tree_version`.
+  - Insert them one by one, or ordered by `tree_id`, to avoid deadlocks.
+- **Members:** use `org_candidates(project)` to list addable members.
+- **Collector codes:** refuse to reuse one that already appears in tags.
+- **Audit:** add `audit_log` triggers for reviews, members and settings.
+- **Admins:** enforce 2-step sign-in (`aal2`).
+
+**Deferred hardening:**
+- Extra RLS and storage negative tests, and a two-connection concurrency test.
+- Make `trees.updated_at` NOT NULL.
+- Scope devices to a project.
+- Reject non-string `defects` entries.
+- Add a comment about photo-path squatting.
+
+**Pre-existing:** two chrome tests in `test/widget/capture_flow_test.dart` time
+out in `pumpAndSettle`. They also fail before this work.
