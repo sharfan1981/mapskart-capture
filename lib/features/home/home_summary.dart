@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mapskart_capture/core/clock.dart';
+import 'package:mapskart_capture/features/reviews/review_store.dart';
 import 'package:mapskart_capture/features/settings/data/settings_repository.dart';
 import 'package:mapskart_capture/features/sync/sync_ledger.dart';
 import 'package:mapskart_capture/features/trees/data/tree_repository.dart';
@@ -7,7 +8,13 @@ import 'package:mapskart_core/mapskart_core.dart';
 
 /// A record with its derived checks and status.
 class TreeView {
-  const TreeView(this.record, this.checks, this.status, {this.rejection});
+  const TreeView(
+    this.record,
+    this.checks,
+    this.status, {
+    this.rejection,
+    this.review,
+  });
   final TreeRecord record;
   final List<QcCheck> checks;
   final TreeStatus status;
@@ -15,6 +22,9 @@ class TreeView {
   /// The server's code when it refused this version of the record
   /// (`duplicate_tag`, `invalid`, ...); null otherwise.
   final String? rejection;
+
+  /// The chip for the record's latest server review; null when none.
+  final ReviewChip? review;
 }
 
 /// Every record with QC run on read. Newest first.
@@ -25,6 +35,7 @@ final treeViewsProvider = Provider<List<TreeView>>((ref) {
   );
   ref.watch(syncLedgerRevisionProvider);
   final ledger = ref.watch(syncLedgerProvider);
+  final reviews = ref.watch(reviewsProvider).value ?? const {};
   return [
     for (final t in trees)
       () {
@@ -34,6 +45,7 @@ final treeViewsProvider = Provider<List<TreeView>>((ref) {
           checks,
           statusOf(t, checks),
           rejection: ledger.activeRejection(t),
+          review: reviewChipOf(t, reviews[t.id]),
         );
       }(),
   ];

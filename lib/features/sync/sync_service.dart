@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mapskart_capture/core/server/server_api.dart';
 import 'package:mapskart_capture/core/server/server_config.dart';
 import 'package:mapskart_capture/features/auth/data/auth_service.dart';
+import 'package:mapskart_capture/features/reviews/review_store.dart';
 import 'package:mapskart_capture/features/settings/data/app_settings.dart';
 import 'package:mapskart_capture/features/settings/data/settings_repository.dart';
 import 'package:mapskart_capture/features/sync/install_id.dart';
@@ -83,6 +84,9 @@ class UnconfiguredSyncService implements SyncService {
 /// it stays queued. Field data is never changed because of a server answer,
 /// except a generated tag rejected as `duplicate_tag`, which gets the next
 /// number.
+///
+/// After the push, reviews are pulled into [ReviewStore] (also when there
+/// was nothing to push), unless the run ended offline or signed out.
 class ServerSyncService implements SyncService {
   ServerSyncService({
     required this._api,
@@ -95,6 +99,7 @@ class ServerSyncService implements SyncService {
     required this._project,
     required this._settings,
     this._appVersion,
+    this._reviews,
     Duration callTimeout = const Duration(seconds: 60),
   }) : _timeout = callTimeout;
 
@@ -108,6 +113,9 @@ class ServerSyncService implements SyncService {
   final Membership? Function() _project;
   final AppSettings Function() _settings;
   final String? _appVersion;
+
+  /// Where pulled reviews go; null skips the pull.
+  final ReviewStore? _reviews;
   final Duration _timeout;
 
   static const batchSize = 200;
@@ -128,6 +136,16 @@ class ServerSyncService implements SyncService {
   Future<SyncState> run() async {
     final project = _project();
     if (project == null) return const SyncFailed('no_project');
+    final state = await _push(project);
+    // A failed pull is silent and leaves the run's state as it is.
+    if (_reviews case final reviews?
+        when state is! Offline && state is! SignInAgain) {
+      await pullReviews(_api, reviews, timeout: _timeout);
+    }
+    return state;
+  }
+
+  Future<SyncState> _push(Membership project) async {
     final settings = _settings();
 
     final pending = [
@@ -293,6 +311,7 @@ final syncServiceProvider = Provider<SyncService>((ref) {
     project: () => ref.read(sessionProvider)?.active,
     settings: () => ref.read(settingsProvider),
     appVersion: appVersion,
+    reviews: ref.watch(reviewStoreProvider),
   );
 });
 

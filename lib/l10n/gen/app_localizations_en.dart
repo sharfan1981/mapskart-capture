@@ -1107,4 +1107,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nextPhoto => 'Next photo';
+
+  @override
+  String get toFixTitle => 'To fix';
+
+  @override
+  String get reviewApproved => 'Approved';
+
+  @override
+  String get reviewSentBack => 'Sent back';
+
+  @override
+  String get reviewSentBackEdited => 'Sent back · edited';
+
+  @override
+  String get reviewResubmitted => 'Resubmitted';
+
+  @override
+  String sentBackAt(String when) {
+    return 'Sent back $when';
+  }
+
+  @override
+  String get sentBackNoNote => 'No note from the reviewer.';
+
+  @override
+  String get editApprovedTitle => 'Edit an approved record?';
+
+  @override
+  String get editApprovedBody =>
+      'This record is approved. Saving changes sends it back to review.';
+
+  @override
+  String get editAnyway => 'Edit anyway';
 }

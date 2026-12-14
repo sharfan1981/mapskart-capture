@@ -1956,6 +1956,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next photo'**
   String get nextPhoto;
+
+  /// No description provided for @toFixTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'To fix'**
+  String get toFixTitle;
+
+  /// No description provided for @reviewApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get reviewApproved;
+
+  /// No description provided for @reviewSentBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent back'**
+  String get reviewSentBack;
+
+  /// No description provided for @reviewSentBackEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent back · edited'**
+  String get reviewSentBackEdited;
+
+  /// No description provided for @reviewResubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Resubmitted'**
+  String get reviewResubmitted;
+
+  /// No description provided for @sentBackAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent back {when}'**
+  String sentBackAt(String when);
+
+  /// No description provided for @sentBackNoNote.
+  ///
+  /// In en, this message translates to:
+  /// **'No note from the reviewer.'**
+  String get sentBackNoNote;
+
+  /// No description provided for @editApprovedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit an approved record?'**
+  String get editApprovedTitle;
+
+  /// No description provided for @editApprovedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This record is approved. Saving changes sends it back to review.'**
+  String get editApprovedBody;
+
+  /// No description provided for @editAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit anyway'**
+  String get editAnyway;
 }
 
 class _AppLocalizationsDelegate

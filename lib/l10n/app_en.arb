@@ -696,5 +696,22 @@
     }
   },
   "previousPhoto": "Previous photo",
-  "nextPhoto": "Next photo"
+  "nextPhoto": "Next photo",
+  "toFixTitle": "To fix",
+  "reviewApproved": "Approved",
+  "reviewSentBack": "Sent back",
+  "reviewSentBackEdited": "Sent back · edited",
+  "reviewResubmitted": "Resubmitted",
+  "sentBackAt": "Sent back {when}",
+  "@sentBackAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "sentBackNoNote": "No note from the reviewer.",
+  "editApprovedTitle": "Edit an approved record?",
+  "editApprovedBody": "This record is approved. Saving changes sends it back to review.",
+  "editAnyway": "Edit anyway"
 }

@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mapskart_capture/core/server/server_api.dart';
+import 'package:mapskart_capture/features/reviews/review_store.dart';
 import 'package:mapskart_capture/features/settings/data/app_settings.dart';
 import 'package:mapskart_capture/features/sync/auto_sync.dart';
 import 'package:mapskart_capture/features/sync/network_status.dart';
@@ -501,5 +502,74 @@ void main() {
       expect(r.girthCm, 99);
       expect(r.synced, isFalse);
     }
+  });
+  group('reviews pull', () {
+    late ReviewStore reviews;
+    final at = DateTime.utc(2026, 12, 14, 9);
+
+    setUp(() => reviews = ReviewStore(prefs));
+
+    ServerSyncService withReviews([FakeServerApi? with_]) => ServerSyncService(
+      api: with_ ?? api,
+      repo: repo,
+      ledger: ledger,
+      tags: tags,
+      photos: photos,
+      network: network,
+      installId: 'install-1',
+      project: () => _ar,
+      settings: () => settings,
+      reviews: reviews,
+    );
+
+    test('reviews_pulled_even_with_nothing_to_push', () async {
+      api.reviews = [ReviewUpdate(treeId: _id(1), state: 'approved', at: at)];
+
+      expect(await withReviews().run(), isA<Done>());
+
+      expect(api.methodsCalled, ['myReviewsSince']);
+      expect(reviews.latest(_id(1))!.state, 'approved');
+    });
+
+    test('reviews_pulled_after_push', () async {
+      await seed([await build(1, photoCount: 0)]);
+
+      expect(
+        await withReviews().run(),
+        isA<Done>().having((s) => s.count, 'count', 1),
+      );
+      expect(api.methodsCalled, ['syncPush', 'myReviewsSince']);
+    });
+
+    test('failed_pull_keeps_run_state', () async {
+      await seed([await build(1, photoCount: 0)]);
+      api.failNext('myReviewsSince', const ServerFailure('server'));
+
+      expect(
+        await withReviews().run(),
+        isA<Done>().having((s) => s.count, 'count', 1),
+      );
+      expect(reviews.watermark, isNull);
+
+      await seed([await build(2, photoCount: 0)]);
+      await ledger.markRejected(
+        _id(2),
+        'invalid',
+        repo.byId(_id(2))!.updatedAt,
+      );
+      api.failNext('myReviewsSince', const ServerFailure('offline'));
+      expect(await withReviews().run(), isA<NeedsAttention>());
+    });
+
+    test('no_pull_when_offline_or_signed_out', () async {
+      await seed([await build(1, photoCount: 0)]);
+
+      api.failNext('syncPush', const ServerFailure('offline'));
+      expect(await withReviews().run(), isA<Offline>());
+      api.failNext('syncPush', const ServerFailure('session_expired'));
+      expect(await withReviews().run(), isA<SignInAgain>());
+
+      expect(api.methodsCalled, ['syncPush', 'syncPush']);
+    });
   });
 }
