@@ -1,10 +1,13 @@
 # Supabase backend
 
-Migrations, demo seed and database tests for Mapskart Capture.
+Migrations, demo seed, Edge Functions and database tests for Mapskart
+Capture.
 
 - `migrations/`: schema, row-level security, sync RPCs, photo storage,
   phone sign-in support (password-change flag, tag high-water).
 - `seed/demo.sql`: a demo organisation, project, zones and species list.
+- `functions/plantnet_identify/`: the Pl@ntNet species-ID proxy. The phone
+  sends leaf photos here, so the Pl@ntNet key stays on the server.
 - `test/`: Dart tests that run against a real Postgres (Supabase) database.
 
 ## Applying the migrations
@@ -31,6 +34,34 @@ statement does nothing and the migrations fail on `extensions.geography`.
 Move it first (Dashboard > Database > Extensions, disable and re-enable it in
 `extensions`, or `drop extension postgis; create extension postgis with
 schema extensions;` on a project with no PostGIS data yet).
+
+## Deploying the Pl@ntNet function
+
+`plantnet_identify` forwards photos to Pl@ntNet with the key held as a
+Supabase secret. Only signed-in users can call it (`verify_jwt` is on, the
+default).
+
+1. Set the key (from my.plantnet.org) as a secret, in your own shell:
+
+   ```sh
+   supabase secrets set PLANTNET_API_KEY=your-key-from-my.plantnet.org
+   ```
+
+2. Deploy the function:
+
+   ```sh
+   supabase functions deploy plantnet_identify
+   ```
+
+   If the CLI asks for Docker, deploy without it:
+   `supabase functions deploy plantnet_identify --use-api`.
+
+- Without the secret the function answers 503 `{"error":"not_configured"}`,
+  and the app shows "Photo ID needs a Pl@ntNet API key".
+- The phone sends the Pl@ntNet flora as `project` (`PLANTNET_PROJECT` in
+  `config/secrets.json`, default `k-malesia`).
+- Tests (need [Deno](https://deno.com)):
+  `deno test supabase/functions/plantnet_identify/`.
 
 ## Demo seed
 

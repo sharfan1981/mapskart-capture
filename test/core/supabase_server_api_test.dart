@@ -62,6 +62,69 @@ void main() {
     );
   });
 
+  test('plantnet_function_errors_map_to_codes', () {
+    expect(code(const FunctionsFetchException(details: 'no route')), 'offline');
+    expect(
+      code(const FunctionsHttpException(status: 401, details: 'jwt')),
+      'session_expired',
+    );
+    expect(
+      code(
+        const FunctionsHttpException(
+          status: 503,
+          details: {'error': 'not_configured'},
+        ),
+      ),
+      'not_configured',
+    );
+    expect(
+      code(
+        const FunctionsHttpException(status: 429, details: <String, Object?>{}),
+      ),
+      'quota',
+    );
+    expect(
+      code(
+        const FunctionsHttpException(
+          status: 400,
+          details: {'error': 'invalid'},
+        ),
+      ),
+      'invalid',
+    );
+    expect(
+      code(
+        const FunctionsHttpException(
+          status: 502,
+          details: {'error': 'upstream'},
+        ),
+      ),
+      'upstream',
+    );
+    expect(
+      code(
+        const FunctionsHttpException(status: 500, details: <String, Object?>{}),
+      ),
+      'server',
+    );
+  });
+
+  test('plantnet_no_match_404_is_an_empty_answer', () {
+    expect(
+      plantnetNoMatch(
+        const FunctionsHttpException(status: 404, details: <String, Object?>{}),
+      ),
+      isTrue,
+    );
+    expect(
+      plantnetNoMatch(
+        const FunctionsHttpException(status: 500, details: <String, Object?>{}),
+      ),
+      isFalse,
+    );
+    expect(plantnetNoMatch(StateError('x')), isFalse);
+  });
+
   test('anything_else_maps_to_server_with_cause', () {
     final e = StateError('boom');
     final f = mapServerError(e);

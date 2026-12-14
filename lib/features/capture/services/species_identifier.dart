@@ -3,8 +3,13 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
+import 'package:mapskart_capture/core/server/server_api.dart';
+import 'package:mapskart_capture/core/server/server_config.dart';
 import 'package:mapskart_core/mapskart_core.dart';
 
+/// Why photo ID failed. Codes: `not_configured`, `offline`, `quota`,
+/// `bad_key`, `domain_not_allowed`, `bad_response`, `http_<status>`; through
+/// the server also `session_expired`, `upstream`, `invalid`, `server`.
 class IdentifyFailure extends Failure {
   const IdentifyFailure(super.code, {super.cause});
 }
@@ -28,16 +33,72 @@ abstract interface class SpeciesIdentifier {
   );
 }
 
-/// Pl@ntNet identification API (https://my.plantnet.org). Needs signal and
-/// a key, passed at build time from `config/secrets.json` with
-/// `--dart-define-from-file=config/secrets.json`.
+/// The Pl@ntNet project, from `PLANTNET_PROJECT` at build time.
+const _plantNetProject = String.fromEnvironment(
+  'PLANTNET_PROJECT',
+  defaultValue: PlantNetIdentifier.defaultProject,
+);
+
+/// Up to three suggestions from a Pl@ntNet `/v2/identify` answer. Names in
+/// the offline species list win over Pl@ntNet's common names.
+List<SpeciesSuggestion> parsePlantNetResults(Map<String, Object?> json) {
+  final results = json['results'] as List<Object?>? ?? const [];
+  return [
+    for (final raw in results.take(3))
+      if (raw case {
+        'score': final num score,
+        'species': {'scientificNameWithoutAuthor': final String name},
+      })
+        SpeciesSuggestion(
+          scientificName: name,
+          score: score.toDouble(),
+          localName: localNameFor(name) ?? _commonName(raw),
+        ),
+  ];
+}
+
+String? _commonName(Object? raw) {
+  if (raw case {'species': {'commonNames': [final String first, ...]}}) {
+    return first;
+  }
+  return null;
+}
+
+/// Pl@ntNet through the `plantnet_identify` Edge Function: the key stays on
+/// the server. Used when the build has a server.
+class ServerPlantNetIdentifier implements SpeciesIdentifier {
+  ServerPlantNetIdentifier(this._api, {this.project = _plantNetProject});
+
+  final ServerApi _api;
+  final String project;
+
+  @override
+  Future<Result<List<SpeciesSuggestion>, IdentifyFailure>> identifyLeaf(
+    Uint8List jpeg,
+  ) async {
+    final result = await _api.plantnetIdentify([
+      (jpeg: jpeg, organ: 'leaf'),
+    ], project: project);
+    switch (result) {
+      case Ok(:final value):
+        try {
+          return Ok(parsePlantNetResults(value));
+        } on Object catch (e) {
+          return Err(IdentifyFailure('bad_response', cause: e));
+        }
+      case Err(:final failure):
+        return Err(IdentifyFailure(failure.code, cause: failure.cause));
+    }
+  }
+}
+
+/// Pl@ntNet identification API (https://my.plantnet.org), called directly.
+/// Only for builds without a server: needs a key passed at build time with
+/// `--dart-define=PLANTNET_API_KEY=...`.
 class PlantNetIdentifier implements SpeciesIdentifier {
   PlantNetIdentifier(
     this._apiKey, {
-    this.project = const String.fromEnvironment(
-      'PLANTNET_PROJECT',
-      defaultValue: defaultProject,
-    ),
+    this.project = _plantNetProject,
     http.Client? client,
   }) : _client = client ?? http.Client();
 
@@ -84,31 +145,13 @@ class PlantNetIdentifier implements SpeciesIdentifier {
     }
   }
 
-  static List<SpeciesSuggestion> _parse(String body) {
-    final json = (jsonDecode(body) as Map).cast<String, Object?>();
-    final results = json['results'] as List<Object?>? ?? const [];
-    return [
-      for (final raw in results.take(3))
-        if (raw case {
-          'score': final num score,
-          'species': {'scientificNameWithoutAuthor': final String name},
-        })
-          SpeciesSuggestion(
-            scientificName: name,
-            score: score.toDouble(),
-            localName: localNameFor(name) ?? _commonName(raw),
-          ),
-    ];
-  }
-
-  static String? _commonName(Object? raw) {
-    if (raw case {'species': {'commonNames': [final String first, ...]}}) {
-      return first;
-    }
-    return null;
-  }
+  static List<SpeciesSuggestion> _parse(String body) =>
+      parsePlantNetResults((jsonDecode(body) as Map).cast<String, Object?>());
 }
 
+/// Through the server when the build has one; else Pl@ntNet directly.
 final speciesIdentifierProvider = Provider<SpeciesIdentifier>(
-  (ref) => PlantNetIdentifier(const String.fromEnvironment('PLANTNET_API_KEY')),
+  (ref) => ref.watch(serverConfigProvider).isConfigured
+      ? ServerPlantNetIdentifier(ref.watch(serverApiProvider))
+      : PlantNetIdentifier(const String.fromEnvironment('PLANTNET_API_KEY')),
 );

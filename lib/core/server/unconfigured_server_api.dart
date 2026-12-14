@@ -57,6 +57,7 @@ class UnconfiguredServerApi implements ServerApi {
 
   @override
   Future<Result<Map<String, Object?>, ServerFailure>> plantnetIdentify(
-    List<({Uint8List jpeg, String organ})> images,
-  ) async => _err;
+    List<({Uint8List jpeg, String organ})> images, {
+    String? project,
+  }) async => _err;
 }

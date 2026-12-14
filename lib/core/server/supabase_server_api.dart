@@ -161,19 +161,26 @@ class SupabaseServerApi implements ServerApi {
 
   @override
   Future<Result<Map<String, Object?>, ServerFailure>> plantnetIdentify(
-    List<({Uint8List jpeg, String organ})> images,
-  ) => _guard(() async {
+    List<({Uint8List jpeg, String organ})> images, {
+    String? project,
+  }) => _guard(() async {
     _requireUser();
-    final res = await _client.functions.invoke(
-      'plantnet_identify',
-      body: {
-        'images': [
-          for (final i in images)
-            {'data': base64Encode(i.jpeg), 'organ': i.organ},
-        ],
-      },
-    );
-    return (res.data as Map).cast<String, Object?>();
+    try {
+      final res = await _client.functions.invoke(
+        'plantnet_identify',
+        body: {
+          'images': [
+            for (final i in images)
+              {'data': base64Encode(i.jpeg), 'organ': i.organ},
+          ],
+          'project': ?project,
+        },
+      );
+      return (res.data as Map).cast<String, Object?>();
+    } on Object catch (e) {
+      if (plantnetNoMatch(e)) return <String, Object?>{'results': <Object?>[]};
+      rethrow;
+    }
   });
 
   String _requireUser() =>
@@ -234,8 +241,19 @@ ServerFailure mapServerError(Object e) => switch (e) {
     ServerFailure('session_expired', cause: e),
   StorageException(statusCode: '401') ||
   FunctionException(status: 401) => ServerFailure('session_expired', cause: e),
+  // `plantnet_identify` answers (see supabase/functions/plantnet_identify).
+  FunctionsFetchException() => ServerFailure('offline', cause: e),
+  FunctionException(status: 400) => ServerFailure('invalid', cause: e),
+  FunctionException(status: 429) => ServerFailure('quota', cause: e),
+  FunctionException(status: 502) => ServerFailure('upstream', cause: e),
+  FunctionException(status: 503, details: {'error': 'not_configured'}) =>
+    ServerFailure('not_configured', cause: e),
   _ => ServerFailure('server', cause: e),
 };
+
+/// Pl@ntNet answers 404 when it finds no species; the Edge Function passes
+/// that status on. It means "no match", not a failure.
+bool plantnetNoMatch(Object e) => e is FunctionException && e.status == 404;
 
 /// A failure decided in this adapter, thrown inside [SupabaseServerApi._guard].
 class _Fail implements Exception {

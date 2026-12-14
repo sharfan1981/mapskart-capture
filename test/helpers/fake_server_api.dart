@@ -148,6 +148,8 @@ class FakeServerApi implements ServerApi {
 
   @override
   Future<Result<Map<String, Object?>, ServerFailure>> plantnetIdentify(
-    List<({Uint8List jpeg, String organ})> images,
-  ) async => _answer('plantnetIdentify', [images], () => plantnetResult);
+    List<({Uint8List jpeg, String organ})> images, {
+    String? project,
+  }) async =>
+      _answer('plantnetIdentify', [images, project], () => plantnetResult);
 }

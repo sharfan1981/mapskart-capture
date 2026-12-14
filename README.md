@@ -21,8 +21,15 @@ flutter run                                 # phone / simulator (needs Xcode or 
 Leaf-photo identification uses the [Pl@ntNet API](https://my.plantnet.org)
 (Malesia flora by default; 500 free identifications a day).
 
-1. Copy `config/secrets.example.json` to `config/secrets.json` and put your key
-   in it. That file is git-ignored — never commit the key.
+- **Builds with a server** (`SUPABASE_URL` and `SUPABASE_ANON_KEY` set) send
+  photos through the `plantnet_identify` Edge Function. The key is a Supabase
+  secret, not part of the app: see `supabase/README.md`.
+- **Builds without a server** call Pl@ntNet directly, with a key passed as
+  `--dart-define=PLANTNET_API_KEY=...`. The rest of this section is about
+  those builds.
+
+1. Copy `config/secrets.example.json` to `config/secrets.json` and fill it in.
+   That file is git-ignored — never commit it.
 2. Run or build with it:
 
 ```bash
