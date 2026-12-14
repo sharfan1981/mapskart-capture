@@ -6,9 +6,12 @@ import 'package:mapskart_capture/core/providers.dart';
 import 'package:mapskart_core/mapskart_core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// What sync has confirmed so far for records not yet accepted: the photos
-/// the server has, and the server's last rejection. Kept in prefs
-/// (`sync.ledger.v1`), so a killed app doesn't upload photos twice.
+/// What sync has confirmed so far for each record: the photos the server
+/// has, and the server's last rejection while one applies. Kept in prefs
+/// (`sync.ledger.v1`), so a killed app doesn't upload photos twice, and a
+/// record sent back and fixed doesn't upload unchanged photos again. Photo
+/// entries stay after the record is accepted; a retaken photo has a new
+/// key, so it still goes.
 ///
 /// Shape: `{treeId: {photos: {kind: photoKey}, rejection, rejectedAt}}`.
 class SyncLedger {
@@ -93,7 +96,16 @@ class SyncLedger {
     await _write();
   }
 
-  /// Forgets [treeId] (after the server accepted it).
+  /// Forgets [treeId]'s rejection (after the server accepted it), keeping
+  /// its uploaded photos.
+  Future<void> clearRejection(String treeId) async {
+    final entry = _trees[treeId];
+    if (entry == null) return;
+    final had = entry.remove('rejection') != null;
+    if (entry.remove('rejectedAt') != null || had) await _write();
+  }
+
+  /// Forgets everything about [treeId].
   Future<void> clear(String treeId) async {
     if (_trees.remove(treeId) != null) await _write();
   }

@@ -17,9 +17,11 @@ bool savedSince(List<TreeRecord> previous, List<TreeRecord> next) {
 }
 
 /// Starts a sync by itself when "Auto-sync" is on: after a record is
-/// saved, when the app resumes and when the phone comes online. A trigger
-/// during a run is dropped (see [SyncStatusNotifier.run]). Does nothing in
-/// builds without a server. Kept alive by the app widget watching it.
+/// saved, when the app resumes, when the phone comes online, and when a
+/// session makes a project active (sign-in, choosing a project, and cold
+/// start with a kept session). A trigger during a run leads to one more run
+/// after it (see [SyncStatusNotifier.run]). Does nothing in builds without
+/// a server. Kept alive by the app widget watching it.
 final autoSyncProvider = Provider<void>((ref) {
   if (!ref.watch(serverConfigProvider).isConfigured) return;
 
@@ -28,6 +30,21 @@ final autoSyncProvider = Provider<void>((ref) {
     if (ref.read(sessionProvider)?.active == null) return;
     unawaited(ref.read(syncStatusProvider.notifier).run());
   }
+
+  // The session prepares a project (tags, adoption) before it becomes
+  // active, so this runs after that. Deferred: on a cold start it fires
+  // while this provider builds, which may not start a sync itself.
+  ref.listen(sessionProvider.select((s) => (s?.userId, s?.activeProjectId)), (
+    previous,
+    next,
+  ) {
+    if (next.$2 == null || next == previous) return;
+    unawaited(
+      Future.microtask(() {
+        if (ref.mounted) trigger();
+      }),
+    );
+  }, fireImmediately: true);
 
   ref.listen(pendingSyncProvider, (previous, next) {
     if (savedSince(previous ?? const [], next)) trigger();

@@ -120,10 +120,13 @@ Future<void> pullReviews(
   ServerApi api,
   ReviewStore store, {
   Duration timeout = const Duration(seconds: 60),
+  bool Function()? stillCurrent,
 }) async {
   final since = store.watermark?.subtract(reviewPullOverlap);
   try {
     final pulled = await api.myReviewsSince(since).timeout(timeout);
+    // Another user signed in meanwhile: these aren't [store]'s reviews.
+    if (stillCurrent != null && !stillCurrent()) return;
     if (pulled case Ok(:final value)) await store.merge(value);
   } on Object {
     // Silent: the next sync pulls again from the same watermark.

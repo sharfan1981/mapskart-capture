@@ -79,6 +79,38 @@ class _GatedStore implements TreeStore {
   }
 }
 
+/// Runs [onCall] with the method name inside every upload, push and
+/// review fetch, before answering.
+class _CallHookApi extends FakeServerApi {
+  void Function(String method)? onCall;
+
+  @override
+  Future<Result<void, ServerFailure>> uploadPhoto(
+    String path,
+    Uint8List jpeg,
+  ) async {
+    onCall?.call('uploadPhoto');
+    return await super.uploadPhoto(path, jpeg);
+  }
+
+  @override
+  Future<Result<PushOutcome, ServerFailure>> syncPush(
+    String projectId,
+    List<Map<String, Object?>> items,
+  ) async {
+    onCall?.call('syncPush');
+    return await super.syncPush(projectId, items);
+  }
+
+  @override
+  Future<Result<List<ReviewUpdate>, ServerFailure>> myReviewsSince(
+    DateTime? since,
+  ) async {
+    onCall?.call('myReviewsSince');
+    return await super.myReviewsSince(since);
+  }
+}
+
 /// Runs [onHighWater] inside `myTagHighWater`, i.e. during a renumber.
 class _HookedApi extends FakeServerApi {
   void Function()? onHighWater;
@@ -101,6 +133,9 @@ void main() {
   late FakeNetwork network;
   late AppSettings settings;
 
+  /// The signed-in user, as the service reads it.
+  late String? currentUser;
+
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     prefs = await SharedPreferences.getInstance();
@@ -112,6 +147,7 @@ void main() {
     ledger = SyncLedger(prefs);
     network = FakeNetwork();
     settings = const AppSettings();
+    currentUser = 'user-1';
   });
 
   ServerSyncService service([FakeServerApi? with_]) => ServerSyncService(
@@ -123,6 +159,7 @@ void main() {
     network: network,
     installId: 'install-1',
     project: () => _ar,
+    user: () => currentUser,
     settings: () => settings,
   );
 
@@ -133,6 +170,7 @@ void main() {
     int photoCount = 2,
     String? tag,
     RecordStatus status = RecordStatus.saved,
+    String collector = 'user-1',
   }) async {
     final id = _id(n);
     final keys = {
@@ -150,7 +188,7 @@ void main() {
       'status': status.name,
       'synced': false,
       'projectId': project?.projectId,
-      'collectorId': 'user-1',
+      'collectorId': collector,
     }).copyWith(photos: keys);
   }
 
@@ -204,16 +242,52 @@ void main() {
       ]),
     );
     expect((item['device']! as Map)['name'], 'install-1');
-    // Accepted: the ledger forgets the record.
+    // Accepted: the ledger still knows the server has the photos.
     expect(
       ledger.photoUploaded(_id(1), PhotoKind.trunk, '${_id(1)}-trunk'),
-      isFalse,
+      isTrue,
     );
+  });
+
+  test('sent_back_record_resends_only_changed_photos', () async {
+    await seed([await build(1)]);
+    api.rejectOnPush = {_id(1): 'invalid'};
+    await service().run();
+    api.rejectOnPush = {};
+    clock.advance(const Duration(minutes: 1));
+    await repo.put(repo.byId(_id(1))!, status: RecordStatus.saved);
+    await service().run();
+    expect(repo.byId(_id(1))!.synced, isTrue);
+    expect(ledger.rejection(_id(1)), isNull);
+
+    // An Admin sends it back; the collector fixes a field and saves.
+    api.calls.clear();
+    clock.advance(const Duration(minutes: 1));
+    await repo.put(
+      repo.byId(_id(1))!.copyWith(girthCm: 120),
+      status: RecordStatus.saved,
+    );
+    expect(repo.byId(_id(1))!.synced, isFalse);
+    await service().run();
+    expect(api.methodsCalled, ['syncPush'], reason: 'photos unchanged');
+
+    // A retaken photo has a new key: only that one goes again.
+    api.calls.clear();
+    await photos.save(Uint8List.fromList([9, 9]), 'retaken-trunk');
+    clock.advance(const Duration(minutes: 1));
+    final r = repo.byId(_id(1))!;
+    await repo.put(
+      r.copyWith(photos: {...r.photos, PhotoKind.trunk: 'retaken-trunk'}),
+      status: RecordStatus.saved,
+    );
+    await service().run();
+    expect(api.methodsCalled, ['uploadPhoto', 'syncPush']);
+    expect(api.calls.first.$2[0], endsWith('/trunk.jpg'));
   });
 
   test('photo_failure_keeps_record_pending', () async {
     await seed([await build(1), await build(2)]);
-    api.failNext('uploadPhoto', const ServerFailure('offline'));
+    api.failNext('uploadPhoto', const ServerFailure('server'));
 
     final state = await service().run();
 
@@ -222,6 +296,19 @@ void main() {
     ]);
     expect(repo.byId(_id(1))!.synced, isFalse);
     expect(repo.byId(_id(2))!.synced, isTrue);
+    expect(state, isA<SyncFailed>().having((s) => s.code, 'code', 'server'));
+  });
+
+  test('offline_photo_upload_ends_the_run', () async {
+    await seed([await build(1), await build(2), await build(3)]);
+    api.failNext('uploadPhoto', const ServerFailure('offline'));
+
+    final state = await service().run();
+
+    // One failed upload, then nothing: every other call would wait for
+    // its own timeout.
+    expect(api.methodsCalled, ['uploadPhoto']);
+    expect(repo.all.where((r) => r.synced), isEmpty);
     expect(state, isA<Offline>());
   });
 
@@ -401,6 +488,65 @@ void main() {
     expect(repo.byId(_id(4))!.synced, isFalse);
   });
 
+  test('only_the_signed_in_collectors_records_are_sent', () async {
+    // user-1 signed out with an unsynced tree; user-2 signed in on the
+    // same phone and project.
+    currentUser = 'user-2';
+    await seed([await build(1), await build(2, collector: 'user-2')]);
+
+    final state = await service().run();
+
+    expect(pushedIds(), [
+      [_id(2)],
+    ]);
+    for (final c in api.calls.where((c) => c.$1 == 'uploadPhoto')) {
+      expect(c.$2[0], contains(_id(2)));
+    }
+    expect(repo.byId(_id(1))!.synced, isFalse);
+    expect(state, isA<Done>().having((s) => s.count, 'count', 1));
+  });
+
+  test('no_signed_in_user_sends_nothing', () async {
+    currentUser = null;
+    await seed([await build(1)]);
+
+    final state = await service().run();
+
+    expect(api.calls, isEmpty);
+    expect(state, isA<SignInAgain>());
+  });
+
+  test('user_change_during_photo_uploads_stops_the_run', () async {
+    final hooked = _CallHookApi()
+      ..onCall = (method) {
+        // user-1 signs out and user-2 signs in while the first upload is
+        // on its way.
+        if (method == 'uploadPhoto') currentUser = 'user-2';
+      };
+    await seed([await build(1), await build(2)]);
+
+    final state = await service(hooked).run();
+
+    expect(hooked.methodsCalled, ['uploadPhoto']);
+    expect(repo.all.where((r) => r.synced), isEmpty);
+    expect(state, isA<Idle>());
+  });
+
+  test('user_change_during_a_push_stops_before_the_next_batch', () async {
+    final hooked = _CallHookApi()
+      ..onCall = (method) {
+        if (method == 'syncPush') currentUser = 'user-2';
+      };
+    await seed([for (var n = 1; n <= 250; n++) await build(n, photoCount: 0)]);
+
+    final state = await service(hooked).run();
+
+    expect(hooked.methodsCalled, ['syncPush']);
+    // The first batch was accepted under user-1's token: it is synced.
+    expect(repo.all.where((r) => r.synced), hasLength(200));
+    expect(state, isA<Idle>());
+  });
+
   test('missing_photo_bytes_are_left_out', () async {
     final r = await build(1);
     await seed([
@@ -518,6 +664,7 @@ void main() {
       network: network,
       installId: 'install-1',
       project: () => _ar,
+      user: () => currentUser,
       settings: () => settings,
       reviews: reviews,
     );
@@ -559,6 +706,31 @@ void main() {
       );
       api.failNext('myReviewsSince', const ServerFailure('offline'));
       expect(await withReviews().run(), isA<NeedsAttention>());
+    });
+
+    test('no_pull_or_merge_after_the_user_changed', () async {
+      final hooked = _CallHookApi()
+        ..reviews = [ReviewUpdate(treeId: _id(1), state: 'approved', at: at)]
+        ..onCall = (method) {
+          if (method == 'myReviewsSince') currentUser = 'user-2';
+        };
+
+      await withReviews(hooked).run();
+
+      // Fetched under user-1, but user-2 is signed in now: not merged
+      // into user-1's store.
+      expect(hooked.methodsCalled, ['myReviewsSince']);
+      expect(reviews.latest(_id(1)), isNull);
+      expect(reviews.watermark, isNull);
+
+      hooked.calls.clear();
+      hooked.onCall = (method) {
+        if (method == 'syncPush') currentUser = 'user-3';
+      };
+      currentUser = 'user-1';
+      await seed([await build(1, photoCount: 0)]);
+      await withReviews(hooked).run();
+      expect(hooked.methodsCalled, ['syncPush']);
     });
 
     test('no_pull_when_offline_or_signed_out', () async {
