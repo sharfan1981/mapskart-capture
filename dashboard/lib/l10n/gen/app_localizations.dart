@@ -217,6 +217,30 @@ abstract class AppLocalizations {
   /// **'Something went wrong. Try again.'**
   String get errGeneric;
 
+  /// No description provided for @errSamePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a password different from your current one.'**
+  String get errSamePassword;
+
+  /// No description provided for @errWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'That password is too easy to guess. Choose a stronger one.'**
+  String get errWeakPassword;
+
+  /// No description provided for @loadFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your account'**
+  String get loadFailedTitle;
+
+  /// No description provided for @loadFailedRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get loadFailedRetry;
+
   /// No description provided for @mfaTitle.
   ///
   /// In en, this message translates to:

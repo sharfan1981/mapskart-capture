@@ -78,6 +78,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errGeneric => 'Something went wrong. Try again.';
 
   @override
+  String get errSamePassword =>
+      'Choose a password different from your current one.';
+
+  @override
+  String get errWeakPassword =>
+      'That password is too easy to guess. Choose a stronger one.';
+
+  @override
+  String get loadFailedTitle => 'Couldn\'t load your account';
+
+  @override
+  String get loadFailedRetry => 'Try again';
+
+  @override
   String get mfaTitle => 'Check your phone';
 
   @override

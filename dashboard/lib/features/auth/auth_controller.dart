@@ -32,6 +32,12 @@ class NoAccess extends AuthStage {
   const NoAccess();
 }
 
+/// The account couldn't be read; the screen offers a retry.
+class LoadFailed extends AuthStage {
+  const LoadFailed(this.failure);
+  final ApiFailure failure;
+}
+
 class Ready extends AuthStage {
   const Ready(this.me);
   final Me me;
@@ -59,35 +65,60 @@ class AuthController extends AsyncNotifier<AuthStage> {
   }
 
   Future<AuthStage> _resolve() async {
-    // A failed read (offline, server) falls back to the sign-in screen;
-    // the kept session is untouched and signing in again picks it up.
+    try {
+      return await _resolveStage();
+    } on Object catch (e) {
+      return LoadFailed(ApiFailure.fromError(e));
+    }
+  }
+
+  Future<AuthStage> _resolveStage() async {
     final Me me;
     switch (await _api.me()) {
       case Ok(:final value):
         me = value;
-      case Err():
-        return const SignedOut();
+      case Err(:final failure):
+        return failure.code == 'unauthorized'
+            ? const SignedOut()
+            : LoadFailed(failure);
+    }
+    // Admins do 2-step first: GoTrue may need aal2 to change the password
+    // of a user who has a verified factor.
+    if (me.needsTwoStep && _api.aal().current != 'aal2') {
+      return switch (await _api.totpFactorId()) {
+        Ok(value: null) => const NeedsMfaEnrol(),
+        Ok() => const NeedsMfa(),
+        Err(:final failure) => LoadFailed(failure),
+      };
     }
     if (me.mustChangePassword) return const MustChangePassword();
     if (!me.hasAccess) return const NoAccess();
-    if (me.needsTwoStep && _api.aal().current != 'aal2') {
-      return await _api.totpFactorId() == null
-          ? const NeedsMfaEnrol()
-          : const NeedsMfa();
-    }
     return Ready(me);
   }
 
-  /// Re-reads the server and sets the stage.
+  /// Re-reads the server and sets the stage. Never throws.
   Future<void> refresh() async {
     state = AsyncData(await _resolve());
   }
 
-  /// [login] is an email or a staff ID.
+  /// [login] is an email or a staff ID. If the sign-in works but the
+  /// account can't be read, the session is dropped and the failure returned,
+  /// so the sign-in screen can show it.
   Future<Result<void, ApiFailure>> signIn(String login, String password) async {
     final r = await _api.signIn(loginEmailFor(login), password);
-    if (r is Ok) await refresh();
-    return r;
+    if (r is Err) return r;
+    final stage = await _resolve();
+    if (stage is LoadFailed) {
+      try {
+        await _api.signOut();
+      } on Object {
+        // Offline: the failure below is what the person needs to see.
+      }
+      state = const AsyncData(SignedOut());
+      return Err(stage.failure);
+    }
+    state = AsyncData(stage);
+    return const Ok(null);
   }
 
   Future<void> signOut() async {
@@ -107,8 +138,19 @@ class AuthController extends AsyncNotifier<AuthStage> {
     String code, {
     String? factorId,
   }) async {
-    final id = factorId ?? await _api.totpFactorId();
-    if (id == null) return const Err(ApiFailure('invalid'));
+    final String id;
+    if (factorId != null) {
+      id = factorId;
+    } else {
+      switch (await _api.totpFactorId()) {
+        case Ok(value: final found?):
+          id = found;
+        case Ok():
+          return const Err(ApiFailure('invalid'));
+        case Err(:final failure):
+          return Err(failure);
+      }
+    }
     final r = await _api.verifyTotp(id, code);
     if (r is Ok) await refresh();
     return r;

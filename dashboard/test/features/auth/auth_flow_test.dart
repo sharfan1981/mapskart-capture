@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mapskart_dashboard/core/api_failure.dart';
 import 'package:mapskart_dashboard/features/auth/auth_api.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -164,5 +165,114 @@ void main() {
     expect(find.textContaining('Microsoft'), findsNothing);
     expect(find.textContaining('Keep me signed in'), findsNothing);
     expect(find.byType(Checkbox), findsNothing);
+  });
+
+  testWidgets('admin_does_2step_before_password_change', (tester) async {
+    final api = FakeAuthApi(
+      account: _me(memberships: _adminOf, mustChange: true),
+      factorId: 'f1',
+    );
+    await pumpRouterApp(tester, api);
+    await _signIn(tester);
+    expect(find.text('Check your phone'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('code')), '123456');
+    await tester.tap(find.byKey(const Key('verify')));
+    await tester.pumpAndSettle();
+    expect(find.text('Choose a new password'), findsOneWidget);
+  });
+
+  testWidgets('factor_lookup_failure_offers_retry_not_spinner', (tester) async {
+    final api =
+        FakeAuthApi(
+            account: _me(memberships: _adminOf),
+            factorId: 'f1',
+          )
+          ..signedIn = true
+          ..totpFailure = const ApiFailure('offline');
+    await pumpRouterApp(tester, api);
+    expect(find.text("Couldn't load your account"), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+
+    api.totpFailure = null;
+    await tester.tap(find.byKey(const Key('retry')));
+    await tester.pumpAndSettle();
+    expect(find.text('Check your phone'), findsOneWidget);
+  });
+
+  testWidgets('me_failure_on_reload_offers_retry', (tester) async {
+    final api = FakeAuthApi()
+      ..signedIn = true
+      ..meFailure = const ApiFailure('offline');
+    await pumpRouterApp(tester, api);
+    expect(find.text("Couldn't load your account"), findsOneWidget);
+    api.meFailure = null;
+    await tester.tap(find.byKey(const Key('retry')));
+    await tester.pumpAndSettle();
+    expect(find.text('Dashboard'), findsOneWidget);
+  });
+
+  testWidgets('me_failure_after_sign_in_shows_error_on_sign_in', (
+    tester,
+  ) async {
+    final api = FakeAuthApi();
+    await pumpRouterApp(tester, api);
+    api.meFailure = const ApiFailure('offline');
+    await _signIn(tester);
+    expect(find.byKey(const Key('signIn')), findsOneWidget);
+    expect(find.textContaining("Can't reach the server"), findsOneWidget);
+    expect(api.signedIn, isFalse);
+  });
+
+  testWidgets('factor_failure_after_sign_in_stops_busy_button', (tester) async {
+    final api = FakeAuthApi(
+      account: _me(memberships: _adminOf),
+      factorId: 'f1',
+    )..totpFailure = const ApiFailure('offline');
+    await pumpRouterApp(tester, api);
+    await _signIn(tester);
+    expect(find.textContaining("Can't reach the server"), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+  });
+
+  testWidgets('session_expiry_returns_to_sign_in', (tester) async {
+    final api = FakeAuthApi();
+    await pumpRouterApp(tester, api);
+    await _signIn(tester);
+    expect(find.text('Dashboard'), findsOneWidget);
+    api
+      ..signedIn = false
+      ..emit(AuthSignal.signedOut);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('signIn')), findsOneWidget);
+  });
+
+  testWidgets('same_password_shows_specific_message', (tester) async {
+    final api = FakeAuthApi(account: _me(mustChange: true))
+      ..changePasswordFailure = const ApiFailure('same_password');
+    await pumpRouterApp(tester, api);
+    await _signIn(tester);
+    await tester.enterText(find.byKey(const Key('newPassword')), 'brand-new-1');
+    await tester.enterText(
+      find.byKey(const Key('confirmPassword')),
+      'brand-new-1',
+    );
+    await tester.tap(find.byKey(const Key('savePassword')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('different from your current'), findsOneWidget);
+  });
+
+  testWidgets('weak_password_shows_specific_message', (tester) async {
+    final api = FakeAuthApi(account: _me(mustChange: true))
+      ..changePasswordFailure = const ApiFailure('weak_password');
+    await pumpRouterApp(tester, api);
+    await _signIn(tester);
+    await tester.enterText(find.byKey(const Key('newPassword')), 'password1');
+    await tester.enterText(
+      find.byKey(const Key('confirmPassword')),
+      'password1',
+    );
+    await tester.tap(find.byKey(const Key('savePassword')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('too easy to guess'), findsOneWidget);
   });
 }

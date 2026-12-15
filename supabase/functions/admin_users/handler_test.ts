@@ -296,9 +296,10 @@ Deno.test('create_collector_email_invites', async () => {
   assertEquals(fake.invited[0].email, 'farah@example.com');
   assertEquals(
     fake.invited[0].options.redirectTo,
-    'https://dash.example.com/#/set-password',
+    'https://dash.example.com/',
   );
-  assertEquals(fake.profileInserts[0].must_change_password, false);
+  // Invitees choose their own password after the link signs them in.
+  assertEquals(fake.profileInserts[0].must_change_password, true);
 });
 
 Deno.test('create_collector_needs_password_or_email', async () => {

@@ -8,7 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// A failed call to the server. Codes: `offline`, `unauthorized`,
 /// `forbidden`, `not_found`, `needs_aal2`, `stale_tree_version`, `invalid`,
-/// `server`.
+/// `same_password`, `weak_password`, `server`.
 class ApiFailure extends Failure {
   const ApiFailure(super.code, {super.cause});
 
@@ -22,6 +22,14 @@ class ApiFailure extends Failure {
     FunctionsFetchException() => ApiFailure('offline', cause: e),
     AuthException(:final code) when code == 'insufficient_aal' => ApiFailure(
       'needs_aal2',
+      cause: e,
+    ),
+    AuthException(:final code) when code == 'same_password' => ApiFailure(
+      'same_password',
+      cause: e,
+    ),
+    AuthException(:final code) when code == 'weak_password' => ApiFailure(
+      'weak_password',
       cause: e,
     ),
     AuthException() => ApiFailure('unauthorized', cause: e),

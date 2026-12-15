@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mapskart_dashboard/core/l10n.dart';
 import 'package:mapskart_dashboard/features/auth/auth_controller.dart';
 import 'package:mapskart_dashboard/features/auth/change_password_screen.dart';
+import 'package:mapskart_dashboard/features/auth/load_failed_screen.dart';
 import 'package:mapskart_dashboard/features/auth/mfa_enrol_screen.dart';
 import 'package:mapskart_dashboard/features/auth/mfa_screen.dart';
 import 'package:mapskart_dashboard/features/auth/no_access_screen.dart';
@@ -21,6 +22,7 @@ abstract final class Routes {
   static const mfa = '/mfa';
   static const mfaEnrol = '/mfa-enrol';
   static const noAccess = '/no-access';
+  static const loadFailed = '/load-failed';
 }
 
 /// Reachable in any stage.
@@ -33,6 +35,7 @@ String _gateFor(AuthStage stage) => switch (stage) {
   NeedsMfaEnrol() => Routes.mfaEnrol,
   NeedsMfa() => Routes.mfa,
   NoAccess() => Routes.noAccess,
+  LoadFailed() => Routes.loadFailed,
   Ready() => Routes.home,
 };
 
@@ -43,6 +46,7 @@ const Set<String> _gateRoutes = {
   Routes.mfa,
   Routes.mfaEnrol,
   Routes.noAccess,
+  Routes.loadFailed,
 };
 
 /// Where [location] should redirect for [stage], or null to stay.
@@ -93,6 +97,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       _route(Routes.mfa, (_) => const MfaScreen()),
       _route(Routes.mfaEnrol, (_) => const MfaEnrolScreen()),
       _route(Routes.noAccess, (_) => const NoAccessScreen()),
+      _route(Routes.loadFailed, (_) => const LoadFailedScreen()),
     ],
   );
   ref.onDispose(router.dispose);

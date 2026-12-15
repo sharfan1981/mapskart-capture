@@ -35,6 +35,8 @@ class FakeAuthApi implements AuthApi {
   bool signedIn = false;
   bool aal2 = false;
   ApiFailure? meFailure;
+  ApiFailure? totpFailure;
+  ApiFailure? changePasswordFailure;
 
   final List<String> signInLogins = [];
   final List<String> resetEmails = [];
@@ -66,6 +68,7 @@ class FakeAuthApi implements AuthApi {
 
   @override
   Future<Result<void, ApiFailure>> changePassword(String pw) async {
+    if (changePasswordFailure case final f?) return Err(f);
     newPasswords.add(pw);
     account = Me(
       userId: account.userId,
@@ -107,7 +110,10 @@ class FakeAuthApi implements AuthApi {
   }
 
   @override
-  Future<String?> totpFactorId() async => factorId;
+  Future<Result<String?, ApiFailure>> totpFactorId() async {
+    if (totpFailure case final f?) return Err(f);
+    return Ok(factorId);
+  }
 
   @override
   Stream<AuthSignal> get authChanges => _changes.stream;

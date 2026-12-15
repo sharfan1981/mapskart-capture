@@ -74,7 +74,7 @@ abstract interface class AuthApi {
   Future<Result<void, ApiFailure>> verifyTotp(String factorId, String code);
 
   /// The verified TOTP factor, or null when none is enrolled.
-  Future<String?> totpFactorId();
+  Future<Result<String?, ApiFailure>> totpFactorId();
 
   Stream<AuthSignal> get authChanges;
 }

@@ -304,7 +304,9 @@ async function createCollector(
     try {
       const o = origin === null ? null : new URL(origin);
       if (o !== null && (o.protocol === 'https:' || o.protocol === 'http:')) {
-        redirectTo = `${o.origin}/#/set-password`;
+        // The bare origin: the invite link signs the person in, and the
+        // dashboard then sends them to choose a password.
+        redirectTo = `${o.origin}/`;
       }
     } catch {
       redirectTo = undefined;
@@ -337,7 +339,7 @@ async function createCollector(
       display_name: displayName,
       staff_id: staffId,
       email,
-      must_change_password: staffMode,
+      must_change_password: true,
     });
     if (profileErr !== null) {
       await rollback();

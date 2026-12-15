@@ -12,6 +12,8 @@ String authFailureText(
 }) => switch (failure.code) {
   'unauthorized' => wrongLogin,
   'offline' => l10n.errOffline,
+  'same_password' => l10n.errSamePassword,
+  'weak_password' => l10n.errWeakPassword,
   _ => l10n.errGeneric,
 };
 

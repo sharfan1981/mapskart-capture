@@ -123,10 +123,11 @@ class SupabaseAuthApi implements AuthApi {
       );
 
   @override
-  Future<String?> totpFactorId() async {
+  Future<Result<String?, ApiFailure>> totpFactorId() => _guard(() async {
+    // listFactors refreshes the session first, so it can fail offline.
     final factors = await _auth.mfa.listFactors();
     return factors.totp.isEmpty ? null : factors.totp.first.id;
-  }
+  });
 
   @override
   Stream<AuthSignal> get authChanges => _auth.onAuthStateChange.expand(
