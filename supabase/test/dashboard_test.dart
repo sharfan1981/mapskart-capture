@@ -406,5 +406,66 @@ void main() {
         ],
       ]);
     });
+
+    test('anon_cannot_read_views_or_overview', () async {
+      // tree_rows and zone_shapes are revoked from anon, and so is
+      // dashboard_overview: each is refused outright, not just empty.
+      for (final sql in [
+        'select count(*) from public.tree_rows',
+        'select count(*) from public.zone_shapes',
+        'select public.dashboard_overview(null)',
+      ]) {
+        await expectLater(
+          asUser(null, (tx) async {
+            await seedFixture(tx);
+            await tx.execute(sql);
+          }),
+          _denied,
+          reason: sql,
+        );
+      }
+    });
+
+    test('member_update_and_delete_need_aal2', () async {
+      Future<int> deleteUserA(TxSession tx) => _count(
+        tx,
+        'with d as (delete from public.project_members '
+        'where project_id = @p:uuid and user_id = @u:uuid returning 1) '
+        'select count(*)::int from d',
+        {'p': projectA, 'u': userA},
+      );
+      Future<int> updateUserA(TxSession tx) => _count(
+        tx,
+        'with d as (update public.project_members set role = @r '
+        'where project_id = @p:uuid and user_id = @u:uuid returning 1) '
+        'select count(*)::int from d',
+        {'p': projectA, 'u': userA, 'r': 'user'},
+      );
+
+      // An Admin of pA removes a User of pA only at aal2. Row-level
+      // security filters the rows, so aal1 changes none (no error).
+      for (final (aal, expected) in [('aal1', 0), ('aal2', 1)]) {
+        final deleted = await asUser(adminA, (tx) async {
+          await seedFixture(tx);
+          return await deleteUserA(tx);
+        }, aal: aal);
+        expect(deleted, expected, reason: 'admin delete at $aal');
+      }
+
+      // Role changes are Super Admin only, and also need aal2; an Admin
+      // changes none at either level.
+      for (final (who, aal, expected) in [
+        (adminA, 'aal1', 0),
+        (adminA, 'aal2', 0),
+        (superId, 'aal1', 0),
+        (superId, 'aal2', 1),
+      ]) {
+        final updated = await asUser(who, (tx) async {
+          await seedFixture(tx);
+          return await updateUserA(tx);
+        }, aal: aal);
+        expect(updated, expected, reason: 'update by $who at $aal');
+      }
+    });
   });
 }

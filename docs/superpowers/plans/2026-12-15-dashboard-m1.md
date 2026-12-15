@@ -511,7 +511,7 @@ Move code both apps need into shared packages. No behaviour changes.
     - Status filters map to `review_state` / `qc_flags`, matching
       `displayStatus`.
   - `mapPoints(TreeQuery q) -> Result<List<TreePoint>, ApiFailure>`:
-    `id, tag, lat, lng, status`, `limit 2001`; the UI shows 2,000 and a
+    `id, tag, lat, lng, status`, the first 2,001 in 1,000-row ranges; the UI shows 2,000 and a
     "Showing 2,000 of N on the map" note.
   - `zones(projectId) -> List<ZoneShape>`, from `zone_shapes`
   - `collectors(projectId)`
@@ -814,6 +814,16 @@ Items found while building M1 that were left for later.
 - Invitation link to the dashboard address (implicit flow) creates a session and lands on "Choose a new password".
 - Password-reset link to `<dashboard>/#/set-password` works (PKCE, same browser). Both `https://<user>.github.io/<repo>/dashboard/` and `.../dashboard/#/set-password` (or `.../dashboard/**`) are in the Supabase redirect allow-list; check both links.
 - An Admin can change their password at 2-step (aal2) level.
+- An Admin email reset through the dashboard: the reset link signs in at
+  aal1, the set-password screen asks for the 6-digit code, then saves.
+- An Admin with 2-step whom a Super Admin reset, and who must change the
+  password on the phone: the phone session is aal1, so GoTrue refuses the
+  change there by the same rule (`insufficient_aal`). Workaround: sign in on
+  the dashboard (which does 2-step first) and change it there; the phone
+  then signs in with the new password.
+- Map pins: a project with more than 2,000 located trees draws 2,000 pins
+  and shows the "Showing 2,000 of N" note (three 1,000-row range reads under
+  the hosted Max rows cap).
 - Signed photo URLs load in the browser (Storage CORS).
 - The `organs` text-array insert and the name embeds work against the real schema.
 - The collector dropdown shows the right people under row-level security.
@@ -825,7 +835,6 @@ Items found while building M1 that were left for later.
 - Audit only records member role changes, not collector-code updates.
 - The collector-code guard covers inserts only; a Super Admin can still update a code.
 - `next_collector_code` has no lock; the function retries on a duplicate.
-- `project_members_delete` lets an Admin of one project remove someone who is an Admin elsewhere; add an "Admin anywhere" rule.
 - Admin-side settings, zone and species writes do not require 2-step yet (planned for M2 settings).
 - `tree_rows` calls `project_role()` per row; watch the cost at 10,000+ trees.
 - The review queue loads every waiting id (about 10 requests at 10,000 trees); add a `review_queue_position` RPC.
@@ -841,9 +850,9 @@ Items found while building M1 that were left for later.
 
 - Super Admins cannot re-add someone who has no memberships or is in another organisation.
 - The Collectors table is all-time; the canvas said "this week".
-- The original link is not kept after sign-in; an expired reset link lands on sign-in without a message.
+- An expired reset link lands on sign-in without a message.
 - The "wrong code" message also covers rate limiting.
 - The brand panel is simplified (no map art, no Privacy or Help footer).
 - Tree list: the cap note counts trees without GPS, chip counts ignore the zone, collector and period filters, a bad `?p=` for a Super Admin shows a blank picker, paging past the end errors, and selection is not cleared on scope change.
 - A User with "All projects" sees an arbitrary project name; a null collector name shows blank; one KPI note lacks a "+"; the attention list sorts by sync time.
-- The add-people list shows Admins from other projects (adding them is refused), role chips count roles outside the scope, a failed flag after a reset loses the shown password, and the staff-ID copy says "letters/digits".
+- The add-people list shows Admins from other projects (adding them is refused), role chips count roles outside the scope, and the staff-ID copy says "letters/digits".

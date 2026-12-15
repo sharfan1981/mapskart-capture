@@ -92,11 +92,19 @@ go-ahead:
 supabase functions deploy admin_users --remote --use-api
 ```
 
-- Invitations by email send the person to `<dashboard origin>/#/set-password`.
-  Add the dashboard's address to Authentication > URL Configuration >
-  Redirect URLs, or Supabase falls back to the Site URL.
+- Invitations by email send the person to the dashboard's base URL (for
+  example `https://<user>.github.io/<repo>/dashboard/`), passed as
+  `redirect_to` and used only when it is on the caller's own origin. The
+  invite session then lands on "Choose a new password". Add the dashboard's
+  address to Authentication > URL Configuration > Redirect URLs, or Supabase
+  falls back to the Site URL.
 - A reset sets the new password first, then `must_change_password = true`, so
-  the person must choose their own password at the next sign-in.
+  the person must choose their own password at the next sign-in. If the flag
+  can't be set, it answers 500 `{"error":"flag_failed"}`: the temporary
+  password works, and the dashboard still shows it with a warning.
+- An Admin (not a Super Admin) may reset only a User of a project they
+  administer who is an Admin nowhere and whose every membership is in the
+  Admin's own organisation(s).
 - Tests (need [Deno](https://deno.com)):
   `deno test supabase/functions/admin_users/`.
 

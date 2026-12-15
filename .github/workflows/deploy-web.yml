@@ -52,6 +52,9 @@ jobs:
       - name: flutter test (mapskart_core)
         working-directory: packages/mapskart_core
         run: flutter test
+      - name: flutter test (mapskart_ui)
+        working-directory: packages/mapskart_ui
+        run: flutter test
       - name: flutter build web
         env:
           MAPBOX_ACCESS_TOKEN: ${{ secrets.MAPBOX_ACCESS_TOKEN }}
