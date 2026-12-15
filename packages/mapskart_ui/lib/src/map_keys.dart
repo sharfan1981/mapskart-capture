@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import 'package:mapskart_ui/src/base_map.dart';
 
 /// Map provider keys, passed at build time from `config/secrets.json`

@@ -1,5 +1,4 @@
 import 'package:mapskart_ui/src/pulse_tokens.dart';
-
 import 'package:material_ui/material_ui.dart';
 
 /// The Montserrat family as an app sees it: the font is declared in this
