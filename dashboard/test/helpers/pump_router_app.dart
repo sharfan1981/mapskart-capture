@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mapskart_dashboard/core/router.dart';
 import 'package:mapskart_dashboard/features/auth/auth_controller.dart';
 import 'package:mapskart_dashboard/features/overview/overview_providers.dart';
+import 'package:mapskart_dashboard/features/people/people_providers.dart';
 import 'package:mapskart_dashboard/features/review/review_providers.dart';
 import 'package:mapskart_dashboard/features/trees/tree_map.dart';
 import 'package:mapskart_dashboard/features/trees/trees_providers.dart';
@@ -16,20 +17,22 @@ import 'package:material_ui/material_ui.dart';
 
 import 'fake_auth_api.dart';
 import 'fake_overview_api.dart';
+import 'fake_people_api.dart';
 import 'fake_review_api.dart';
 import 'fake_trees_api.dart';
 
 /// Pumps the real router over [api], so redirects by stage are tested.
-/// The screens read trees from [trees] (a default fake when null) and
-/// reviews from [review] (by default one per tree of [trees]). Maps start
-/// on the plain grid so tests fetch no tiles. [initialLocation] is the URL
-/// the app is cold-loaded at.
+/// The screens read trees from [trees] (a default fake when null),
+/// reviews from [review] (by default one per tree of [trees]) and people
+/// from [people]. Maps start on the plain grid so tests fetch no tiles.
+/// [initialLocation] is the URL the app is cold-loaded at.
 Future<void> pumpRouterApp(
   WidgetTester tester,
   FakeAuthApi api, {
   FakeTreesApi? trees,
   FakeOverviewApi? overview,
   FakeReviewApi? review,
+  FakePeopleApi? people,
   String? initialLocation,
   Size size = const Size(1440, 900),
 }) async {
@@ -47,6 +50,7 @@ Future<void> pumpRouterApp(
         reviewApiProvider.overrideWithValue(
           review ?? FakeReviewApi.fromTrees(treesApi.trees),
         ),
+        peopleApiProvider.overrideWithValue(people ?? FakePeopleApi()),
         if (initialLocation != null)
           initialLocationProvider.overrideWithValue(initialLocation),
         baseMapProvider.overrideWith(

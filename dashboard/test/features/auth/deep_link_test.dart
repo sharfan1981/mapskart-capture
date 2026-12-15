@@ -67,6 +67,50 @@ void main() {
     expect(currentUri(tester).path, '/trees/tree-2');
   });
 
+  testWidgets('sign_out_drops_the_kept_link', (tester) async {
+    final api = FakeAuthApi(account: _admin, factorId: 'f1')
+      ..signedIn = true
+      ..aal2 = true;
+    await pumpRouterApp(tester, api, initialLocation: '/trees/tree-4?p=p1');
+    expect(currentUri(tester).path, '/trees/tree-4');
+
+    await tester.tap(find.byKey(const Key('signOut')));
+    await tester.pumpAndSettle();
+    expect(currentUri(tester).path, Routes.signIn);
+    expect(currentUri(tester).queryParameters, isNot(contains(fromParam)));
+
+    // The next person lands on the default page, not the previous tree.
+    api.account = const Me(
+      userId: 'u2',
+      displayName: 'Aiman Rahim',
+      isSuperAdmin: false,
+      mustChangePassword: false,
+      memberships: [
+        Membership(projectId: 'p1', projectName: 'Alpha', role: 'user'),
+      ],
+    );
+    await _signIn(tester);
+    expect(currentUri(tester).path, Routes.home);
+  });
+
+  testWidgets('different_account_at_2_step_drops_the_kept_link', (
+    tester,
+  ) async {
+    await pumpRouterApp(
+      tester,
+      FakeAuthApi(account: _admin, factorId: 'f1'),
+      initialLocation: '/trees/tree-4?p=p1',
+    );
+    await _signIn(tester);
+    expect(currentUri(tester).path, Routes.mfa);
+    expect(currentUri(tester).queryParameters[fromParam], isNotNull);
+
+    await tester.tap(find.text('Use a different account'));
+    await tester.pumpAndSettle();
+    expect(currentUri(tester).path, Routes.signIn);
+    expect(currentUri(tester).queryParameters, isNot(contains(fromParam)));
+  });
+
   group('redirectFor', () {
     const ready = Ready(_admin);
     Uri u(String s) => Uri.parse(s);
@@ -111,6 +155,20 @@ void main() {
         final q = Uri(queryParameters: {'from': from}).query;
         expect(redirectFor(ready, u('/sign-in?$q')), '/', reason: from);
       }
+    });
+
+    test('expiry_keeps_the_link_but_sign_out_drops_it', () {
+      // A session that ran out: the person signs in again to the same page.
+      expect(
+        redirectFor(const SignedOut(), u('/trees/abc?p=p1')),
+        '/sign-in?from=%2Ftrees%2Fabc%3Fp%3Dp1',
+      );
+      // An explicit sign-out: the next person starts on the default.
+      const out = SignedOut(explicit: true);
+      expect(redirectFor(out, u('/trees/abc?p=p1')), '/sign-in');
+      expect(redirectFor(out, u('/mfa?from=%2Ftrees%2Fabc')), '/sign-in');
+      expect(redirectFor(out, u('/sign-in?from=%2Ftrees%2Fabc')), '/sign-in');
+      expect(redirectFor(out, u('/sign-in')), isNull);
     });
 
     test('open_routes_and_ready_pages_stay', () {

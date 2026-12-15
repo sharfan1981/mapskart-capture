@@ -835,12 +835,6 @@ abstract class AppLocalizations {
   /// **'{tag}, {status}'**
   String treePinLabel(String tag, String status);
 
-  /// No description provided for @screenComingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'This screen arrives in a later update.'**
-  String get screenComingSoon;
-
   /// No description provided for @overviewTitleUser.
   ///
   /// In en, this message translates to:
@@ -1902,6 +1896,582 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Waiting for Admin review'**
   String get historyWaiting;
+
+  /// No description provided for @peopleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Users & access'**
+  String get peopleTitle;
+
+  /// No description provided for @peopleSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A person gets one role per project. The same login works on the phone app and here.'**
+  String get peopleSubtitle;
+
+  /// No description provided for @peopleInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite people'**
+  String get peopleInvite;
+
+  /// No description provided for @peopleChipEveryone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone {n}'**
+  String peopleChipEveryone(int n);
+
+  /// No description provided for @peopleChipSuperAdmins.
+  ///
+  /// In en, this message translates to:
+  /// **'Super Admins {n}'**
+  String peopleChipSuperAdmins(int n);
+
+  /// No description provided for @peopleChipAdmins.
+  ///
+  /// In en, this message translates to:
+  /// **'Admins {n}'**
+  String peopleChipAdmins(int n);
+
+  /// No description provided for @peopleChipUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Users {n}'**
+  String peopleChipUsers(int n);
+
+  /// No description provided for @peopleColPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Person'**
+  String get peopleColPerson;
+
+  /// No description provided for @peopleColRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects and role'**
+  String get peopleColRoles;
+
+  /// No description provided for @peopleColLastActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Last active'**
+  String get peopleColLastActive;
+
+  /// No description provided for @peopleColStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get peopleColStatus;
+
+  /// No description provided for @peopleColActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get peopleColActions;
+
+  /// No description provided for @peopleRoleChip.
+  ///
+  /// In en, this message translates to:
+  /// **'{project} · {role}'**
+  String peopleRoleChip(String project, String role);
+
+  /// No description provided for @peopleSuperAdminChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Super Admin · all projects'**
+  String get peopleSuperAdminChip;
+
+  /// No description provided for @peopleNoProject.
+  ///
+  /// In en, this message translates to:
+  /// **'No project'**
+  String get peopleNoProject;
+
+  /// No description provided for @peopleStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get peopleStatusActive;
+
+  /// No description provided for @peopleStatusInvited.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited'**
+  String get peopleStatusInvited;
+
+  /// No description provided for @peopleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get peopleEdit;
+
+  /// No description provided for @peopleEditPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String peopleEditPerson(String name);
+
+  /// No description provided for @peopleEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody here yet.'**
+  String get peopleEmpty;
+
+  /// No description provided for @peopleEmptyFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody with this role.'**
+  String get peopleEmptyFilter;
+
+  /// No description provided for @peopleNotForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Only Admins manage people.'**
+  String get peopleNotForYou;
+
+  /// No description provided for @peopleStaffId.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff ID {id}'**
+  String peopleStaffId(String id);
+
+  /// No description provided for @matrixTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What each role can do'**
+  String get matrixTitle;
+
+  /// No description provided for @matrixPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission'**
+  String get matrixPermission;
+
+  /// No description provided for @matrixSeeProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'See projects'**
+  String get matrixSeeProjects;
+
+  /// No description provided for @matrixCapture.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture trees on the phone'**
+  String get matrixCapture;
+
+  /// No description provided for @matrixSeeRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'See tree records'**
+  String get matrixSeeRecords;
+
+  /// No description provided for @matrixApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve or send back records'**
+  String get matrixApprove;
+
+  /// No description provided for @matrixExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV, GIS files, PDF reports'**
+  String get matrixExport;
+
+  /// No description provided for @matrixInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite and remove people'**
+  String get matrixInvite;
+
+  /// No description provided for @matrixSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Set zones, species list, QC rules'**
+  String get matrixSetup;
+
+  /// No description provided for @matrixCreateProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Create projects and organisations'**
+  String get matrixCreateProjects;
+
+  /// No description provided for @matrixMakeAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Make someone an Admin'**
+  String get matrixMakeAdmin;
+
+  /// No description provided for @matrixAudit.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit log, all devices, delete data'**
+  String get matrixAudit;
+
+  /// No description provided for @matrixAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get matrixAll;
+
+  /// No description provided for @matrixAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned'**
+  String get matrixAssigned;
+
+  /// No description provided for @matrixYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get matrixYes;
+
+  /// No description provided for @matrixNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get matrixNo;
+
+  /// No description provided for @matrixProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get matrixProject;
+
+  /// No description provided for @matrixOwnPlusMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Own + project map'**
+  String get matrixOwnPlusMap;
+
+  /// No description provided for @matrixAnyone.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone'**
+  String get matrixAnyone;
+
+  /// No description provided for @matrixUsersInProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Users in project'**
+  String get matrixUsersInProject;
+
+  /// No description provided for @inviteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite people'**
+  String get inviteTitle;
+
+  /// No description provided for @inviteNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get inviteNameLabel;
+
+  /// No description provided for @inviteHowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'How they sign in'**
+  String get inviteHowLabel;
+
+  /// No description provided for @inviteModeStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff ID + temporary password'**
+  String get inviteModeStaff;
+
+  /// No description provided for @inviteModeStaffHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'For collectors with no email. You give them the password; they change it at first sign-in.'**
+  String get inviteModeStaffHelp;
+
+  /// No description provided for @inviteModeEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email invite'**
+  String get inviteModeEmail;
+
+  /// No description provided for @inviteModeEmailHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'They get an email link and choose their own password.'**
+  String get inviteModeEmailHelp;
+
+  /// No description provided for @inviteStaffIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff ID'**
+  String get inviteStaffIdLabel;
+
+  /// No description provided for @inviteStaffIdHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. AR01'**
+  String get inviteStaffIdHint;
+
+  /// No description provided for @inviteStaffIdInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 2 to 64 letters or digits, with no spaces or @.'**
+  String get inviteStaffIdInvalid;
+
+  /// No description provided for @inviteEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get inviteEmailLabel;
+
+  /// No description provided for @inviteEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email.'**
+  String get inviteEmailInvalid;
+
+  /// No description provided for @inviteProjectLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get inviteProjectLabel;
+
+  /// No description provided for @inviteRoleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get inviteRoleLabel;
+
+  /// No description provided for @inviteSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get inviteSubmit;
+
+  /// No description provided for @inviteExistingLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Add someone already in your organisation'**
+  String get inviteExistingLink;
+
+  /// No description provided for @inviteNewLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite someone new'**
+  String get inviteNewLink;
+
+  /// No description provided for @inviteExistingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add from your organisation'**
+  String get inviteExistingTitle;
+
+  /// No description provided for @inviteNoCandidates.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in your organisation is already in this project.'**
+  String get inviteNoCandidates;
+
+  /// No description provided for @inviteAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to project'**
+  String get inviteAdd;
+
+  /// No description provided for @invitePickPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a person.'**
+  String get invitePickPerson;
+
+  /// No description provided for @dialogCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get dialogCancel;
+
+  /// No description provided for @dialogDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get dialogDone;
+
+  /// No description provided for @createdStaffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can sign in now'**
+  String createdStaffTitle(String name);
+
+  /// No description provided for @createdStaffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Give them their staff ID and this temporary password. It is shown only once: they choose a new one at first sign-in.'**
+  String get createdStaffBody;
+
+  /// No description provided for @createdEmailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent'**
+  String get createdEmailTitle;
+
+  /// No description provided for @createdEmailBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{email} gets a link to choose a password.'**
+  String createdEmailBody(String email);
+
+  /// No description provided for @createdCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Collector code: {code}'**
+  String createdCode(String code);
+
+  /// No description provided for @addedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was added'**
+  String addedTitle(String name);
+
+  /// No description provided for @tempPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary password'**
+  String get tempPasswordLabel;
+
+  /// No description provided for @copyPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copyPassword;
+
+  /// No description provided for @copiedPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copiedPassword;
+
+  /// No description provided for @personProjectsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get personProjectsTitle;
+
+  /// No description provided for @personRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get personRemove;
+
+  /// No description provided for @personRemoveFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from {project}'**
+  String personRemoveFrom(String project);
+
+  /// No description provided for @personRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} from {project}?'**
+  String personRemoveTitle(String name, String project);
+
+  /// No description provided for @personRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They can no longer see or capture trees in this project. The trees they captured stay.'**
+  String get personRemoveBody;
+
+  /// No description provided for @personResetPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get personResetPassword;
+
+  /// No description provided for @personResetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset {name}\'s password?'**
+  String personResetTitle(String name);
+
+  /// No description provided for @personResetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Their current password stops working. You get a temporary password to give them, and they change it at next sign-in.'**
+  String get personResetBody;
+
+  /// No description provided for @personResetDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New temporary password'**
+  String get personResetDoneTitle;
+
+  /// No description provided for @personResetDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it to {name}. It is shown only once: they choose a new one at next sign-in.'**
+  String personResetDoneBody(String name);
+
+  /// No description provided for @personRoleIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Role in {project}'**
+  String personRoleIn(String project);
+
+  /// No description provided for @personClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get personClose;
+
+  /// No description provided for @peopleErrForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t change this person\'s access.'**
+  String get peopleErrForbidden;
+
+  /// No description provided for @peopleErrNeedsAal2.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm 2-step sign-in again, then try once more.'**
+  String get peopleErrNeedsAal2;
+
+  /// No description provided for @peopleErrStaffIdTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'That staff ID is already in use.'**
+  String get peopleErrStaffIdTaken;
+
+  /// No description provided for @peopleErrEmailTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone already has an account with that email.'**
+  String get peopleErrEmailTaken;
+
+  /// No description provided for @peopleErrAlreadyMember.
+  ///
+  /// In en, this message translates to:
+  /// **'This person is already in the project.'**
+  String get peopleErrAlreadyMember;
+
+  /// No description provided for @peopleErrCodeConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t give this person a collector code. Try again.'**
+  String get peopleErrCodeConflict;
+
+  /// No description provided for @peopleErrInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the details and try again.'**
+  String get peopleErrInvalid;
+
+  /// No description provided for @peopleErrNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'That person or project no longer exists.'**
+  String get peopleErrNotFound;
+
+  /// No description provided for @peopleErrUnauthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session ended. Sign in again.'**
+  String get peopleErrUnauthorized;
 }
 
 class _AppLocalizationsDelegate

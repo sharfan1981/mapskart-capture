@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mapskart_dashboard/core/l10n.dart';
 import 'package:mapskart_dashboard/features/auth/auth_controller.dart';
 import 'package:mapskart_dashboard/features/auth/change_password_screen.dart';
 import 'package:mapskart_dashboard/features/auth/load_failed_screen.dart';
@@ -11,6 +10,7 @@ import 'package:mapskart_dashboard/features/auth/reset_request_screen.dart';
 import 'package:mapskart_dashboard/features/auth/set_password_screen.dart';
 import 'package:mapskart_dashboard/features/auth/sign_in_screen.dart';
 import 'package:mapskart_dashboard/features/overview/overview_screen.dart';
+import 'package:mapskart_dashboard/features/people/people_screen.dart';
 import 'package:mapskart_dashboard/features/review/review_screen.dart';
 import 'package:mapskart_dashboard/features/shell/app_shell.dart';
 import 'package:mapskart_dashboard/features/trees/trees_screen.dart';
@@ -93,11 +93,18 @@ String? safeFrom(String? from) {
 ///
 /// A page asked for before the dashboard is Ready (a deep link, a reload)
 /// rides along through `/starting` and every gate as `?from=`, and the
-/// person lands on it once Ready.
+/// person lands on it once Ready. A session that runs out keeps it; an
+/// explicit sign-out drops it, so the next person to sign in starts on
+/// the default page, not the previous person's.
 String? redirectFor(AuthStage? stage, Uri uri) {
   final path = uri.path;
   if (_openRoutes.contains(path)) return null;
   final atGate = _gateRoutes.contains(path);
+  if (stage case SignedOut(explicit: true)) {
+    return path == Routes.signIn && !uri.queryParameters.containsKey(fromParam)
+        ? null
+        : Routes.signIn;
+  }
   final from = atGate ? safeFrom(uri.queryParameters[fromParam]) : '$uri';
   if (stage == null) {
     return path == Routes.starting ? null : _gateWith(Routes.starting, from);
@@ -143,11 +150,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               child: ReviewScreen(treeId: state.pathParameters['id']!),
             ),
           ),
-          // Users & access: Task 9.
-          _route(
-            Routes.people,
-            (context) => Center(child: Text(context.l10n.screenComingSoon)),
-          ),
+          _route(Routes.people, (_) => const PeopleScreen()),
         ],
       ),
       _route(

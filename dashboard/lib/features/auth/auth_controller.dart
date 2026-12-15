@@ -13,7 +13,11 @@ sealed class AuthStage {
 }
 
 class SignedOut extends AuthStage {
-  const SignedOut();
+  const SignedOut({this.explicit = false});
+
+  /// True when the person chose to sign out (not a session that ran
+  /// out): the page they were on is not kept for whoever signs in next.
+  final bool explicit;
 }
 
 class MustChangePassword extends AuthStage {
@@ -121,13 +125,15 @@ class AuthController extends AsyncNotifier<AuthStage> {
     return const Ok(null);
   }
 
+  /// The person chose to sign out (the shell, or "Use a different
+  /// account"): the page they were on is dropped.
   Future<void> signOut() async {
     try {
       await _api.signOut();
     } on Object {
       // Whatever went wrong, the person ends up signed out.
     }
-    state = const AsyncData(SignedOut());
+    state = const AsyncData(SignedOut(explicit: true));
   }
 
   Future<Result<void, ApiFailure>> changePassword(String password) async {

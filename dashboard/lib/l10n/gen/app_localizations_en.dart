@@ -452,9 +452,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get screenComingSoon => 'This screen arrives in a later update.';
-
-  @override
   String overviewTitleUser(String project) {
     return 'My work · $project';
   }
@@ -1181,4 +1178,335 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get historyWaiting => 'Waiting for Admin review';
+
+  @override
+  String get peopleTitle => 'Users & access';
+
+  @override
+  String get peopleSubtitle =>
+      'A person gets one role per project. The same login works on the phone app and here.';
+
+  @override
+  String get peopleInvite => 'Invite people';
+
+  @override
+  String peopleChipEveryone(int n) {
+    return 'Everyone $n';
+  }
+
+  @override
+  String peopleChipSuperAdmins(int n) {
+    return 'Super Admins $n';
+  }
+
+  @override
+  String peopleChipAdmins(int n) {
+    return 'Admins $n';
+  }
+
+  @override
+  String peopleChipUsers(int n) {
+    return 'Users $n';
+  }
+
+  @override
+  String get peopleColPerson => 'Person';
+
+  @override
+  String get peopleColRoles => 'Projects and role';
+
+  @override
+  String get peopleColLastActive => 'Last active';
+
+  @override
+  String get peopleColStatus => 'Status';
+
+  @override
+  String get peopleColActions => 'Actions';
+
+  @override
+  String peopleRoleChip(String project, String role) {
+    return '$project · $role';
+  }
+
+  @override
+  String get peopleSuperAdminChip => 'Super Admin · all projects';
+
+  @override
+  String get peopleNoProject => 'No project';
+
+  @override
+  String get peopleStatusActive => 'Active';
+
+  @override
+  String get peopleStatusInvited => 'Invited';
+
+  @override
+  String get peopleEdit => 'Edit';
+
+  @override
+  String peopleEditPerson(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String get peopleEmpty => 'Nobody here yet.';
+
+  @override
+  String get peopleEmptyFilter => 'Nobody with this role.';
+
+  @override
+  String get peopleNotForYou => 'Only Admins manage people.';
+
+  @override
+  String peopleStaffId(String id) {
+    return 'Staff ID $id';
+  }
+
+  @override
+  String get matrixTitle => 'What each role can do';
+
+  @override
+  String get matrixPermission => 'Permission';
+
+  @override
+  String get matrixSeeProjects => 'See projects';
+
+  @override
+  String get matrixCapture => 'Capture trees on the phone';
+
+  @override
+  String get matrixSeeRecords => 'See tree records';
+
+  @override
+  String get matrixApprove => 'Approve or send back records';
+
+  @override
+  String get matrixExport => 'Export CSV, GIS files, PDF reports';
+
+  @override
+  String get matrixInvite => 'Invite and remove people';
+
+  @override
+  String get matrixSetup => 'Set zones, species list, QC rules';
+
+  @override
+  String get matrixCreateProjects => 'Create projects and organisations';
+
+  @override
+  String get matrixMakeAdmin => 'Make someone an Admin';
+
+  @override
+  String get matrixAudit => 'Audit log, all devices, delete data';
+
+  @override
+  String get matrixAll => 'All';
+
+  @override
+  String get matrixAssigned => 'Assigned';
+
+  @override
+  String get matrixYes => 'Yes';
+
+  @override
+  String get matrixNo => 'No';
+
+  @override
+  String get matrixProject => 'Project';
+
+  @override
+  String get matrixOwnPlusMap => 'Own + project map';
+
+  @override
+  String get matrixAnyone => 'Anyone';
+
+  @override
+  String get matrixUsersInProject => 'Users in project';
+
+  @override
+  String get inviteTitle => 'Invite people';
+
+  @override
+  String get inviteNameLabel => 'Name';
+
+  @override
+  String get inviteHowLabel => 'How they sign in';
+
+  @override
+  String get inviteModeStaff => 'Staff ID + temporary password';
+
+  @override
+  String get inviteModeStaffHelp =>
+      'For collectors with no email. You give them the password; they change it at first sign-in.';
+
+  @override
+  String get inviteModeEmail => 'Email invite';
+
+  @override
+  String get inviteModeEmailHelp =>
+      'They get an email link and choose their own password.';
+
+  @override
+  String get inviteStaffIdLabel => 'Staff ID';
+
+  @override
+  String get inviteStaffIdHint => 'e.g. AR01';
+
+  @override
+  String get inviteStaffIdInvalid =>
+      'Use 2 to 64 letters or digits, with no spaces or @.';
+
+  @override
+  String get inviteEmailLabel => 'Email';
+
+  @override
+  String get inviteEmailInvalid => 'Enter a valid email.';
+
+  @override
+  String get inviteProjectLabel => 'Project';
+
+  @override
+  String get inviteRoleLabel => 'Role';
+
+  @override
+  String get inviteSubmit => 'Invite';
+
+  @override
+  String get inviteExistingLink => 'Add someone already in your organisation';
+
+  @override
+  String get inviteNewLink => 'Invite someone new';
+
+  @override
+  String get inviteExistingTitle => 'Add from your organisation';
+
+  @override
+  String get inviteNoCandidates =>
+      'Everyone in your organisation is already in this project.';
+
+  @override
+  String get inviteAdd => 'Add to project';
+
+  @override
+  String get invitePickPerson => 'Pick a person.';
+
+  @override
+  String get dialogCancel => 'Cancel';
+
+  @override
+  String get dialogDone => 'Done';
+
+  @override
+  String createdStaffTitle(String name) {
+    return '$name can sign in now';
+  }
+
+  @override
+  String get createdStaffBody =>
+      'Give them their staff ID and this temporary password. It is shown only once: they choose a new one at first sign-in.';
+
+  @override
+  String get createdEmailTitle => 'Invitation sent';
+
+  @override
+  String createdEmailBody(String email) {
+    return '$email gets a link to choose a password.';
+  }
+
+  @override
+  String createdCode(String code) {
+    return 'Collector code: $code';
+  }
+
+  @override
+  String addedTitle(String name) {
+    return '$name was added';
+  }
+
+  @override
+  String get tempPasswordLabel => 'Temporary password';
+
+  @override
+  String get copyPassword => 'Copy';
+
+  @override
+  String get copiedPassword => 'Copied';
+
+  @override
+  String get personProjectsTitle => 'Projects';
+
+  @override
+  String get personRemove => 'Remove';
+
+  @override
+  String personRemoveFrom(String project) {
+    return 'Remove from $project';
+  }
+
+  @override
+  String personRemoveTitle(String name, String project) {
+    return 'Remove $name from $project?';
+  }
+
+  @override
+  String get personRemoveBody =>
+      'They can no longer see or capture trees in this project. The trees they captured stay.';
+
+  @override
+  String get personResetPassword => 'Reset password';
+
+  @override
+  String personResetTitle(String name) {
+    return 'Reset $name\'s password?';
+  }
+
+  @override
+  String get personResetBody =>
+      'Their current password stops working. You get a temporary password to give them, and they change it at next sign-in.';
+
+  @override
+  String get personResetDoneTitle => 'New temporary password';
+
+  @override
+  String personResetDoneBody(String name) {
+    return 'Give it to $name. It is shown only once: they choose a new one at next sign-in.';
+  }
+
+  @override
+  String personRoleIn(String project) {
+    return 'Role in $project';
+  }
+
+  @override
+  String get personClose => 'Close';
+
+  @override
+  String get peopleErrForbidden => 'You can\'t change this person\'s access.';
+
+  @override
+  String get peopleErrNeedsAal2 =>
+      'Confirm 2-step sign-in again, then try once more.';
+
+  @override
+  String get peopleErrStaffIdTaken => 'That staff ID is already in use.';
+
+  @override
+  String get peopleErrEmailTaken =>
+      'Someone already has an account with that email.';
+
+  @override
+  String get peopleErrAlreadyMember => 'This person is already in the project.';
+
+  @override
+  String get peopleErrCodeConflict =>
+      'Couldn\'t give this person a collector code. Try again.';
+
+  @override
+  String get peopleErrInvalid => 'Check the details and try again.';
+
+  @override
+  String get peopleErrNotFound => 'That person or project no longer exists.';
+
+  @override
+  String get peopleErrUnauthorized => 'Your session ended. Sign in again.';
 }

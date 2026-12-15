@@ -244,7 +244,6 @@
       }
     }
   },
-  "screenComingSoon": "This screen arrives in a later update.",
   "overviewTitleUser": "My work · {project}",
   "@overviewTitleUser": {
     "placeholders": {
@@ -872,5 +871,219 @@
       }
     }
   },
-  "historyWaiting": "Waiting for Admin review"
+  "historyWaiting": "Waiting for Admin review",
+  "peopleTitle": "Users & access",
+  "peopleSubtitle": "A person gets one role per project. The same login works on the phone app and here.",
+  "peopleInvite": "Invite people",
+  "peopleChipEveryone": "Everyone {n}",
+  "@peopleChipEveryone": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "peopleChipSuperAdmins": "Super Admins {n}",
+  "@peopleChipSuperAdmins": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "peopleChipAdmins": "Admins {n}",
+  "@peopleChipAdmins": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "peopleChipUsers": "Users {n}",
+  "@peopleChipUsers": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "peopleColPerson": "Person",
+  "peopleColRoles": "Projects and role",
+  "peopleColLastActive": "Last active",
+  "peopleColStatus": "Status",
+  "peopleColActions": "Actions",
+  "peopleRoleChip": "{project} · {role}",
+  "@peopleRoleChip": {
+    "placeholders": {
+      "project": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "peopleSuperAdminChip": "Super Admin · all projects",
+  "peopleNoProject": "No project",
+  "peopleStatusActive": "Active",
+  "peopleStatusInvited": "Invited",
+  "peopleEdit": "Edit",
+  "peopleEditPerson": "Edit {name}",
+  "@peopleEditPerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "peopleEmpty": "Nobody here yet.",
+  "peopleEmptyFilter": "Nobody with this role.",
+  "peopleNotForYou": "Only Admins manage people.",
+  "peopleStaffId": "Staff ID {id}",
+  "@peopleStaffId": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixTitle": "What each role can do",
+  "matrixPermission": "Permission",
+  "matrixSeeProjects": "See projects",
+  "matrixCapture": "Capture trees on the phone",
+  "matrixSeeRecords": "See tree records",
+  "matrixApprove": "Approve or send back records",
+  "matrixExport": "Export CSV, GIS files, PDF reports",
+  "matrixInvite": "Invite and remove people",
+  "matrixSetup": "Set zones, species list, QC rules",
+  "matrixCreateProjects": "Create projects and organisations",
+  "matrixMakeAdmin": "Make someone an Admin",
+  "matrixAudit": "Audit log, all devices, delete data",
+  "matrixAll": "All",
+  "matrixAssigned": "Assigned",
+  "matrixYes": "Yes",
+  "matrixNo": "No",
+  "matrixProject": "Project",
+  "matrixOwnPlusMap": "Own + project map",
+  "matrixAnyone": "Anyone",
+  "matrixUsersInProject": "Users in project",
+  "inviteTitle": "Invite people",
+  "inviteNameLabel": "Name",
+  "inviteHowLabel": "How they sign in",
+  "inviteModeStaff": "Staff ID + temporary password",
+  "inviteModeStaffHelp": "For collectors with no email. You give them the password; they change it at first sign-in.",
+  "inviteModeEmail": "Email invite",
+  "inviteModeEmailHelp": "They get an email link and choose their own password.",
+  "inviteStaffIdLabel": "Staff ID",
+  "inviteStaffIdHint": "e.g. AR01",
+  "inviteStaffIdInvalid": "Use 2 to 64 letters or digits, with no spaces or @.",
+  "inviteEmailLabel": "Email",
+  "inviteEmailInvalid": "Enter a valid email.",
+  "inviteProjectLabel": "Project",
+  "inviteRoleLabel": "Role",
+  "inviteSubmit": "Invite",
+  "inviteExistingLink": "Add someone already in your organisation",
+  "inviteNewLink": "Invite someone new",
+  "inviteExistingTitle": "Add from your organisation",
+  "inviteNoCandidates": "Everyone in your organisation is already in this project.",
+  "inviteAdd": "Add to project",
+  "invitePickPerson": "Pick a person.",
+  "dialogCancel": "Cancel",
+  "dialogDone": "Done",
+  "createdStaffTitle": "{name} can sign in now",
+  "@createdStaffTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "createdStaffBody": "Give them their staff ID and this temporary password. It is shown only once: they choose a new one at first sign-in.",
+  "createdEmailTitle": "Invitation sent",
+  "createdEmailBody": "{email} gets a link to choose a password.",
+  "@createdEmailBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "createdCode": "Collector code: {code}",
+  "@createdCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "addedTitle": "{name} was added",
+  "@addedTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tempPasswordLabel": "Temporary password",
+  "copyPassword": "Copy",
+  "copiedPassword": "Copied",
+  "personProjectsTitle": "Projects",
+  "personRemove": "Remove",
+  "personRemoveFrom": "Remove from {project}",
+  "@personRemoveFrom": {
+    "placeholders": {
+      "project": {
+        "type": "String"
+      }
+    }
+  },
+  "personRemoveTitle": "Remove {name} from {project}?",
+  "@personRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "project": {
+        "type": "String"
+      }
+    }
+  },
+  "personRemoveBody": "They can no longer see or capture trees in this project. The trees they captured stay.",
+  "personResetPassword": "Reset password",
+  "personResetTitle": "Reset {name}'s password?",
+  "@personResetTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personResetBody": "Their current password stops working. You get a temporary password to give them, and they change it at next sign-in.",
+  "personResetDoneTitle": "New temporary password",
+  "personResetDoneBody": "Give it to {name}. It is shown only once: they choose a new one at next sign-in.",
+  "@personResetDoneBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personRoleIn": "Role in {project}",
+  "@personRoleIn": {
+    "placeholders": {
+      "project": {
+        "type": "String"
+      }
+    }
+  },
+  "personClose": "Close",
+  "peopleErrForbidden": "You can't change this person's access.",
+  "peopleErrNeedsAal2": "Confirm 2-step sign-in again, then try once more.",
+  "peopleErrStaffIdTaken": "That staff ID is already in use.",
+  "peopleErrEmailTaken": "Someone already has an account with that email.",
+  "peopleErrAlreadyMember": "This person is already in the project.",
+  "peopleErrCodeConflict": "Couldn't give this person a collector code. Try again.",
+  "peopleErrInvalid": "Check the details and try again.",
+  "peopleErrNotFound": "That person or project no longer exists.",
+  "peopleErrUnauthorized": "Your session ended. Sign in again."
 }
