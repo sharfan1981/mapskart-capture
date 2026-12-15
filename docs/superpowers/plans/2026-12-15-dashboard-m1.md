@@ -804,3 +804,46 @@ Move code both apps need into shared packages. No behaviour changes.
 5. **Hosting:** the dashboard is served from the same GitHub Pages site,
    at `/<repo>/dashboard/`.
 6. **Pl@ntNet daily quota** ("1 of 500 daily IDs") is not shown in M1.
+
+## Carried forward
+
+Items found while building M1 that were left for later.
+
+### Check on the live project
+
+- Invitation link to the bare dashboard origin (implicit flow) creates a session and lands on "Choose a new password".
+- Password-reset link to `/#/set-password` works (PKCE, same browser); both URLs are in the Supabase redirect allow-list.
+- An Admin can change their password at 2-step (aal2) level.
+- Signed photo URLs load in the browser (Storage CORS).
+- The `organs` text-array insert and the name embeds work against the real schema.
+- The collector dropdown shows the right people under row-level security.
+- The Deno tests for `admin_users` and the SQL tests have been run against a real database.
+
+### Later hardening
+
+- `admin_users` writes audit rows with no actor (service role); pass the actor through.
+- Audit only records member role changes, not collector-code updates.
+- The collector-code guard covers inserts only; a Super Admin can still update a code.
+- `next_collector_code` has no lock; the function retries on a duplicate.
+- `project_members_delete` lets an Admin of one project remove someone who is an Admin elsewhere; add an "Admin anywhere" rule.
+- Admin-side settings, zone and species writes do not require 2-step yet (planned for M2 settings).
+- `tree_rows` calls `project_role()` per row; watch the cost at 10,000+ trees.
+- The review queue loads every waiting id (about 10 requests at 10,000 trees); add a `review_queue_position` RPC.
+- Overview counts: five exact counts on each scope change, "still on phones" over-counts for people in several projects, and the "now" time is static.
+- Signed photo URLs are not refreshed after an hour.
+- A tree with a null `updated_at` shows a generic load failure.
+- The Pl@ntNet check runs before the row-level-security-checked insert.
+- Sign-out has no timeout on a dead network; `SupabaseAuthApi` itself has only fake-based tests; there are no anon tests for the read views.
+- `api_failure.dart` imports `supabase_flutter` and `dart:io` outside `core/supabase`.
+- A few small tidy-ups: `createClient` runs at load in `admin_users`, `no_collector_code` answers 500, the invite duplicate error is mislabelled, `photoBytes` is unused.
+
+### Product decisions
+
+- Super Admins cannot re-add someone who has no memberships or is in another organisation.
+- The Collectors table is all-time; the canvas said "this week".
+- The original link is not kept after sign-in; an expired reset link lands on sign-in without a message.
+- The "wrong code" message also covers rate limiting.
+- The brand panel is simplified (no map art, no Privacy or Help footer).
+- Tree list: the cap note counts trees without GPS, chip counts ignore the zone, collector and period filters, a bad `?p=` for a Super Admin shows a blank picker, paging past the end errors, and selection is not cleared on scope change.
+- A User with "All projects" sees an arbitrary project name; a null collector name shows blank; one KPI note lacks a "+"; the attention list sorts by sync time.
+- The add-people list shows Admins from other projects (adding them is refused), role chips count roles outside the scope, a failed flag after a reset loses the shown password, and the staff-ID copy says "letters/digits".

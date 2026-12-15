@@ -53,11 +53,11 @@ the public anon key passes that. So the function also asks Supabase Auth
 2. Deploy the function:
 
    ```sh
-   supabase functions deploy plantnet_identify
+   supabase functions deploy plantnet_identify --remote
    ```
 
    If the CLI asks for Docker, deploy without it:
-   `supabase functions deploy plantnet_identify --use-api`.
+   `supabase functions deploy plantnet_identify --remote --use-api`.
 
 - Without the secret the function answers 503 `{"error":"not_configured"}`,
   and the app shows "Photo ID needs a Pl@ntNet API key". The app shows the
@@ -89,7 +89,7 @@ It needs the dashboard migration (`next_collector_code`,
 go-ahead:
 
 ```sh
-supabase functions deploy admin_users --use-api
+supabase functions deploy admin_users --remote --use-api
 ```
 
 - Invitations by email send the person to `<dashboard origin>/#/set-password`.
@@ -107,8 +107,23 @@ it into the Supabase SQL editor, or run it with `psql` against your project.
 It is safe to run again.
 
 It creates no people. To make your first Super Admin, follow the steps in
-the comment at the top of `seed/demo.sql` (add the user in Authentication,
-then insert their `profiles` row with `is_super_admin = true`).
+the comment at the top of `seed/demo.sql`:
+
+1. Authentication > Add user: your email address and a password (choose it
+   yourself; do not put it in the repository).
+2. In the SQL editor, insert their `profiles` row with `is_super_admin`:
+
+   ```sql
+   insert into public.profiles
+     (id, display_name, email, is_super_admin, must_change_password)
+   select id, split_part(email, '@', 1), email, true, false
+     from auth.users
+    where email = '<your email>'
+   on conflict (id) do update set is_super_admin = true;
+   ```
+
+3. Sign in to the dashboard and set up the 2-step check (authenticator app)
+   when it asks. From there you add Admins and Users.
 
 ## Running the database tests
 

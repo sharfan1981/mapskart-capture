@@ -1,10 +1,13 @@
-# Builds the Flutter web app and publishes it to GitHub Pages on every push
-# to main. It gets no Pl@ntNet key: anything in a web bundle is readable by
+# Builds the Flutter web apps and publishes them to GitHub Pages on every push
+# to main: the phone app at /<repo>/ and the dashboard at /<repo>/dashboard/. It gets no Pl@ntNet key: anything in a web bundle is readable by
 # visitors, so the site has no photo ID and uses the offline species list.
 # (Builds with a server identify species through the plantnet_identify Edge
 # Function instead; see supabase/README.md.)
 # MAPBOX_ACCESS_TOKEN and GOOGLE_MAPS_API_KEY secrets enable those base maps;
 # without them the map offers OpenStreetMap and the offline grid only.
+# The dashboard gets only SUPABASE_URL and SUPABASE_ANON_KEY (public by
+# design): no map or Pl@ntNet key ever goes into its bundle.
+# The SQL tests and Deno tests need a database or Deno, so CI skips them.
 name: Deploy web
 
 on:
@@ -32,9 +35,12 @@ jobs:
           flutter-version: 3.50.3
           cache: true
       - run: flutter pub get
-      - run: dart format --set-exit-if-changed lib test
+      - run: dart format --set-exit-if-changed lib test dashboard/lib dashboard/test packages
       - run: dart analyze --fatal-infos
       - run: flutter test
+      - name: flutter test (dashboard)
+        working-directory: dashboard
+        run: flutter test
       - name: flutter build web
         env:
           MAPBOX_ACCESS_TOKEN: ${{ secrets.MAPBOX_ACCESS_TOKEN }}
@@ -44,6 +50,20 @@ jobs:
           flutter build web --release --base-href "$BASE_HREF"
           --dart-define=MAPBOX_ACCESS_TOKEN="$MAPBOX_ACCESS_TOKEN"
           --dart-define=GOOGLE_MAPS_API_KEY="$GOOGLE_MAPS_API_KEY"
+      - name: flutter build web (dashboard)
+        working-directory: dashboard
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          BASE_HREF: /${{ github.event.repository.name }}/dashboard/
+        run: >-
+          flutter build web --release --base-href "$BASE_HREF"
+          --dart-define=SUPABASE_URL="$SUPABASE_URL"
+          --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY"
+      - name: Add the dashboard to the site
+        run: |
+          mkdir -p build/web/dashboard
+          cp -R dashboard/build/web/. build/web/dashboard/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/web
