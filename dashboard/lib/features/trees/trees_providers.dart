@@ -100,34 +100,47 @@ class TreePageNumber extends Notifier<int> {
 }
 
 final treePageProvider = FutureProvider<Result<TreePage, ApiFailure>>((ref) {
+  ref.watch(sessionUserIdProvider);
   final q = ref
       .watch(treeFilterQueryProvider)
       .withPage(ref.watch(treePageNumberProvider));
   return ref.watch(treesApiProvider).page(q);
 });
 
-final treePointsProvider = FutureProvider<Result<List<TreePoint>, ApiFailure>>(
-  (ref) =>
-      ref.watch(treesApiProvider).mapPoints(ref.watch(treeFilterQueryProvider)),
-);
+final treePointsProvider = FutureProvider<Result<List<TreePoint>, ApiFailure>>((
+  ref,
+) {
+  ref.watch(sessionUserIdProvider);
+  return ref
+      .watch(treesApiProvider)
+      .mapPoints(ref.watch(treeFilterQueryProvider));
+});
 
 final statusCountsProvider =
-    FutureProvider<Result<Map<TreeStatus, int>, ApiFailure>>(
-      (ref) =>
-          ref.watch(treesApiProvider).statusCounts(ref.watch(scopeProvider)),
-    );
+    FutureProvider<Result<Map<TreeStatus, int>, ApiFailure>>((ref) {
+      ref.watch(sessionUserIdProvider);
+      return ref.watch(treesApiProvider).statusCounts(ref.watch(scopeProvider));
+    });
 
 final FutureProviderFamily<Result<List<ZoneShape>, ApiFailure>, String>
 zonesProvider =
-    FutureProvider.family<Result<List<ZoneShape>, ApiFailure>, String>(
-      (ref, projectId) => ref.watch(treesApiProvider).zones(projectId),
-    );
+    FutureProvider.family<Result<List<ZoneShape>, ApiFailure>, String>((
+      ref,
+      projectId,
+    ) {
+      ref.watch(sessionUserIdProvider);
+      return ref.watch(treesApiProvider).zones(projectId);
+    });
 
 final FutureProviderFamily<Result<List<Collector>, ApiFailure>, String>
 collectorsProvider =
-    FutureProvider.family<Result<List<Collector>, ApiFailure>, String>(
-      (ref, projectId) => ref.watch(treesApiProvider).collectors(projectId),
-    );
+    FutureProvider.family<Result<List<Collector>, ApiFailure>, String>((
+      ref,
+      projectId,
+    ) {
+      ref.watch(sessionUserIdProvider);
+      return ref.watch(treesApiProvider).collectors(projectId);
+    });
 
 /// The projects the scope picker offers: every project for a Super Admin,
 /// else the person's memberships.

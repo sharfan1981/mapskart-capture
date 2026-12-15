@@ -16,9 +16,10 @@ final peopleApiProvider = Provider<PeopleApi>(
 /// every change.
 final FutureProviderFamily<Result<List<Person>, ApiFailure>, ProjectScope>
 peopleProvider = FutureProvider.autoDispose
-    .family<Result<List<Person>, ApiFailure>, ProjectScope>(
-      (ref, scope) => ref.watch(peopleApiProvider).list(scope),
-    );
+    .family<Result<List<Person>, ApiFailure>, ProjectScope>((ref, scope) {
+      ref.watch(sessionUserIdProvider);
+      return ref.watch(peopleApiProvider).list(scope);
+    });
 
 /// The ids of the projects [me] may add people to: all of them for a
 /// Super Admin (null), else the ones they are Admin of.

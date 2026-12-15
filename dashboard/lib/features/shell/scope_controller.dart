@@ -91,6 +91,14 @@ final meProvider = Provider<Me?>(
   },
 );
 
+/// The signed-in person's id, or null when nobody is signed in. Every
+/// provider that holds server data watches it, so what was read for one
+/// person is dropped when they sign out or someone else signs in (in the
+/// same tab).
+final sessionUserIdProvider = Provider<String?>(
+  (ref) => ref.watch(meProvider.select((me) => me?.userId)),
+);
+
 /// The router's current location, kept in step with every navigation.
 final locationProvider = NotifierProvider<LocationController, Uri>(
   LocationController.new,

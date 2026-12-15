@@ -16,16 +16,18 @@ final overviewApiProvider = Provider<OverviewApi>(
 final overviewNowProvider = Provider<DateTime>((ref) => DateTime.now());
 
 /// The Overview numbers for the current scope and role: one server call.
-final overviewProvider = FutureProvider<Result<Overview, ApiFailure>>(
-  (ref) => ref
+final overviewProvider = FutureProvider<Result<Overview, ApiFailure>>((ref) {
+  ref.watch(sessionUserIdProvider);
+  return ref
       .watch(overviewApiProvider)
-      .load(ref.watch(scopeProvider), ref.watch(roleProvider)),
-);
+      .load(ref.watch(scopeProvider), ref.watch(roleProvider));
+});
 
 /// The pins of the map preview: every located tree in scope, no filters.
 final overviewPointsProvider =
-    FutureProvider<Result<List<TreePoint>, ApiFailure>>(
-      (ref) => ref
+    FutureProvider<Result<List<TreePoint>, ApiFailure>>((ref) {
+      ref.watch(sessionUserIdProvider);
+      return ref
           .watch(treesApiProvider)
-          .mapPoints(TreeQuery(scope: ref.watch(scopeProvider))),
-    );
+          .mapPoints(TreeQuery(scope: ref.watch(scopeProvider)));
+    });

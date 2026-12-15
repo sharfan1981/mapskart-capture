@@ -14,20 +14,26 @@ final reviewApiProvider = Provider<ReviewApi>(
 /// One tree's review page data. Read again each time the page opens.
 final FutureProviderFamily<Result<TreeReview, ApiFailure>, String>
 treeReviewProvider = FutureProvider.autoDispose
-    .family<Result<TreeReview, ApiFailure>, String>(
-      (ref, treeId) => ref.watch(reviewApiProvider).load(treeId),
-    );
+    .family<Result<TreeReview, ApiFailure>, String>((ref, treeId) {
+      ref.watch(sessionUserIdProvider);
+      return ref.watch(reviewApiProvider).load(treeId);
+    });
 
 /// The ids waiting for review in a scope, oldest synced first.
 final FutureProviderFamily<Result<List<String>, ApiFailure>, ProjectScope>
 reviewQueueProvider = FutureProvider.autoDispose
-    .family<Result<List<String>, ApiFailure>, ProjectScope>(
-      (ref, scope) => ref.watch(reviewApiProvider).queue(scope),
-    );
+    .family<Result<List<String>, ApiFailure>, ProjectScope>((ref, scope) {
+      ref.watch(sessionUserIdProvider);
+      return ref.watch(reviewApiProvider).queue(scope);
+    });
 
 /// A signed URL for a photo path (valid an hour; read again when the page
 /// opens).
 final FutureProviderFamily<Result<Uri, ApiFailure>, String> photoUrlProvider =
-    FutureProvider.autoDispose.family<Result<Uri, ApiFailure>, String>(
-      (ref, path) => ref.watch(reviewApiProvider).photoUrl(path),
-    );
+    FutureProvider.autoDispose.family<Result<Uri, ApiFailure>, String>((
+      ref,
+      path,
+    ) {
+      ref.watch(sessionUserIdProvider);
+      return ref.watch(reviewApiProvider).photoUrl(path);
+    });

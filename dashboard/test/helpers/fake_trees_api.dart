@@ -54,6 +54,7 @@ class FakeTreesApi implements TreesApi {
   final List<TreeQuery> pageQueries = [];
   final List<TreeQuery> pointQueries = [];
   int projectsCalls = 0;
+  int collectorsCalls = 0;
 
   bool _matches(TreeRow t, TreeQuery q) {
     if (q.scope case OneProject(:final id) when t.projectId != id) {
@@ -123,7 +124,10 @@ class FakeTreesApi implements TreesApi {
   @override
   Future<Result<List<Collector>, ApiFailure>> collectors(
     String projectId,
-  ) async => const Ok([Collector(id: 'c1', name: 'Aiman R.')]);
+  ) async {
+    collectorsCalls++;
+    return const Ok([Collector(id: 'c1', name: 'Aiman R.')]);
+  }
 
   @override
   Future<Result<Map<TreeStatus, int>, ApiFailure>> statusCounts(
