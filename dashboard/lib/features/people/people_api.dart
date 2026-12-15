@@ -70,13 +70,15 @@ class Person {
 }
 
 /// Whether a person shows as "Invited": they have an email, no device has
-/// ever synced, and `must_change_password` is false. An approximation of
-/// "not signed in yet": clients can't read `auth.users`.
+/// ever synced, and `must_change_password` is still true (every new
+/// profile starts with it set, invites included; it clears when they
+/// choose a password). An approximation of "not signed in yet": clients
+/// can't read `auth.users`.
 bool isInvited({
   required String? email,
   required DateTime? lastActive,
   required bool mustChangePassword,
-}) => email != null && lastActive == null && !mustChangePassword;
+}) => email != null && lastActive == null && mustChangePassword;
 
 /// A new account, made by the `admin_users` Edge Function. Exactly one of
 /// [staffId] + [tempPassword] (a collector without a mailbox) or [email]
