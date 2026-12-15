@@ -1,11 +1,10 @@
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:mapskart_capture/core/l10n.dart';
-import 'package:mapskart_capture/core/theme/pulse_tokens.dart';
 import 'package:mapskart_capture/features/home/home_summary.dart';
-import 'package:mapskart_capture/features/map/data/tile_source.dart';
 import 'package:mapskart_capture/features/map/widgets/map_pins.dart';
 import 'package:mapskart_capture/features/trees/presentation/tree_labels.dart';
+import 'package:mapskart_ui/mapskart_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Pins over real map tiles (OpenStreetMap, Mapbox or Google), fitted to

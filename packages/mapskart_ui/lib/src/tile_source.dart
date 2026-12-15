@@ -1,5 +1,5 @@
-import 'package:mapskart_capture/features/map/data/map_keys.dart';
-import 'package:mapskart_capture/features/map/domain/base_map.dart';
+import 'package:mapskart_ui/src/base_map.dart';
+import 'package:mapskart_ui/src/map_keys.dart';
 
 /// Everything a tile layer needs to draw one [BaseMap].
 class TileSource {

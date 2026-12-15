@@ -1,4 +1,4 @@
-import 'package:mapskart_capture/core/theme/pulse_tokens.dart';
+import 'package:mapskart_ui/mapskart_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The 56 px pulse-green call to action.
@@ -31,7 +31,7 @@ class PrimaryButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(PulseRadius.md),
           ),
           textStyle: const TextStyle(
-            fontFamily: 'Montserrat',
+            fontFamily: kPulseFontFamily,
             fontSize: 16,
             fontWeight: FontWeight.w700,
           ),
@@ -88,7 +88,7 @@ class SecondaryButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(PulseRadius.md),
           ),
           textStyle: const TextStyle(
-            fontFamily: 'Montserrat',
+            fontFamily: kPulseFontFamily,
             fontSize: 14,
             fontWeight: FontWeight.w600,
           ),

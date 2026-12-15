@@ -1,4 +1,6 @@
+export 'src/login_email.dart';
 export 'src/measurements.dart';
+export 'src/plantnet.dart';
 export 'src/qc.dart';
 export 'src/result.dart';
 export 'src/species_catalog.dart';

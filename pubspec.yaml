@@ -23,6 +23,7 @@ environment:
 
 workspace:
   - packages/mapskart_core
+  - packages/mapskart_ui
   - supabase/test
 
 # Dependencies specify other packages that your package needs in order to work.
@@ -49,6 +50,8 @@ dependencies:
   latlong2: ^0.10.1
   mapskart_core:
     path: packages/mapskart_core
+  mapskart_ui:
+    path: packages/mapskart_ui
   material_ui: ^1.1.0
   meta: ^1.19.0
   path_provider: ^2.1.6
@@ -76,11 +79,6 @@ flutter:
 
   assets:
     - assets/images/
-
-  fonts:
-    - family: Montserrat
-      fonts:
-        - asset: assets/fonts/Montserrat.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

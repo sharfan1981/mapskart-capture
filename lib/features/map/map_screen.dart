@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mapskart_capture/core/l10n.dart';
 import 'package:mapskart_capture/core/routes.dart';
-import 'package:mapskart_capture/core/theme/pulse_tokens.dart';
 import 'package:mapskart_capture/features/auth/data/auth_service.dart';
 import 'package:mapskart_capture/features/home/home_summary.dart';
 import 'package:mapskart_capture/features/map/widgets/base_map_sheet.dart';
@@ -10,6 +9,7 @@ import 'package:mapskart_capture/features/map/widgets/map_canvas.dart';
 import 'package:mapskart_capture/features/map/widgets/map_filters.dart';
 import 'package:mapskart_capture/features/map/widgets/tree_sheet.dart';
 import 'package:mapskart_core/mapskart_core.dart';
+import 'package:mapskart_ui/mapskart_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Trees on a plot map, filterable, with the selected tree's details.

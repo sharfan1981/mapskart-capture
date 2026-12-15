@@ -1,10 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mapskart_capture/core/l10n.dart';
-import 'package:mapskart_capture/core/theme/pulse_tokens.dart';
-import 'package:mapskart_capture/features/map/data/map_keys.dart';
-import 'package:mapskart_capture/features/map/domain/base_map.dart';
 import 'package:mapskart_capture/features/map/widgets/base_map_labels.dart';
 import 'package:mapskart_capture/features/settings/data/settings_repository.dart';
+import 'package:mapskart_ui/mapskart_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Opens the base-map chooser; the choice is saved in settings.

@@ -1,5 +1,5 @@
-import 'package:mapskart_capture/features/map/domain/base_map.dart';
 import 'package:mapskart_core/mapskart_core.dart';
+import 'package:mapskart_ui/mapskart_ui.dart';
 
 /// Collector preferences. Immutable; persisted by SettingsRepository.
 class AppSettings {
