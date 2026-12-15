@@ -184,6 +184,15 @@ List<LatLng> zoneOutlineFromGeoJson(Object? geojson) {
   ];
 }
 
+/// The inclusive `(from, to)` row ranges that read the first [limit] rows
+/// [pageSize] at a time. Hosted PostgREST answers at most 1,000 rows per
+/// request (its Max rows setting), so a bigger read is split: 2001 rows
+/// is `(0, 999), (1000, 1999), (2000, 2000)`.
+List<(int, int)> rowRanges(int limit, {int pageSize = 1000}) => [
+  for (var from = 0; from < limit; from += pageSize)
+    (from, (from + pageSize < limit ? from + pageSize : limit) - 1),
+];
+
 /// What Tree records and the shell read from the server. Supabase
 /// implements it in `supabase_trees_api.dart`; tests use a fake. Row-level
 /// security scopes every read: Admins see their projects, Users their own

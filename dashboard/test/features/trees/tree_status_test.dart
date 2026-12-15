@@ -54,4 +54,15 @@ void main() {
     expect(zoneOutlineFromGeoJson(null), isEmpty);
     expect(zoneOutlineFromGeoJson({'type': 'Point'}), isEmpty);
   });
+
+  test('row_ranges_split_the_map_read_under_the_server_row_cap', () {
+    expect(rowRanges(TreesApi.mapPointLimit), const [
+      (0, 999),
+      (1000, 1999),
+      (2000, 2000),
+    ]);
+    expect(rowRanges(1000), const [(0, 999)]);
+    expect(rowRanges(5, pageSize: 2), const [(0, 1), (2, 3), (4, 4)]);
+    expect(rowRanges(0), isEmpty);
+  });
 }

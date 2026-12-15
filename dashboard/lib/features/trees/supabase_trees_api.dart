@@ -68,18 +68,25 @@ class SupabaseTreesApi implements TreesApi {
   @override
   Future<Result<List<TreePoint>, ApiFailure>> mapPoints(TreeQuery q) =>
       _guard(() async {
-        final rows =
-            await _filter(
-                  _client
-                      .from('tree_rows')
-                      .select('id, tag, lat, lng, review_state, qc_flags'),
-                  q,
-                )
-                .not('lat', 'is', null)
-                .not('lng', 'is', null)
-                .order('synced_at', ascending: q.oldestFirst)
-                .order('id')
-                .limit(TreesApi.mapPointLimit);
+        // Range by range, in a stable order, as the server caps each
+        // answer at 1,000 rows.
+        final rows = <Map<String, dynamic>>[];
+        for (final (from, to) in rowRanges(TreesApi.mapPointLimit)) {
+          final page =
+              await _filter(
+                    _client
+                        .from('tree_rows')
+                        .select('id, tag, lat, lng, review_state, qc_flags'),
+                    q,
+                  )
+                  .not('lat', 'is', null)
+                  .not('lng', 'is', null)
+                  .order('synced_at', ascending: q.oldestFirst)
+                  .order('id')
+                  .range(from, to);
+          rows.addAll(page);
+          if (page.length < to - from + 1) break;
+        }
         return [
           for (final r in rows)
             TreePoint(
