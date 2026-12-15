@@ -835,12 +835,6 @@ abstract class AppLocalizations {
   /// **'{tag}, {status}'**
   String treePinLabel(String tag, String status);
 
-  /// No description provided for @treePlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'Tree {id}'**
-  String treePlaceholder(String id);
-
   /// No description provided for @screenComingSoon.
   ///
   /// In en, this message translates to:
@@ -1128,6 +1122,786 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open my fixes'**
   String get overviewCtaMyFixes;
+
+  /// No description provided for @listSeparator.
+  ///
+  /// In en, this message translates to:
+  /// **' · '**
+  String get listSeparator;
+
+  /// No description provided for @reviewHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'{tag} · {species}'**
+  String reviewHeading(String tag, String species);
+
+  /// No description provided for @reviewCapturedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'captured by {name}'**
+  String reviewCapturedBy(String name);
+
+  /// No description provided for @reviewCapturedByOn.
+  ///
+  /// In en, this message translates to:
+  /// **'captured by {name} on {device}'**
+  String reviewCapturedByOn(String name, String device);
+
+  /// No description provided for @reviewOnDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'on {device}'**
+  String reviewOnDevice(String device);
+
+  /// No description provided for @reviewSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'synced {time}'**
+  String reviewSynced(String time);
+
+  /// No description provided for @reviewQueuePosition.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {total} in queue'**
+  String reviewQueuePosition(int n, int total);
+
+  /// No description provided for @reviewQueueCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} in queue'**
+  String reviewQueueCount(int total);
+
+  /// No description provided for @reviewStale.
+  ///
+  /// In en, this message translates to:
+  /// **'This tree changed. It was reloaded.'**
+  String get reviewStale;
+
+  /// No description provided for @reviewNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tree not found'**
+  String get reviewNotFoundTitle;
+
+  /// No description provided for @reviewNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been removed, or it belongs to a project you can\'t see.'**
+  String get reviewNotFoundBody;
+
+  /// No description provided for @reviewBackToRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to tree records'**
+  String get reviewBackToRecords;
+
+  /// No description provided for @reviewLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this tree.'**
+  String get reviewLoadFailed;
+
+  /// No description provided for @photosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get photosTitle;
+
+  /// No description provided for @photoFullTree.
+  ///
+  /// In en, this message translates to:
+  /// **'Full tree'**
+  String get photoFullTree;
+
+  /// No description provided for @photoTrunk.
+  ///
+  /// In en, this message translates to:
+  /// **'Trunk'**
+  String get photoTrunk;
+
+  /// No description provided for @photoCanopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Canopy'**
+  String get photoCanopy;
+
+  /// No description provided for @photoTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag'**
+  String get photoTag;
+
+  /// No description provided for @photoLeaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf'**
+  String get photoLeaf;
+
+  /// No description provided for @photoBark.
+  ///
+  /// In en, this message translates to:
+  /// **'Bark'**
+  String get photoBark;
+
+  /// No description provided for @photoUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo unavailable'**
+  String get photoUnavailable;
+
+  /// No description provided for @photoNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No photos synced yet.'**
+  String get photoNone;
+
+  /// No description provided for @photoOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {kind} photo'**
+  String photoOpen(String kind);
+
+  /// No description provided for @photoClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get photoClose;
+
+  /// No description provided for @speciesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Species check · Pl@ntNet'**
+  String get speciesTitle;
+
+  /// No description provided for @speciesCollectorChose.
+  ///
+  /// In en, this message translates to:
+  /// **'Collector chose'**
+  String get speciesCollectorChose;
+
+  /// No description provided for @speciesRecheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again with {organs}'**
+  String speciesRecheck(String organs);
+
+  /// No description provided for @organLeaf.
+  ///
+  /// In en, this message translates to:
+  /// **'leaf'**
+  String get organLeaf;
+
+  /// No description provided for @organBark.
+  ///
+  /// In en, this message translates to:
+  /// **'bark'**
+  String get organBark;
+
+  /// No description provided for @organsBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} + {second}'**
+  String organsBoth(String first, String second);
+
+  /// No description provided for @speciesRecheckNeedsPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a leaf or bark photo'**
+  String get speciesRecheckNeedsPhoto;
+
+  /// No description provided for @speciesNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Species check isn\'t set up on the server'**
+  String get speciesNotConfigured;
+
+  /// No description provided for @speciesRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t run the species check. Try again.'**
+  String get speciesRetry;
+
+  /// No description provided for @speciesNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No match'**
+  String get speciesNoMatch;
+
+  /// No description provided for @speciesCheckedHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked again here · {time} · {organs}'**
+  String speciesCheckedHere(String time, String organs);
+
+  /// No description provided for @speciesCheckedPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Run on the collector\'s phone · {time} · {organs}'**
+  String speciesCheckedPhone(String time, String organs);
+
+  /// No description provided for @speciesFromPlantNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen on the phone from a Pl@ntNet match'**
+  String get speciesFromPlantNet;
+
+  /// No description provided for @speciesFromSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen on the phone from the species list'**
+  String get speciesFromSearch;
+
+  /// No description provided for @speciesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No species recorded.'**
+  String get speciesNone;
+
+  /// No description provided for @speciesDifferent.
+  ///
+  /// In en, this message translates to:
+  /// **'Different from the collector: added to the send-back note.'**
+  String get speciesDifferent;
+
+  /// No description provided for @speciesAgrees.
+  ///
+  /// In en, this message translates to:
+  /// **'The check agrees with the collector ({percent}).'**
+  String speciesAgrees(String percent);
+
+  /// No description provided for @speciesDisagrees.
+  ///
+  /// In en, this message translates to:
+  /// **'The top match differs from the collector\'s choice.'**
+  String get speciesDisagrees;
+
+  /// No description provided for @speciesAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Species identification based on the Pl@ntNet recognition API · Malesia flora'**
+  String get speciesAttribution;
+
+  /// No description provided for @percentValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}%'**
+  String percentValue(int n);
+
+  /// No description provided for @speciesNoteLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Species: please check against {sci} ({local}).'**
+  String speciesNoteLine(String sci, String local);
+
+  /// No description provided for @speciesNoteLineNoLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Species: please check against {sci}.'**
+  String speciesNoteLineNoLocal(String sci);
+
+  /// No description provided for @speciesPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick {sci}'**
+  String speciesPick(String sci);
+
+  /// No description provided for @measurementsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurements'**
+  String get measurementsTitle;
+
+  /// No description provided for @measureHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Height'**
+  String get measureHeight;
+
+  /// No description provided for @measureDbh.
+  ///
+  /// In en, this message translates to:
+  /// **'DBH'**
+  String get measureDbh;
+
+  /// No description provided for @measureCanopyNs.
+  ///
+  /// In en, this message translates to:
+  /// **'Canopy N–S'**
+  String get measureCanopyNs;
+
+  /// No description provided for @measureCanopyEw.
+  ///
+  /// In en, this message translates to:
+  /// **'Canopy E–W'**
+  String get measureCanopyEw;
+
+  /// No description provided for @heightByClinometer.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinometer'**
+  String get heightByClinometer;
+
+  /// No description provided for @heightByLaser.
+  ///
+  /// In en, this message translates to:
+  /// **'Laser rangefinder'**
+  String get heightByLaser;
+
+  /// No description provided for @heightByManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Typed in'**
+  String get heightByManual;
+
+  /// No description provided for @measuredOnPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured on photo'**
+  String get measuredOnPhoto;
+
+  /// No description provided for @dbhFromGirth.
+  ///
+  /// In en, this message translates to:
+  /// **'From girth {cm} cm'**
+  String dbhFromGirth(String cm);
+
+  /// No description provided for @qcTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'QC checks from the phone'**
+  String get qcTitle;
+
+  /// No description provided for @qcNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No QC results.'**
+  String get qcNone;
+
+  /// No description provided for @qcPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Required photos'**
+  String get qcPhotos;
+
+  /// No description provided for @qcGps.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS accuracy'**
+  String get qcGps;
+
+  /// No description provided for @qcHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Height'**
+  String get qcHeight;
+
+  /// No description provided for @qcCanopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Canopy'**
+  String get qcCanopy;
+
+  /// No description provided for @qcDbh.
+  ///
+  /// In en, this message translates to:
+  /// **'DBH'**
+  String get qcDbh;
+
+  /// No description provided for @qcProportion.
+  ///
+  /// In en, this message translates to:
+  /// **'DBH vs height'**
+  String get qcProportion;
+
+  /// No description provided for @qcSpecies.
+  ///
+  /// In en, this message translates to:
+  /// **'Species'**
+  String get qcSpecies;
+
+  /// No description provided for @qcCondition.
+  ///
+  /// In en, this message translates to:
+  /// **'Condition'**
+  String get qcCondition;
+
+  /// No description provided for @qcPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Passed'**
+  String get qcPassed;
+
+  /// No description provided for @qcMissingPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: {kinds}'**
+  String qcMissingPhotos(String kinds);
+
+  /// No description provided for @qcDetailMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get qcDetailMissing;
+
+  /// No description provided for @qcDetailOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Outside the expected range'**
+  String get qcDetailOutOfRange;
+
+  /// No description provided for @qcDetailTyped.
+  ///
+  /// In en, this message translates to:
+  /// **'Typed in, not from GPS'**
+  String get qcDetailTyped;
+
+  /// No description provided for @qcDetailTooCoarse.
+  ///
+  /// In en, this message translates to:
+  /// **'Not accurate enough'**
+  String get qcDetailTooCoarse;
+
+  /// No description provided for @qcDetailConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed by the collector'**
+  String get qcDetailConfirmed;
+
+  /// No description provided for @qcDetailUnconfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not confirmed by the collector'**
+  String get qcDetailUnconfirmed;
+
+  /// No description provided for @conditionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Condition & location'**
+  String get conditionTitle;
+
+  /// No description provided for @conditionHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health: {value}'**
+  String conditionHealth(String value);
+
+  /// No description provided for @conditionRisk.
+  ///
+  /// In en, this message translates to:
+  /// **'Risk: {value}'**
+  String conditionRisk(String value);
+
+  /// No description provided for @healthGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get healthGood;
+
+  /// No description provided for @healthFair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get healthFair;
+
+  /// No description provided for @healthPoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get healthPoor;
+
+  /// No description provided for @riskLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get riskLow;
+
+  /// No description provided for @riskModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get riskModerate;
+
+  /// No description provided for @riskHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get riskHigh;
+
+  /// No description provided for @defectLean.
+  ///
+  /// In en, this message translates to:
+  /// **'Lean'**
+  String get defectLean;
+
+  /// No description provided for @defectCavity.
+  ///
+  /// In en, this message translates to:
+  /// **'Cavity'**
+  String get defectCavity;
+
+  /// No description provided for @defectDeadBranches.
+  ///
+  /// In en, this message translates to:
+  /// **'Dead branches'**
+  String get defectDeadBranches;
+
+  /// No description provided for @defectCracks.
+  ///
+  /// In en, this message translates to:
+  /// **'Cracks'**
+  String get defectCracks;
+
+  /// No description provided for @defectRootDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Root damage'**
+  String get defectRootDamage;
+
+  /// No description provided for @defectFungi.
+  ///
+  /// In en, this message translates to:
+  /// **'Fungi'**
+  String get defectFungi;
+
+  /// No description provided for @defectPests.
+  ///
+  /// In en, this message translates to:
+  /// **'Pests'**
+  String get defectPests;
+
+  /// No description provided for @defectTouchesWires.
+  ///
+  /// In en, this message translates to:
+  /// **'Touches wires'**
+  String get defectTouchesWires;
+
+  /// No description provided for @conditionLean.
+  ///
+  /// In en, this message translates to:
+  /// **'Lean {deg}° to {toward}'**
+  String conditionLean(String deg, String toward);
+
+  /// No description provided for @conditionLeanNoDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Lean {deg}°'**
+  String conditionLeanNoDirection(String deg);
+
+  /// No description provided for @locationWithAccuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'{lat}, {lng} · ±{accuracy} m'**
+  String locationWithAccuracy(String lat, String lng, String accuracy);
+
+  /// No description provided for @locationOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'{lat}, {lng}'**
+  String locationOnly(String lat, String lng);
+
+  /// No description provided for @locationNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No location recorded'**
+  String get locationNone;
+
+  /// No description provided for @decisionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your decision'**
+  String get decisionTitle;
+
+  /// No description provided for @decisionApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get decisionApprove;
+
+  /// No description provided for @decisionSendBackTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Send back to {name}'**
+  String decisionSendBackTo(String name);
+
+  /// No description provided for @decisionSendBackCollector.
+  ///
+  /// In en, this message translates to:
+  /// **'Send back to the collector'**
+  String get decisionSendBackCollector;
+
+  /// No description provided for @decisionNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What should the collector fix?'**
+  String get decisionNoteLabel;
+
+  /// No description provided for @decisionNoteRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Write what the collector should fix.'**
+  String get decisionNoteRequired;
+
+  /// No description provided for @decisionNoteHelpNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'It appears on {name}\'s phone as a task at next sync. The field data is never changed here.'**
+  String decisionNoteHelpNamed(String name);
+
+  /// No description provided for @decisionNoteHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'It appears on the collector\'s phone as a task at next sync. The field data is never changed here.'**
+  String get decisionNoteHelp;
+
+  /// No description provided for @decisionConfirmApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve tree'**
+  String get decisionConfirmApprove;
+
+  /// No description provided for @decisionConfirmSendBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Send back'**
+  String get decisionConfirmSendBack;
+
+  /// No description provided for @decisionDoneApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved · it now counts in reports and exports.'**
+  String get decisionDoneApproved;
+
+  /// No description provided for @decisionDoneSentBackTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent back to {name} · it appears on their phone at next sync.'**
+  String decisionDoneSentBackTo(String name);
+
+  /// No description provided for @decisionDoneSentBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent back · it appears on the collector\'s phone at next sync.'**
+  String get decisionDoneSentBack;
+
+  /// No description provided for @decisionNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next in queue'**
+  String get decisionNext;
+
+  /// No description provided for @decisionQueueEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing else is waiting for review.'**
+  String get decisionQueueEmpty;
+
+  /// No description provided for @decisionForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t review trees in this project.'**
+  String get decisionForbidden;
+
+  /// No description provided for @decisionNeedsAal2.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again with 2-step to review.'**
+  String get decisionNeedsAal2;
+
+  /// No description provided for @latestNoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Note from your Admin'**
+  String get latestNoteTitle;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record history'**
+  String get historyTitle;
+
+  /// No description provided for @historyCaptured.
+  ///
+  /// In en, this message translates to:
+  /// **'Captured by {name} · {time}'**
+  String historyCaptured(String name, String time);
+
+  /// No description provided for @historyApp.
+  ///
+  /// In en, this message translates to:
+  /// **'App v{version}'**
+  String historyApp(String version);
+
+  /// No description provided for @historySynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced with {n, plural, =0{no photos} =1{1 photo} other{{n} photos}} · {time}'**
+  String historySynced(int n, String time);
+
+  /// No description provided for @historyQcFlag.
+  ///
+  /// In en, this message translates to:
+  /// **'QC flag · {check}'**
+  String historyQcFlag(String check);
+
+  /// No description provided for @historyApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved by {name} · {time}'**
+  String historyApproved(String name, String time);
+
+  /// No description provided for @historySentBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent back by {name} · {time}'**
+  String historySentBack(String name, String time);
+
+  /// No description provided for @historyResubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed on the phone and synced again · {time}'**
+  String historyResubmitted(String time);
+
+  /// No description provided for @historyNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked new · {time}'**
+  String historyNew(String time);
+
+  /// No description provided for @historyReviewerUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'an Admin'**
+  String get historyReviewerUnknown;
+
+  /// No description provided for @historyCollectorUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'the collector'**
+  String get historyCollectorUnknown;
+
+  /// No description provided for @historySpeciesHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Species checked again by {name} · {organs} · {time}'**
+  String historySpeciesHere(String name, String organs, String time);
+
+  /// No description provided for @historySpeciesPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Species checked on the phone · {organs} · {time}'**
+  String historySpeciesPhone(String organs, String time);
+
+  /// No description provided for @historySpeciesTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Top match: {sci} ({percent})'**
+  String historySpeciesTop(String sci, String percent);
+
+  /// No description provided for @historyWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for Admin review'**
+  String get historyWaiting;
 }
 
 class _AppLocalizationsDelegate

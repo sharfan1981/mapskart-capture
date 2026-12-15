@@ -8,7 +8,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// A failed call to the server. Codes: `offline`, `unauthorized`,
 /// `forbidden`, `not_found`, `needs_aal2`, `stale_tree_version`, `invalid`,
-/// `same_password`, `weak_password`, `server`.
+/// `same_password`, `weak_password`, `server`; from the species re-check
+/// also `not_configured` and `bad_key`.
 class ApiFailure extends Failure {
   const ApiFailure(super.code, {super.cause});
 

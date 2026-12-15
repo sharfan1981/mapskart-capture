@@ -244,14 +244,6 @@
       }
     }
   },
-  "treePlaceholder": "Tree {id}",
-  "@treePlaceholder": {
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
   "screenComingSoon": "This screen arrives in a later update.",
   "overviewTitleUser": "My work · {project}",
   "@overviewTitleUser": {
@@ -420,5 +412,465 @@
       }
     }
   },
-  "overviewCtaMyFixes": "Open my fixes"
+  "overviewCtaMyFixes": "Open my fixes",
+  "listSeparator": " · ",
+  "reviewHeading": "{tag} · {species}",
+  "@reviewHeading": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "species": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewCapturedBy": "captured by {name}",
+  "@reviewCapturedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewCapturedByOn": "captured by {name} on {device}",
+  "@reviewCapturedByOn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewOnDevice": "on {device}",
+  "@reviewOnDevice": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewSynced": "synced {time}",
+  "@reviewSynced": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewQueuePosition": "{n} of {total} in queue",
+  "@reviewQueuePosition": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewQueueCount": "{total} in queue",
+  "@reviewQueueCount": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewStale": "This tree changed. It was reloaded.",
+  "reviewNotFoundTitle": "Tree not found",
+  "reviewNotFoundBody": "It may have been removed, or it belongs to a project you can't see.",
+  "reviewBackToRecords": "Back to tree records",
+  "reviewLoadFailed": "Couldn't load this tree.",
+  "photosTitle": "Photos",
+  "photoFullTree": "Full tree",
+  "photoTrunk": "Trunk",
+  "photoCanopy": "Canopy",
+  "photoTag": "Tag",
+  "photoLeaf": "Leaf",
+  "photoBark": "Bark",
+  "photoUnavailable": "Photo unavailable",
+  "photoNone": "No photos synced yet.",
+  "photoOpen": "Open {kind} photo",
+  "@photoOpen": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "photoClose": "Close",
+  "speciesTitle": "Species check · Pl@ntNet",
+  "speciesCollectorChose": "Collector chose",
+  "speciesRecheck": "Check again with {organs}",
+  "@speciesRecheck": {
+    "placeholders": {
+      "organs": {
+        "type": "String"
+      }
+    }
+  },
+  "organLeaf": "leaf",
+  "organBark": "bark",
+  "organsBoth": "{first} + {second}",
+  "@organsBoth": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "speciesRecheckNeedsPhoto": "Needs a leaf or bark photo",
+  "speciesNotConfigured": "Species check isn't set up on the server",
+  "speciesRetry": "Couldn't run the species check. Try again.",
+  "speciesNoMatch": "No match",
+  "speciesCheckedHere": "Checked again here · {time} · {organs}",
+  "@speciesCheckedHere": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "organs": {
+        "type": "String"
+      }
+    }
+  },
+  "speciesCheckedPhone": "Run on the collector's phone · {time} · {organs}",
+  "@speciesCheckedPhone": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "organs": {
+        "type": "String"
+      }
+    }
+  },
+  "speciesFromPlantNet": "Chosen on the phone from a Pl@ntNet match",
+  "speciesFromSearch": "Chosen on the phone from the species list",
+  "speciesNone": "No species recorded.",
+  "speciesDifferent": "Different from the collector: added to the send-back note.",
+  "speciesAgrees": "The check agrees with the collector ({percent}).",
+  "@speciesAgrees": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "speciesDisagrees": "The top match differs from the collector's choice.",
+  "speciesAttribution": "Species identification based on the Pl@ntNet recognition API · Malesia flora",
+  "percentValue": "{n}%",
+  "@percentValue": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "speciesNoteLine": "Species: please check against {sci} ({local}).",
+  "@speciesNoteLine": {
+    "placeholders": {
+      "sci": {
+        "type": "String"
+      },
+      "local": {
+        "type": "String"
+      }
+    }
+  },
+  "speciesNoteLineNoLocal": "Species: please check against {sci}.",
+  "@speciesNoteLineNoLocal": {
+    "placeholders": {
+      "sci": {
+        "type": "String"
+      }
+    }
+  },
+  "speciesPick": "Pick {sci}",
+  "@speciesPick": {
+    "placeholders": {
+      "sci": {
+        "type": "String"
+      }
+    }
+  },
+  "measurementsTitle": "Measurements",
+  "measureHeight": "Height",
+  "measureDbh": "DBH",
+  "measureCanopyNs": "Canopy N–S",
+  "measureCanopyEw": "Canopy E–W",
+  "heightByClinometer": "Clinometer",
+  "heightByLaser": "Laser rangefinder",
+  "heightByManual": "Typed in",
+  "measuredOnPhoto": "Measured on photo",
+  "dbhFromGirth": "From girth {cm} cm",
+  "@dbhFromGirth": {
+    "placeholders": {
+      "cm": {
+        "type": "String"
+      }
+    }
+  },
+  "qcTitle": "QC checks from the phone",
+  "qcNone": "No QC results.",
+  "qcPhotos": "Required photos",
+  "qcGps": "GPS accuracy",
+  "qcHeight": "Height",
+  "qcCanopy": "Canopy",
+  "qcDbh": "DBH",
+  "qcProportion": "DBH vs height",
+  "qcSpecies": "Species",
+  "qcCondition": "Condition",
+  "qcPassed": "Passed",
+  "qcMissingPhotos": "Missing: {kinds}",
+  "@qcMissingPhotos": {
+    "placeholders": {
+      "kinds": {
+        "type": "String"
+      }
+    }
+  },
+  "qcDetailMissing": "Missing",
+  "qcDetailOutOfRange": "Outside the expected range",
+  "qcDetailTyped": "Typed in, not from GPS",
+  "qcDetailTooCoarse": "Not accurate enough",
+  "qcDetailConfirmed": "Confirmed by the collector",
+  "qcDetailUnconfirmed": "Not confirmed by the collector",
+  "conditionTitle": "Condition & location",
+  "conditionHealth": "Health: {value}",
+  "@conditionHealth": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "conditionRisk": "Risk: {value}",
+  "@conditionRisk": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "healthGood": "Good",
+  "healthFair": "Fair",
+  "healthPoor": "Poor",
+  "riskLow": "Low",
+  "riskModerate": "Moderate",
+  "riskHigh": "High",
+  "defectLean": "Lean",
+  "defectCavity": "Cavity",
+  "defectDeadBranches": "Dead branches",
+  "defectCracks": "Cracks",
+  "defectRootDamage": "Root damage",
+  "defectFungi": "Fungi",
+  "defectPests": "Pests",
+  "defectTouchesWires": "Touches wires",
+  "conditionLean": "Lean {deg}° to {toward}",
+  "@conditionLean": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      },
+      "toward": {
+        "type": "String"
+      }
+    }
+  },
+  "conditionLeanNoDirection": "Lean {deg}°",
+  "@conditionLeanNoDirection": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      }
+    }
+  },
+  "locationWithAccuracy": "{lat}, {lng} · ±{accuracy} m",
+  "@locationWithAccuracy": {
+    "placeholders": {
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      },
+      "accuracy": {
+        "type": "String"
+      }
+    }
+  },
+  "locationOnly": "{lat}, {lng}",
+  "@locationOnly": {
+    "placeholders": {
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      }
+    }
+  },
+  "locationNone": "No location recorded",
+  "decisionTitle": "Your decision",
+  "decisionApprove": "Approve",
+  "decisionSendBackTo": "Send back to {name}",
+  "@decisionSendBackTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "decisionSendBackCollector": "Send back to the collector",
+  "decisionNoteLabel": "What should the collector fix?",
+  "decisionNoteRequired": "Write what the collector should fix.",
+  "decisionNoteHelpNamed": "It appears on {name}'s phone as a task at next sync. The field data is never changed here.",
+  "@decisionNoteHelpNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "decisionNoteHelp": "It appears on the collector's phone as a task at next sync. The field data is never changed here.",
+  "decisionConfirmApprove": "Approve tree",
+  "decisionConfirmSendBack": "Send back",
+  "decisionDoneApproved": "Approved · it now counts in reports and exports.",
+  "decisionDoneSentBackTo": "Sent back to {name} · it appears on their phone at next sync.",
+  "@decisionDoneSentBackTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "decisionDoneSentBack": "Sent back · it appears on the collector's phone at next sync.",
+  "decisionNext": "Next in queue",
+  "decisionQueueEmpty": "Nothing else is waiting for review.",
+  "decisionForbidden": "You can't review trees in this project.",
+  "decisionNeedsAal2": "Sign in again with 2-step to review.",
+  "latestNoteTitle": "Note from your Admin",
+  "historyTitle": "Record history",
+  "historyCaptured": "Captured by {name} · {time}",
+  "@historyCaptured": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "historyApp": "App v{version}",
+  "@historyApp": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "historySynced": "Synced with {n, plural, =0{no photos} =1{1 photo} other{{n} photos}} · {time}",
+  "@historySynced": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "historyQcFlag": "QC flag · {check}",
+  "@historyQcFlag": {
+    "placeholders": {
+      "check": {
+        "type": "String"
+      }
+    }
+  },
+  "historyApproved": "Approved by {name} · {time}",
+  "@historyApproved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "historySentBack": "Sent back by {name} · {time}",
+  "@historySentBack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "historyResubmitted": "Fixed on the phone and synced again · {time}",
+  "@historyResubmitted": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "historyNew": "Marked new · {time}",
+  "@historyNew": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "historyReviewerUnknown": "an Admin",
+  "historyCollectorUnknown": "the collector",
+  "historySpeciesHere": "Species checked again by {name} · {organs} · {time}",
+  "@historySpeciesHere": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "organs": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "historySpeciesPhone": "Species checked on the phone · {organs} · {time}",
+  "@historySpeciesPhone": {
+    "placeholders": {
+      "organs": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "historySpeciesTop": "Top match: {sci} ({percent})",
+  "@historySpeciesTop": {
+    "placeholders": {
+      "sci": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "historyWaiting": "Waiting for Admin review"
 }

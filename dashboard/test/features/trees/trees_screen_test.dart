@@ -148,7 +148,7 @@ void main() {
     await tester.tap(find.byKey(const Key('openTree')));
     await tester.pumpAndSettle();
     expect(currentUri(tester).path, '/trees/tree-4');
-    expect(find.byKey(const Key('treePlaceholder')), findsOneWidget);
+    expect(find.byKey(const Key('reviewScreen')), findsOneWidget);
   });
 
   testWidgets('pin_tap_selects_tree', (tester) async {

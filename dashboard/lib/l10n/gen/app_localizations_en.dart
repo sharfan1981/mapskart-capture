@@ -452,11 +452,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String treePlaceholder(String id) {
-    return 'Tree $id';
-  }
-
-  @override
   String get screenComingSoon => 'This screen arrives in a later update.';
 
   @override
@@ -703,4 +698,487 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get overviewCtaMyFixes => 'Open my fixes';
+
+  @override
+  String get listSeparator => ' · ';
+
+  @override
+  String reviewHeading(String tag, String species) {
+    return '$tag · $species';
+  }
+
+  @override
+  String reviewCapturedBy(String name) {
+    return 'captured by $name';
+  }
+
+  @override
+  String reviewCapturedByOn(String name, String device) {
+    return 'captured by $name on $device';
+  }
+
+  @override
+  String reviewOnDevice(String device) {
+    return 'on $device';
+  }
+
+  @override
+  String reviewSynced(String time) {
+    return 'synced $time';
+  }
+
+  @override
+  String reviewQueuePosition(int n, int total) {
+    return '$n of $total in queue';
+  }
+
+  @override
+  String reviewQueueCount(int total) {
+    return '$total in queue';
+  }
+
+  @override
+  String get reviewStale => 'This tree changed. It was reloaded.';
+
+  @override
+  String get reviewNotFoundTitle => 'Tree not found';
+
+  @override
+  String get reviewNotFoundBody =>
+      'It may have been removed, or it belongs to a project you can\'t see.';
+
+  @override
+  String get reviewBackToRecords => 'Back to tree records';
+
+  @override
+  String get reviewLoadFailed => 'Couldn\'t load this tree.';
+
+  @override
+  String get photosTitle => 'Photos';
+
+  @override
+  String get photoFullTree => 'Full tree';
+
+  @override
+  String get photoTrunk => 'Trunk';
+
+  @override
+  String get photoCanopy => 'Canopy';
+
+  @override
+  String get photoTag => 'Tag';
+
+  @override
+  String get photoLeaf => 'Leaf';
+
+  @override
+  String get photoBark => 'Bark';
+
+  @override
+  String get photoUnavailable => 'Photo unavailable';
+
+  @override
+  String get photoNone => 'No photos synced yet.';
+
+  @override
+  String photoOpen(String kind) {
+    return 'Open $kind photo';
+  }
+
+  @override
+  String get photoClose => 'Close';
+
+  @override
+  String get speciesTitle => 'Species check · Pl@ntNet';
+
+  @override
+  String get speciesCollectorChose => 'Collector chose';
+
+  @override
+  String speciesRecheck(String organs) {
+    return 'Check again with $organs';
+  }
+
+  @override
+  String get organLeaf => 'leaf';
+
+  @override
+  String get organBark => 'bark';
+
+  @override
+  String organsBoth(String first, String second) {
+    return '$first + $second';
+  }
+
+  @override
+  String get speciesRecheckNeedsPhoto => 'Needs a leaf or bark photo';
+
+  @override
+  String get speciesNotConfigured =>
+      'Species check isn\'t set up on the server';
+
+  @override
+  String get speciesRetry => 'Couldn\'t run the species check. Try again.';
+
+  @override
+  String get speciesNoMatch => 'No match';
+
+  @override
+  String speciesCheckedHere(String time, String organs) {
+    return 'Checked again here · $time · $organs';
+  }
+
+  @override
+  String speciesCheckedPhone(String time, String organs) {
+    return 'Run on the collector\'s phone · $time · $organs';
+  }
+
+  @override
+  String get speciesFromPlantNet => 'Chosen on the phone from a Pl@ntNet match';
+
+  @override
+  String get speciesFromSearch => 'Chosen on the phone from the species list';
+
+  @override
+  String get speciesNone => 'No species recorded.';
+
+  @override
+  String get speciesDifferent =>
+      'Different from the collector: added to the send-back note.';
+
+  @override
+  String speciesAgrees(String percent) {
+    return 'The check agrees with the collector ($percent).';
+  }
+
+  @override
+  String get speciesDisagrees =>
+      'The top match differs from the collector\'s choice.';
+
+  @override
+  String get speciesAttribution =>
+      'Species identification based on the Pl@ntNet recognition API · Malesia flora';
+
+  @override
+  String percentValue(int n) {
+    return '$n%';
+  }
+
+  @override
+  String speciesNoteLine(String sci, String local) {
+    return 'Species: please check against $sci ($local).';
+  }
+
+  @override
+  String speciesNoteLineNoLocal(String sci) {
+    return 'Species: please check against $sci.';
+  }
+
+  @override
+  String speciesPick(String sci) {
+    return 'Pick $sci';
+  }
+
+  @override
+  String get measurementsTitle => 'Measurements';
+
+  @override
+  String get measureHeight => 'Height';
+
+  @override
+  String get measureDbh => 'DBH';
+
+  @override
+  String get measureCanopyNs => 'Canopy N–S';
+
+  @override
+  String get measureCanopyEw => 'Canopy E–W';
+
+  @override
+  String get heightByClinometer => 'Clinometer';
+
+  @override
+  String get heightByLaser => 'Laser rangefinder';
+
+  @override
+  String get heightByManual => 'Typed in';
+
+  @override
+  String get measuredOnPhoto => 'Measured on photo';
+
+  @override
+  String dbhFromGirth(String cm) {
+    return 'From girth $cm cm';
+  }
+
+  @override
+  String get qcTitle => 'QC checks from the phone';
+
+  @override
+  String get qcNone => 'No QC results.';
+
+  @override
+  String get qcPhotos => 'Required photos';
+
+  @override
+  String get qcGps => 'GPS accuracy';
+
+  @override
+  String get qcHeight => 'Height';
+
+  @override
+  String get qcCanopy => 'Canopy';
+
+  @override
+  String get qcDbh => 'DBH';
+
+  @override
+  String get qcProportion => 'DBH vs height';
+
+  @override
+  String get qcSpecies => 'Species';
+
+  @override
+  String get qcCondition => 'Condition';
+
+  @override
+  String get qcPassed => 'Passed';
+
+  @override
+  String qcMissingPhotos(String kinds) {
+    return 'Missing: $kinds';
+  }
+
+  @override
+  String get qcDetailMissing => 'Missing';
+
+  @override
+  String get qcDetailOutOfRange => 'Outside the expected range';
+
+  @override
+  String get qcDetailTyped => 'Typed in, not from GPS';
+
+  @override
+  String get qcDetailTooCoarse => 'Not accurate enough';
+
+  @override
+  String get qcDetailConfirmed => 'Confirmed by the collector';
+
+  @override
+  String get qcDetailUnconfirmed => 'Not confirmed by the collector';
+
+  @override
+  String get conditionTitle => 'Condition & location';
+
+  @override
+  String conditionHealth(String value) {
+    return 'Health: $value';
+  }
+
+  @override
+  String conditionRisk(String value) {
+    return 'Risk: $value';
+  }
+
+  @override
+  String get healthGood => 'Good';
+
+  @override
+  String get healthFair => 'Fair';
+
+  @override
+  String get healthPoor => 'Poor';
+
+  @override
+  String get riskLow => 'Low';
+
+  @override
+  String get riskModerate => 'Moderate';
+
+  @override
+  String get riskHigh => 'High';
+
+  @override
+  String get defectLean => 'Lean';
+
+  @override
+  String get defectCavity => 'Cavity';
+
+  @override
+  String get defectDeadBranches => 'Dead branches';
+
+  @override
+  String get defectCracks => 'Cracks';
+
+  @override
+  String get defectRootDamage => 'Root damage';
+
+  @override
+  String get defectFungi => 'Fungi';
+
+  @override
+  String get defectPests => 'Pests';
+
+  @override
+  String get defectTouchesWires => 'Touches wires';
+
+  @override
+  String conditionLean(String deg, String toward) {
+    return 'Lean $deg° to $toward';
+  }
+
+  @override
+  String conditionLeanNoDirection(String deg) {
+    return 'Lean $deg°';
+  }
+
+  @override
+  String locationWithAccuracy(String lat, String lng, String accuracy) {
+    return '$lat, $lng · ±$accuracy m';
+  }
+
+  @override
+  String locationOnly(String lat, String lng) {
+    return '$lat, $lng';
+  }
+
+  @override
+  String get locationNone => 'No location recorded';
+
+  @override
+  String get decisionTitle => 'Your decision';
+
+  @override
+  String get decisionApprove => 'Approve';
+
+  @override
+  String decisionSendBackTo(String name) {
+    return 'Send back to $name';
+  }
+
+  @override
+  String get decisionSendBackCollector => 'Send back to the collector';
+
+  @override
+  String get decisionNoteLabel => 'What should the collector fix?';
+
+  @override
+  String get decisionNoteRequired => 'Write what the collector should fix.';
+
+  @override
+  String decisionNoteHelpNamed(String name) {
+    return 'It appears on $name\'s phone as a task at next sync. The field data is never changed here.';
+  }
+
+  @override
+  String get decisionNoteHelp =>
+      'It appears on the collector\'s phone as a task at next sync. The field data is never changed here.';
+
+  @override
+  String get decisionConfirmApprove => 'Approve tree';
+
+  @override
+  String get decisionConfirmSendBack => 'Send back';
+
+  @override
+  String get decisionDoneApproved =>
+      'Approved · it now counts in reports and exports.';
+
+  @override
+  String decisionDoneSentBackTo(String name) {
+    return 'Sent back to $name · it appears on their phone at next sync.';
+  }
+
+  @override
+  String get decisionDoneSentBack =>
+      'Sent back · it appears on the collector\'s phone at next sync.';
+
+  @override
+  String get decisionNext => 'Next in queue';
+
+  @override
+  String get decisionQueueEmpty => 'Nothing else is waiting for review.';
+
+  @override
+  String get decisionForbidden => 'You can\'t review trees in this project.';
+
+  @override
+  String get decisionNeedsAal2 => 'Sign in again with 2-step to review.';
+
+  @override
+  String get latestNoteTitle => 'Note from your Admin';
+
+  @override
+  String get historyTitle => 'Record history';
+
+  @override
+  String historyCaptured(String name, String time) {
+    return 'Captured by $name · $time';
+  }
+
+  @override
+  String historyApp(String version) {
+    return 'App v$version';
+  }
+
+  @override
+  String historySynced(int n, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n photos',
+      one: '1 photo',
+      zero: 'no photos',
+    );
+    return 'Synced with $_temp0 · $time';
+  }
+
+  @override
+  String historyQcFlag(String check) {
+    return 'QC flag · $check';
+  }
+
+  @override
+  String historyApproved(String name, String time) {
+    return 'Approved by $name · $time';
+  }
+
+  @override
+  String historySentBack(String name, String time) {
+    return 'Sent back by $name · $time';
+  }
+
+  @override
+  String historyResubmitted(String time) {
+    return 'Fixed on the phone and synced again · $time';
+  }
+
+  @override
+  String historyNew(String time) {
+    return 'Marked new · $time';
+  }
+
+  @override
+  String get historyReviewerUnknown => 'an Admin';
+
+  @override
+  String get historyCollectorUnknown => 'the collector';
+
+  @override
+  String historySpeciesHere(String name, String organs, String time) {
+    return 'Species checked again by $name · $organs · $time';
+  }
+
+  @override
+  String historySpeciesPhone(String organs, String time) {
+    return 'Species checked on the phone · $organs · $time';
+  }
+
+  @override
+  String historySpeciesTop(String sci, String percent) {
+    return 'Top match: $sci ($percent)';
+  }
+
+  @override
+  String get historyWaiting => 'Waiting for Admin review';
 }

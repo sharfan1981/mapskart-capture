@@ -11,6 +11,7 @@ import 'package:mapskart_dashboard/features/auth/reset_request_screen.dart';
 import 'package:mapskart_dashboard/features/auth/set_password_screen.dart';
 import 'package:mapskart_dashboard/features/auth/sign_in_screen.dart';
 import 'package:mapskart_dashboard/features/overview/overview_screen.dart';
+import 'package:mapskart_dashboard/features/review/review_screen.dart';
 import 'package:mapskart_dashboard/features/shell/app_shell.dart';
 import 'package:mapskart_dashboard/features/trees/trees_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -57,18 +58,58 @@ const Set<String> _gateRoutes = {
   Routes.loadFailed,
 };
 
-/// Where [location] should redirect for [stage], or null to stay.
-String? redirectFor(AuthStage? stage, String location) {
-  if (_openRoutes.contains(location)) return null;
-  if (stage == null) {
-    return location == Routes.starting ? null : Routes.starting;
+/// The query parameter that carries the page a person asked for through
+/// the sign-in gates.
+const fromParam = 'from';
+
+/// [gate], remembering [from] (null or home: nothing to remember).
+String _gateWith(String gate, String? from) =>
+    from == null || from == Routes.home
+    ? gate
+    : Uri(path: gate, queryParameters: {fromParam: from}).toString();
+
+/// [from] when it is a page of this app a Ready person may land on, else
+/// null. Only same-app paths: no scheme, no host, no `//` or `\`, and not
+/// a gate or open route (so no loops and no open redirect).
+String? safeFrom(String? from) {
+  if (from == null || !from.startsWith('/') || from.startsWith('//')) {
+    return null;
   }
-  final gate = _gateFor(stage);
-  if (stage is Ready) {
-    return _gateRoutes.contains(location) ? gate : null;
+  if (from.contains(r'\')) return null;
+  final Uri uri;
+  try {
+    uri = Uri.parse(from);
+  } on FormatException {
+    return null;
   }
-  return location == gate ? null : gate;
+  if (uri.hasScheme || uri.hasAuthority) return null;
+  if (_gateRoutes.contains(uri.path) || _openRoutes.contains(uri.path)) {
+    return null;
+  }
+  return uri.toString();
 }
+
+/// Where [uri] should redirect for [stage], or null to stay.
+///
+/// A page asked for before the dashboard is Ready (a deep link, a reload)
+/// rides along through `/starting` and every gate as `?from=`, and the
+/// person lands on it once Ready.
+String? redirectFor(AuthStage? stage, Uri uri) {
+  final path = uri.path;
+  if (_openRoutes.contains(path)) return null;
+  final atGate = _gateRoutes.contains(path);
+  final from = atGate ? safeFrom(uri.queryParameters[fromParam]) : '$uri';
+  if (stage == null) {
+    return path == Routes.starting ? null : _gateWith(Routes.starting, from);
+  }
+  if (stage is Ready) return atGate ? (from ?? Routes.home) : null;
+  final gate = _gateFor(stage);
+  return path == gate ? null : _gateWith(gate, from);
+}
+
+/// Where the router starts. On the web the browser's URL wins; tests
+/// override this to cold-load a deep link.
+final initialLocationProvider = Provider<String>((ref) => Routes.home);
 
 GoRoute _route(String path, Widget Function(BuildContext) build) => GoRoute(
   path: path,
@@ -84,10 +125,10 @@ final routerProvider = Provider<GoRouter>((ref) {
     ..listen(authControllerProvider, (_, _) => refresh.value++)
     ..onDispose(refresh.dispose);
   final router = GoRouter(
-    initialLocation: Routes.home,
+    initialLocation: ref.read(initialLocationProvider),
     refreshListenable: refresh,
     redirect: (context, state) =>
-        redirectFor(ref.read(authControllerProvider).value, state.uri.path),
+        redirectFor(ref.read(authControllerProvider).value, state.uri),
     routes: [
       ShellRoute(
         pageBuilder: (context, state, child) =>
@@ -95,17 +136,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         routes: [
           _route(Routes.home, (_) => const OverviewScreen()),
           _route(Routes.trees, (_) => const TreesScreen()),
-          // Tree review: Task 8.
           GoRoute(
             path: '${Routes.trees}/:id',
             pageBuilder: (context, state) => NoTransitionPage(
               key: state.pageKey,
-              child: Center(
-                key: const Key('treePlaceholder'),
-                child: Text(
-                  context.l10n.treePlaceholder(state.pathParameters['id']!),
-                ),
-              ),
+              child: ReviewScreen(treeId: state.pathParameters['id']!),
             ),
           ),
           // Users & access: Task 9.
