@@ -249,7 +249,7 @@ void main() {
         await seedFixture(tx);
         await _insertReview(tx, treeUserA, adminA);
         return await _count(tx, 'select count(*) from public.reviews');
-      });
+      }, aal: 'aal2');
       expect(count, 1);
     });
 
@@ -258,7 +258,7 @@ void main() {
         asUser(adminA, (tx) async {
           await seedFixture(tx);
           await _insertReview(tx, treeUserB, adminA);
-        }),
+        }, aal: 'aal2'),
         _deniedRls,
       );
     });
@@ -268,7 +268,7 @@ void main() {
         asUser(adminA, (tx) async {
           await seedFixture(tx);
           await _insertReview(tx, treeUserA, superId);
-        }),
+        }, aal: 'aal2'),
         _deniedRls,
       );
     });
@@ -287,7 +287,7 @@ void main() {
                 from public.trees t where t.id = @t:uuid'''),
             parameters: {'t': treeUserA, 'r': adminA},
           );
-        }),
+        }, aal: 'aal2'),
         throwsA(
           isA<ServerException>()
               .having((e) => e.code, 'code', '42501')
@@ -304,7 +304,7 @@ void main() {
               values (@t:uuid, 'approved', @r:uuid)'''),
             parameters: {'t': treeUserA, 'r': adminA},
           );
-        }),
+        }, aal: 'aal2'),
         _deniedRls,
       );
     });
@@ -322,7 +322,7 @@ void main() {
           parameters: {'t': treeUserA},
         );
         return rows.single.first;
-      });
+      }, aal: 'aal2');
       expect(later, isTrue);
     });
 
@@ -332,7 +332,7 @@ void main() {
           asUser(who, (tx) async {
             await seedFixture(tx);
             await _insertReview(tx, treeUserA, who, state: 'resubmitted');
-          }),
+          }, aal: 'aal2'),
           _deniedRls,
           reason: who,
         );
@@ -366,7 +366,7 @@ void main() {
           'where project_id = @p:uuid',
           {'p': projectA},
         );
-      });
+      }, aal: 'aal2');
       expect(count, 3);
 
       await expectLater(
@@ -379,7 +379,7 @@ void main() {
             role: 'admin',
             code: 'NC',
           );
-        }),
+        }, aal: 'aal2'),
         _deniedRls,
       );
     });
@@ -443,7 +443,7 @@ void main() {
             role: 'user',
             code: 'UC',
           );
-        }),
+        }, aal: 'aal2'),
         _deniedRls,
       );
     });
@@ -459,7 +459,7 @@ void main() {
                       '2999-01-01T00:00:00Z'::timestamptz)'''),
             parameters: {'t': treeUserA, 'r': adminA},
           );
-        }),
+        }, aal: 'aal2'),
         _deniedRls,
       );
     });
@@ -475,7 +475,7 @@ void main() {
             role: 'user',
             code: 'AR',
           );
-        }),
+        }, aal: 'aal2'),
         _deniedRls,
       );
     });

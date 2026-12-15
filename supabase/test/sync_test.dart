@@ -124,13 +124,19 @@ Future<Map<String, Object?>> pushAs(
   return await _push(tx, project, items);
 });
 
-/// Makes the JWT in [tx] name [userId]; the role stays `authenticated`.
-Future<void> _switchUser(TxSession tx, String userId) => tx.execute(
-  Sql.named("select set_config('request.jwt.claims', @claims, true)"),
-  parameters: {
-    'claims': jsonEncode({'sub': userId, 'role': 'authenticated'}),
-  },
-);
+/// Makes the JWT in [tx] name [userId] at assurance level [aal]; the role
+/// stays `authenticated`. Admin writes (reviews) need `aal2`.
+Future<void> _switchUser(TxSession tx, String userId, {String aal = 'aal1'}) =>
+    tx.execute(
+      Sql.named("select set_config('request.jwt.claims', @claims, true)"),
+      parameters: {
+        'claims': jsonEncode({
+          'sub': userId,
+          'role': 'authenticated',
+          'aal': aal,
+        }),
+      },
+    );
 
 /// Runs [sql] as the connecting (owner) role, then returns to the role
 /// the test acts as.
@@ -541,7 +547,7 @@ void main() {
       final (state, history) = await asUser(userA, (tx) async {
         await seedFixture(tx);
         await _push(tx, projectA, [_item(id: _pushed1, tag: 'T-AR-00002')]);
-        await _switchUser(tx, adminA);
+        await _switchUser(tx, adminA, aal: 'aal2');
         await _review(tx, _pushed1, 'approved');
         await _switchUser(tx, userA);
         // The collector edits the tree and syncs again.
@@ -575,7 +581,7 @@ void main() {
         await seedFixture(tx);
         final item = _item(id: _pushed1, tag: 'T-AR-00002');
         await _push(tx, projectA, [item]);
-        await _switchUser(tx, adminA);
+        await _switchUser(tx, adminA, aal: 'aal2');
         await _review(tx, _pushed1, 'sent_back', note: 'Re-measure girth');
         await _switchUser(tx, userA);
         // A retry of the same batch: nothing changed on the phone.
@@ -618,7 +624,7 @@ void main() {
           'select tree_id::text, state, note from public.my_reviews_since( '
           "now() - interval '1 day')",
         );
-      });
+      }, aal: 'aal2');
       expect(rows, [
         [treeUserA, 'sent_back', 'Re-measure girth'],
       ]);
@@ -634,7 +640,7 @@ void main() {
           'select count(*) from public.my_reviews_since( '
           "now() + interval '1 minute')",
         );
-      });
+      }, aal: 'aal2');
       expect(count, 0);
     });
 
