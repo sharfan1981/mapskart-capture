@@ -69,6 +69,37 @@ the public anon key passes that. So the function also asks Supabase Auth
 - Tests (need [Deno](https://deno.com)):
   `deno test supabase/functions/plantnet_identify/`.
 
+## Deploying the admin_users function
+
+`admin_users` is how the web dashboard's Users & access screen creates
+collector accounts, invites people by email, adds existing people to a
+project and resets passwords. It uses the service role, which Supabase sets
+for every Edge Function (`SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_URL`,
+`SUPABASE_ANON_KEY`): there is no secret to set, and the key never reaches the
+browser.
+
+The function answers 401 `{"error":"unauthorized"}` unless the token belongs
+to a real user, and 403 `{"error":"needs_aal2"}` unless that user has passed
+the 2-step (TOTP) check. Then a Super Admin may do anything, and an Admin
+may only work on `user` people of a project they administer; anyone else gets
+403 `{"error":"forbidden"}`.
+
+It needs the dashboard migration (`next_collector_code`,
+`on_auth_password_change`). Deploy it after that migration, with the user's
+go-ahead:
+
+```sh
+supabase functions deploy admin_users --use-api
+```
+
+- Invitations by email send the person to `<dashboard origin>/#/set-password`.
+  Add the dashboard's address to Authentication > URL Configuration >
+  Redirect URLs, or Supabase falls back to the Site URL.
+- A reset sets the new password first, then `must_change_password = true`, so
+  the person must choose their own password at the next sign-in.
+- Tests (need [Deno](https://deno.com)):
+  `deno test supabase/functions/admin_users/`.
+
 ## Demo seed
 
 After the migrations, run `seed/demo.sql` once with the service role: paste
