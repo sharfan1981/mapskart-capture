@@ -70,7 +70,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(api.newPasswords, ['brand-new-1']);
     expect(find.text('Choose a new password'), findsNothing);
-    expect(find.text('Dashboard'), findsOneWidget);
+    expect(find.byKey(const Key('overviewScreen')), findsOneWidget);
   });
 
   testWidgets('admin_without_aal2_sees_mfa_screen', (tester) async {
@@ -81,12 +81,12 @@ void main() {
     await pumpRouterApp(tester, api);
     await _signIn(tester);
     expect(find.text('Check your phone'), findsOneWidget);
-    expect(find.text('Dashboard'), findsNothing);
+    expect(find.byKey(const Key('overviewScreen')), findsNothing);
 
     await tester.enterText(find.byKey(const Key('code')), '123456');
     await tester.tap(find.byKey(const Key('verify')));
     await tester.pumpAndSettle();
-    expect(find.text('Dashboard'), findsOneWidget);
+    expect(find.byKey(const Key('overviewScreen')), findsOneWidget);
   });
 
   testWidgets('super_admin_is_held_for_mfa', (tester) async {
@@ -112,14 +112,14 @@ void main() {
     await tester.tap(find.byKey(const Key('verify')));
     await tester.pumpAndSettle();
     expect(api.factorId, 'f-new');
-    expect(find.text('Dashboard'), findsOneWidget);
+    expect(find.byKey(const Key('overviewScreen')), findsOneWidget);
   });
 
   testWidgets('user_role_skips_mfa', (tester) async {
     final api = FakeAuthApi();
     await pumpRouterApp(tester, api);
     await _signIn(tester);
-    expect(find.text('Dashboard'), findsOneWidget);
+    expect(find.byKey(const Key('overviewScreen')), findsOneWidget);
     expect(find.text('Check your phone'), findsNothing);
   });
 
@@ -128,7 +128,7 @@ void main() {
     await pumpRouterApp(tester, api);
     await _signIn(tester);
     expect(find.text('No project access yet'), findsOneWidget);
-    expect(find.text('Dashboard'), findsNothing);
+    expect(find.byKey(const Key('overviewScreen')), findsNothing);
   });
 
   testWidgets('wrong_code_keeps_mfa_screen_with_error', (tester) async {
@@ -143,7 +143,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Check your phone'), findsOneWidget);
     expect(find.textContaining("didn't work"), findsOneWidget);
-    expect(find.text('Dashboard'), findsNothing);
+    expect(find.byKey(const Key('overviewScreen')), findsNothing);
   });
 
   testWidgets('reset_request_sends_email', (tester) async {
@@ -208,7 +208,7 @@ void main() {
     api.meFailure = null;
     await tester.tap(find.byKey(const Key('retry')));
     await tester.pumpAndSettle();
-    expect(find.text('Dashboard'), findsOneWidget);
+    expect(find.byKey(const Key('overviewScreen')), findsOneWidget);
   });
 
   testWidgets('me_failure_after_sign_in_shows_error_on_sign_in', (
@@ -238,7 +238,7 @@ void main() {
     final api = FakeAuthApi();
     await pumpRouterApp(tester, api);
     await _signIn(tester);
-    expect(find.text('Dashboard'), findsOneWidget);
+    expect(find.byKey(const Key('overviewScreen')), findsOneWidget);
     api
       ..signedIn = false
       ..emit(AuthSignal.signedOut);

@@ -20,9 +20,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Build the dashboard with SUPABASE_URL and SUPABASE_ANON_KEY defined, for example with --dart-define-from-file=../config/secrets.json.';
 
   @override
-  String get homePlaceholder => 'Dashboard';
-
-  @override
   String get brandName => 'Mapskart Capture';
 
   @override
@@ -461,4 +458,249 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get screenComingSoon => 'This screen arrives in a later update.';
+
+  @override
+  String overviewTitleUser(String project) {
+    return 'My work · $project';
+  }
+
+  @override
+  String overviewSubAll(int projects, int trees) {
+    final intl.NumberFormat treesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String treesString = treesNumberFormat.format(trees);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      projects,
+      locale: localeName,
+      other: '$projects projects',
+      one: '1 project',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      trees,
+      locale: localeName,
+      other: '$treesString trees',
+      one: '1 tree',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String overviewSubAdmin(int zones, int collectors) {
+    String _temp0 = intl.Intl.pluralLogic(
+      zones,
+      locale: localeName,
+      other: '$zones zones',
+      one: '1 zone',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      collectors,
+      locale: localeName,
+      other: '$collectors collectors',
+      one: '1 collector',
+    );
+    return 'Project overview · $_temp0 · $_temp1';
+  }
+
+  @override
+  String overviewSubUser(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'You have $n trees sent back to fix',
+      one: 'You have 1 tree sent back to fix',
+      zero: 'Nothing is sent back to you',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kpiCaptured => 'Trees captured';
+
+  @override
+  String get kpiWaiting => 'Waiting for review';
+
+  @override
+  String get kpiNotSynced => 'Records not synced';
+
+  @override
+  String get kpiMyCaptured => 'Trees I captured';
+
+  @override
+  String get kpiMySentBack => 'Sent back to fix';
+
+  @override
+  String get kpiMyWaiting => 'Waiting on my phone';
+
+  @override
+  String kpiNoteWeekAdmin(int n) {
+    final intl.NumberFormat nNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String nString = nNumberFormat.format(n);
+
+    return '+$nString this week';
+  }
+
+  @override
+  String kpiNoteWeekUser(int n) {
+    final intl.NumberFormat nNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String nString = nNumberFormat.format(n);
+
+    return '$nString this week';
+  }
+
+  @override
+  String kpiNotePercent(String percent) {
+    return '$percent% of captured';
+  }
+
+  @override
+  String kpiNoteFlagged(int n) {
+    final intl.NumberFormat nNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String nString = nNumberFormat.format(n);
+
+    return '$nString flagged by QC';
+  }
+
+  @override
+  String get kpiNoteOnPhones => 'Still on phones';
+
+  @override
+  String get kpiNoteApprovedUser => 'Approved by your Admin';
+
+  @override
+  String get kpiNoteOpenOnPhone => 'Open on your phone';
+
+  @override
+  String get kpiNoteAllSynced => 'All synced';
+
+  @override
+  String get kpiNoteSyncSoon => 'Open the app to sync';
+
+  @override
+  String chartTitle(String scope) {
+    return 'Trees captured per day · $scope';
+  }
+
+  @override
+  String get chartScopeAll => 'all projects';
+
+  @override
+  String get chartScopeProject => 'this project';
+
+  @override
+  String get chartScopeMine => 'my trees';
+
+  @override
+  String get chartSubtitle => 'Last 14 days · today highlighted';
+
+  @override
+  String chartBarLabel(String day, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n trees',
+      one: '1 tree',
+    );
+    return '$day: $_temp0';
+  }
+
+  @override
+  String get chartEmpty => 'No trees captured yet.';
+
+  @override
+  String get attentionTitle => 'Needs attention';
+
+  @override
+  String get attentionTitleUser => 'Sent back to me';
+
+  @override
+  String get attentionEmpty => 'Nothing needs attention right now.';
+
+  @override
+  String get attentionEmptyUser => 'Nothing is sent back to you.';
+
+  @override
+  String get mapPreviewTitle => 'Map';
+
+  @override
+  String get mapOpen => 'Open map';
+
+  @override
+  String get tableProjects => 'Projects';
+
+  @override
+  String get tableCollectors => 'Collectors';
+
+  @override
+  String get tableColProject => 'Project';
+
+  @override
+  String get tableColCollector => 'Collector';
+
+  @override
+  String get tableColTrees => 'Trees';
+
+  @override
+  String get tableColFixes => 'To fix';
+
+  @override
+  String get tableColSynced => 'Last sync';
+
+  @override
+  String projectOrgZones(String organisation, int zones) {
+    String _temp0 = intl.Intl.pluralLogic(
+      zones,
+      locale: localeName,
+      other: '$zones zones',
+      one: '1 zone',
+    );
+    return '$organisation · $_temp0';
+  }
+
+  @override
+  String projectZonesOnly(int zones) {
+    String _temp0 = intl.Intl.pluralLogic(
+      zones,
+      locale: localeName,
+      other: '$zones zones',
+      one: '1 zone',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncNever => 'Never';
+
+  @override
+  String get syncJustNow => 'Just now';
+
+  @override
+  String syncMinutes(int n) {
+    return '$n min ago';
+  }
+
+  @override
+  String syncHours(int n) {
+    return '$n h ago';
+  }
+
+  @override
+  String syncDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get overviewCtaMyFixes => 'Open my fixes';
 }

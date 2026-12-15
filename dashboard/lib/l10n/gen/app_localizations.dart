@@ -109,12 +109,6 @@ abstract class AppLocalizations {
   /// **'Build the dashboard with SUPABASE_URL and SUPABASE_ANON_KEY defined, for example with --dart-define-from-file=../config/secrets.json.'**
   String get unconfiguredBody;
 
-  /// No description provided for @homePlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'Dashboard'**
-  String get homePlaceholder;
-
   /// No description provided for @brandName.
   ///
   /// In en, this message translates to:
@@ -852,6 +846,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This screen arrives in a later update.'**
   String get screenComingSoon;
+
+  /// No description provided for @overviewTitleUser.
+  ///
+  /// In en, this message translates to:
+  /// **'My work · {project}'**
+  String overviewTitleUser(String project);
+
+  /// No description provided for @overviewSubAll.
+  ///
+  /// In en, this message translates to:
+  /// **'{projects, plural, =1{1 project} other{{projects} projects}} · {trees, plural, =1{1 tree} other{{trees} trees}}'**
+  String overviewSubAll(int projects, int trees);
+
+  /// No description provided for @overviewSubAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Project overview · {zones, plural, =1{1 zone} other{{zones} zones}} · {collectors, plural, =1{1 collector} other{{collectors} collectors}}'**
+  String overviewSubAdmin(int zones, int collectors);
+
+  /// No description provided for @overviewSubUser.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Nothing is sent back to you} =1{You have 1 tree sent back to fix} other{You have {n} trees sent back to fix}}'**
+  String overviewSubUser(int n);
+
+  /// No description provided for @kpiCaptured.
+  ///
+  /// In en, this message translates to:
+  /// **'Trees captured'**
+  String get kpiCaptured;
+
+  /// No description provided for @kpiWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for review'**
+  String get kpiWaiting;
+
+  /// No description provided for @kpiNotSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Records not synced'**
+  String get kpiNotSynced;
+
+  /// No description provided for @kpiMyCaptured.
+  ///
+  /// In en, this message translates to:
+  /// **'Trees I captured'**
+  String get kpiMyCaptured;
+
+  /// No description provided for @kpiMySentBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent back to fix'**
+  String get kpiMySentBack;
+
+  /// No description provided for @kpiMyWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting on my phone'**
+  String get kpiMyWaiting;
+
+  /// No description provided for @kpiNoteWeekAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} this week'**
+  String kpiNoteWeekAdmin(int n);
+
+  /// No description provided for @kpiNoteWeekUser.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} this week'**
+  String kpiNoteWeekUser(int n);
+
+  /// No description provided for @kpiNotePercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of captured'**
+  String kpiNotePercent(String percent);
+
+  /// No description provided for @kpiNoteFlagged.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} flagged by QC'**
+  String kpiNoteFlagged(int n);
+
+  /// No description provided for @kpiNoteOnPhones.
+  ///
+  /// In en, this message translates to:
+  /// **'Still on phones'**
+  String get kpiNoteOnPhones;
+
+  /// No description provided for @kpiNoteApprovedUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved by your Admin'**
+  String get kpiNoteApprovedUser;
+
+  /// No description provided for @kpiNoteOpenOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Open on your phone'**
+  String get kpiNoteOpenOnPhone;
+
+  /// No description provided for @kpiNoteAllSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'All synced'**
+  String get kpiNoteAllSynced;
+
+  /// No description provided for @kpiNoteSyncSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the app to sync'**
+  String get kpiNoteSyncSoon;
+
+  /// No description provided for @chartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trees captured per day · {scope}'**
+  String chartTitle(String scope);
+
+  /// No description provided for @chartScopeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'all projects'**
+  String get chartScopeAll;
+
+  /// No description provided for @chartScopeProject.
+  ///
+  /// In en, this message translates to:
+  /// **'this project'**
+  String get chartScopeProject;
+
+  /// No description provided for @chartScopeMine.
+  ///
+  /// In en, this message translates to:
+  /// **'my trees'**
+  String get chartScopeMine;
+
+  /// No description provided for @chartSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 14 days · today highlighted'**
+  String get chartSubtitle;
+
+  /// No description provided for @chartBarLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}: {n, plural, =1{1 tree} other{{n} trees}}'**
+  String chartBarLabel(String day, int n);
+
+  /// No description provided for @chartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No trees captured yet.'**
+  String get chartEmpty;
+
+  /// No description provided for @attentionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get attentionTitle;
+
+  /// No description provided for @attentionTitleUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent back to me'**
+  String get attentionTitleUser;
+
+  /// No description provided for @attentionEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing needs attention right now.'**
+  String get attentionEmpty;
+
+  /// No description provided for @attentionEmptyUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is sent back to you.'**
+  String get attentionEmptyUser;
+
+  /// No description provided for @mapPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get mapPreviewTitle;
+
+  /// No description provided for @mapOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open map'**
+  String get mapOpen;
+
+  /// No description provided for @tableProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get tableProjects;
+
+  /// No description provided for @tableCollectors.
+  ///
+  /// In en, this message translates to:
+  /// **'Collectors'**
+  String get tableCollectors;
+
+  /// No description provided for @tableColProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get tableColProject;
+
+  /// No description provided for @tableColCollector.
+  ///
+  /// In en, this message translates to:
+  /// **'Collector'**
+  String get tableColCollector;
+
+  /// No description provided for @tableColTrees.
+  ///
+  /// In en, this message translates to:
+  /// **'Trees'**
+  String get tableColTrees;
+
+  /// No description provided for @tableColFixes.
+  ///
+  /// In en, this message translates to:
+  /// **'To fix'**
+  String get tableColFixes;
+
+  /// No description provided for @tableColSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sync'**
+  String get tableColSynced;
+
+  /// No description provided for @projectOrgZones.
+  ///
+  /// In en, this message translates to:
+  /// **'{organisation} · {zones, plural, =1{1 zone} other{{zones} zones}}'**
+  String projectOrgZones(String organisation, int zones);
+
+  /// No description provided for @projectZonesOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'{zones, plural, =1{1 zone} other{{zones} zones}}'**
+  String projectZonesOnly(int zones);
+
+  /// No description provided for @syncNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get syncNever;
+
+  /// No description provided for @syncJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get syncJustNow;
+
+  /// No description provided for @syncMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min ago'**
+  String syncMinutes(int n);
+
+  /// No description provided for @syncHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} h ago'**
+  String syncHours(int n);
+
+  /// No description provided for @syncDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day ago} other{{n} days ago}}'**
+  String syncDays(int n);
+
+  /// No description provided for @overviewCtaMyFixes.
+  ///
+  /// In en, this message translates to:
+  /// **'Open my fixes'**
+  String get overviewCtaMyFixes;
 }
 
 class _AppLocalizationsDelegate

@@ -10,6 +10,7 @@ import 'package:mapskart_dashboard/features/auth/no_access_screen.dart';
 import 'package:mapskart_dashboard/features/auth/reset_request_screen.dart';
 import 'package:mapskart_dashboard/features/auth/set_password_screen.dart';
 import 'package:mapskart_dashboard/features/auth/sign_in_screen.dart';
+import 'package:mapskart_dashboard/features/overview/overview_screen.dart';
 import 'package:mapskart_dashboard/features/shell/app_shell.dart';
 import 'package:mapskart_dashboard/features/trees/trees_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -92,11 +93,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state, child) =>
             NoTransitionPage(child: AppShell(child: child)),
         routes: [
-          // Overview: Task 7.
-          _route(
-            Routes.home,
-            (context) => Center(child: Text(context.l10n.homePlaceholder)),
-          ),
+          _route(Routes.home, (_) => const OverviewScreen()),
           _route(Routes.trees, (_) => const TreesScreen()),
           // Tree review: Task 8.
           GoRoute(

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mapskart_dashboard/core/router.dart';
 import 'package:mapskart_dashboard/features/auth/auth_controller.dart';
+import 'package:mapskart_dashboard/features/overview/overview_providers.dart';
 import 'package:mapskart_dashboard/features/trees/tree_map.dart';
 import 'package:mapskart_dashboard/features/trees/trees_providers.dart';
 import 'package:mapskart_dashboard/l10n/gen/app_localizations.dart';
@@ -13,6 +14,7 @@ import 'package:mapskart_ui/mapskart_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'fake_auth_api.dart';
+import 'fake_overview_api.dart';
 import 'fake_trees_api.dart';
 
 /// Pumps the real router over [api], so redirects by stage are tested.
@@ -22,6 +24,7 @@ Future<void> pumpRouterApp(
   WidgetTester tester,
   FakeAuthApi api, {
   FakeTreesApi? trees,
+  FakeOverviewApi? overview,
   Size size = const Size(1440, 900),
 }) async {
   tester.view
@@ -33,6 +36,7 @@ Future<void> pumpRouterApp(
       overrides: [
         authApiProvider.overrideWithValue(api),
         treesApiProvider.overrideWithValue(trees ?? FakeTreesApi()),
+        overviewApiProvider.overrideWithValue(overview ?? FakeOverviewApi()),
         baseMapProvider.overrideWith(
           () => BaseMapController(initial: BaseMap.offlineGrid),
         ),

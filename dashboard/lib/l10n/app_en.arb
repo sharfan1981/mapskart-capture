@@ -3,7 +3,6 @@
   "appName": "Mapskart Capture dashboard",
   "unconfiguredTitle": "This build has no server configured",
   "unconfiguredBody": "Build the dashboard with SUPABASE_URL and SUPABASE_ANON_KEY defined, for example with --dart-define-from-file=../config/secrets.json.",
-  "homePlaceholder": "Dashboard",
   "brandName": "Mapskart Capture",
   "brandSubtitle": "Tree Inventory dashboard",
   "brandHeadline": "Every tree your field teams capture, reviewed in one place.",
@@ -253,5 +252,173 @@
       }
     }
   },
-  "screenComingSoon": "This screen arrives in a later update."
+  "screenComingSoon": "This screen arrives in a later update.",
+  "overviewTitleUser": "My work · {project}",
+  "@overviewTitleUser": {
+    "placeholders": {
+      "project": {
+        "type": "String"
+      }
+    }
+  },
+  "overviewSubAll": "{projects, plural, =1{1 project} other{{projects} projects}} · {trees, plural, =1{1 tree} other{{trees} trees}}",
+  "@overviewSubAll": {
+    "placeholders": {
+      "projects": {
+        "type": "int"
+      },
+      "trees": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "overviewSubAdmin": "Project overview · {zones, plural, =1{1 zone} other{{zones} zones}} · {collectors, plural, =1{1 collector} other{{collectors} collectors}}",
+  "@overviewSubAdmin": {
+    "placeholders": {
+      "zones": {
+        "type": "int"
+      },
+      "collectors": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewSubUser": "{n, plural, =0{Nothing is sent back to you} =1{You have 1 tree sent back to fix} other{You have {n} trees sent back to fix}}",
+  "@overviewSubUser": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kpiCaptured": "Trees captured",
+  "kpiWaiting": "Waiting for review",
+  "kpiNotSynced": "Records not synced",
+  "kpiMyCaptured": "Trees I captured",
+  "kpiMySentBack": "Sent back to fix",
+  "kpiMyWaiting": "Waiting on my phone",
+  "kpiNoteWeekAdmin": "+{n} this week",
+  "@kpiNoteWeekAdmin": {
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "kpiNoteWeekUser": "{n} this week",
+  "@kpiNoteWeekUser": {
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "kpiNotePercent": "{percent}% of captured",
+  "@kpiNotePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiNoteFlagged": "{n} flagged by QC",
+  "@kpiNoteFlagged": {
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "kpiNoteOnPhones": "Still on phones",
+  "kpiNoteApprovedUser": "Approved by your Admin",
+  "kpiNoteOpenOnPhone": "Open on your phone",
+  "kpiNoteAllSynced": "All synced",
+  "kpiNoteSyncSoon": "Open the app to sync",
+  "chartTitle": "Trees captured per day · {scope}",
+  "@chartTitle": {
+    "placeholders": {
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "chartScopeAll": "all projects",
+  "chartScopeProject": "this project",
+  "chartScopeMine": "my trees",
+  "chartSubtitle": "Last 14 days · today highlighted",
+  "chartBarLabel": "{day}: {n, plural, =1{1 tree} other{{n} trees}}",
+  "@chartBarLabel": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "chartEmpty": "No trees captured yet.",
+  "attentionTitle": "Needs attention",
+  "attentionTitleUser": "Sent back to me",
+  "attentionEmpty": "Nothing needs attention right now.",
+  "attentionEmptyUser": "Nothing is sent back to you.",
+  "mapPreviewTitle": "Map",
+  "mapOpen": "Open map",
+  "tableProjects": "Projects",
+  "tableCollectors": "Collectors",
+  "tableColProject": "Project",
+  "tableColCollector": "Collector",
+  "tableColTrees": "Trees",
+  "tableColFixes": "To fix",
+  "tableColSynced": "Last sync",
+  "projectOrgZones": "{organisation} · {zones, plural, =1{1 zone} other{{zones} zones}}",
+  "@projectOrgZones": {
+    "placeholders": {
+      "organisation": {
+        "type": "String"
+      },
+      "zones": {
+        "type": "int"
+      }
+    }
+  },
+  "projectZonesOnly": "{zones, plural, =1{1 zone} other{{zones} zones}}",
+  "@projectZonesOnly": {
+    "placeholders": {
+      "zones": {
+        "type": "int"
+      }
+    }
+  },
+  "syncNever": "Never",
+  "syncJustNow": "Just now",
+  "syncMinutes": "{n} min ago",
+  "@syncMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "syncHours": "{n} h ago",
+  "@syncHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "syncDays": "{n, plural, =1{1 day ago} other{{n} days ago}}",
+  "@syncDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewCtaMyFixes": "Open my fixes"
 }

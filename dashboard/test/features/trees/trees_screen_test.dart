@@ -29,6 +29,8 @@ Future<void> _openRecords(
   Size size = const Size(1440, 900),
 }) async {
   await pumpRouterApp(tester, _signedIn(), trees: trees, size: size);
+  // Overview (the home screen) read its own pins first.
+  trees.pointQueries.clear();
   await goTo(tester, '/trees');
 }
 
@@ -82,7 +84,8 @@ void main() {
     await pumpRouterApp(tester, _signedIn(), trees: trees);
     // Waiting: tree 2 (QC flag), 4 (new), 5 (resubmitted).
     expect(find.text('3'), findsOneWidget);
-    await tester.tap(find.text('Review queue'));
+    // The sidebar link (Overview has its own Review queue buttons).
+    await tester.tap(find.text('Review queue').first);
     await tester.pumpAndSettle();
     final q = trees.pageQueries.last;
     expect(q.waiting, isTrue);

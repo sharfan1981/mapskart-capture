@@ -14,7 +14,7 @@ class SupabaseTreesApi implements TreesApi {
 
   static const _waitingStates = ['new', 'resubmitted'];
 
-  static const _rowColumns =
+  static const rowColumns =
       'id, project_id, tag, synced_at, review_state, qc_flags, '
       'species_scientific, species_local, height_m, dbh_cm, collector_name, '
       'lat, lng, zone_name';
@@ -54,13 +54,13 @@ class SupabaseTreesApi implements TreesApi {
   @override
   Future<Result<TreePage, ApiFailure>> page(TreeQuery q) => _guard(() async {
     final from = (q.page - 1) * q.pageSize;
-    final res = await _filter(_client.from('tree_rows').select(_rowColumns), q)
+    final res = await _filter(_client.from('tree_rows').select(rowColumns), q)
         .order('synced_at', ascending: q.oldestFirst)
         .order('id')
         .range(from, from + q.pageSize - 1)
         .count(CountOption.exact);
     return TreePage(
-      rows: [for (final r in res.data) _row(r)],
+      rows: [for (final r in res.data) parseRow(r)],
       total: res.count,
     );
   });
@@ -165,7 +165,7 @@ class SupabaseTreesApi implements TreesApi {
     ];
   });
 
-  static TreeRow _row(Map<String, dynamic> r) => TreeRow(
+  static TreeRow parseRow(Map<String, dynamic> r) => TreeRow(
     id: r['id'] as String,
     projectId: r['project_id'] as String,
     tag: r['tag'] as String,
