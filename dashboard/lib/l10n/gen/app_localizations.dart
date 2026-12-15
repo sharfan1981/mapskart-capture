@@ -114,6 +114,300 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dashboard'**
   String get homePlaceholder;
+
+  /// No description provided for @brandName.
+  ///
+  /// In en, this message translates to:
+  /// **'Mapskart Capture'**
+  String get brandName;
+
+  /// No description provided for @brandSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tree Inventory dashboard'**
+  String get brandSubtitle;
+
+  /// No description provided for @brandHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Every tree your field teams capture, reviewed in one place.'**
+  String get brandHeadline;
+
+  /// No description provided for @brandBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Records from the Capture app arrive here when phones sync: photos, measurements, species and condition, by project.'**
+  String get brandBody;
+
+  /// No description provided for @authFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Mapskart Pulse'**
+  String get authFooter;
+
+  /// No description provided for @signInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signInTitle;
+
+  /// No description provided for @signInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the same account as the Capture app.'**
+  String get signInSubtitle;
+
+  /// No description provided for @loginLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or staff ID'**
+  String get loginLabel;
+
+  /// No description provided for @loginHint.
+  ///
+  /// In en, this message translates to:
+  /// **'name@company.com or AR01'**
+  String get loginHint;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get passwordLabel;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPassword;
+
+  /// No description provided for @signInButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signInButton;
+
+  /// No description provided for @signInHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited to a project? Open the invite email to set your password. No account? Ask your project Admin.'**
+  String get signInHelp;
+
+  /// No description provided for @fieldRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get fieldRequired;
+
+  /// No description provided for @errWrongLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong email, staff ID or password. Try again.'**
+  String get errWrongLogin;
+
+  /// No description provided for @errOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t reach the server. Check your connection and try again.'**
+  String get errOffline;
+
+  /// No description provided for @errGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get errGeneric;
+
+  /// No description provided for @mfaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your phone'**
+  String get mfaTitle;
+
+  /// No description provided for @mfaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Admins use 2-step sign-in. Enter the 6-digit code from your authenticator app.'**
+  String get mfaBody;
+
+  /// No description provided for @mfaCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get mfaCodeLabel;
+
+  /// No description provided for @mfaCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'000000'**
+  String get mfaCodeHint;
+
+  /// No description provided for @mfaVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify and continue'**
+  String get mfaVerify;
+
+  /// No description provided for @mfaWrongCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That code didn\'t work. Check your app and try again.'**
+  String get mfaWrongCode;
+
+  /// No description provided for @useDifferentAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a different account'**
+  String get useDifferentAccount;
+
+  /// No description provided for @mfaEnrolTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up 2-step sign-in'**
+  String get mfaEnrolTitle;
+
+  /// No description provided for @mfaEnrolBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Admins sign in with a code from an authenticator app. Scan this QR code with the app, then enter the 6-digit code it shows.'**
+  String get mfaEnrolBody;
+
+  /// No description provided for @mfaEnrolSecretLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t scan? Type this key into your app'**
+  String get mfaEnrolSecretLabel;
+
+  /// No description provided for @mfaEnrolFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t start the set-up. Try again.'**
+  String get mfaEnrolFailed;
+
+  /// No description provided for @mfaEnrolRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get mfaEnrolRetry;
+
+  /// No description provided for @changePasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a new password'**
+  String get changePasswordTitle;
+
+  /// No description provided for @changePasswordBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password was set for you. Choose your own to continue. It works on the Capture app too.'**
+  String get changePasswordBody;
+
+  /// No description provided for @newPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get newPasswordLabel;
+
+  /// No description provided for @confirmPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get confirmPasswordLabel;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters.'**
+  String get passwordTooShort;
+
+  /// No description provided for @passwordsDontMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The two passwords don\'t match.'**
+  String get passwordsDontMatch;
+
+  /// No description provided for @savePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Save password'**
+  String get savePassword;
+
+  /// No description provided for @resetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset your password'**
+  String get resetTitle;
+
+  /// No description provided for @resetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll email you a link. The new password works on the Capture app too.'**
+  String get resetBody;
+
+  /// No description provided for @resetEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get resetEmailLabel;
+
+  /// No description provided for @resetNoEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No email on your account? Ask your project Admin to reset your password.'**
+  String get resetNoEmailHint;
+
+  /// No description provided for @sendResetLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reset link'**
+  String get sendResetLink;
+
+  /// No description provided for @resetSent.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account exists for that email, a reset link is on its way.'**
+  String get resetSent;
+
+  /// No description provided for @backToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get backToSignIn;
+
+  /// No description provided for @setPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your password'**
+  String get setPasswordTitle;
+
+  /// No description provided for @setPasswordBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the password you will use from now on.'**
+  String get setPasswordBody;
+
+  /// No description provided for @setPasswordLinkExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This link has expired or was already used. Ask for a new one.'**
+  String get setPasswordLinkExpired;
+
+  /// No description provided for @noAccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No project access yet'**
+  String get noAccessTitle;
+
+  /// No description provided for @noAccessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account isn\'t on any project. Ask a project Admin to add you.'**
+  String get noAccessBody;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
 }
 
 class _AppLocalizationsDelegate
