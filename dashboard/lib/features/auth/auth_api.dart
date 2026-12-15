@@ -57,6 +57,7 @@ abstract interface class AuthApi {
   /// with `loginEmailFor` before it gets here.
   Future<Result<void, ApiFailure>> signIn(String email, String password);
 
+  /// Never throws: offline, the local session is still cleared.
   Future<void> signOut();
 
   /// `unauthorized` when nobody is signed in.

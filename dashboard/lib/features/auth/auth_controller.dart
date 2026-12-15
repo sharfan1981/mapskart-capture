@@ -122,7 +122,11 @@ class AuthController extends AsyncNotifier<AuthStage> {
   }
 
   Future<void> signOut() async {
-    await _api.signOut();
+    try {
+      await _api.signOut();
+    } on Object {
+      // Whatever went wrong, the person ends up signed out.
+    }
     state = const AsyncData(SignedOut());
   }
 

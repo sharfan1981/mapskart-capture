@@ -36,6 +36,9 @@ class FakeAuthApi implements AuthApi {
   bool aal2 = false;
   ApiFailure? meFailure;
   ApiFailure? totpFailure;
+
+  /// When set, the next [signOut] clears the session then throws, once.
+  Exception? signOutError;
   ApiFailure? changePasswordFailure;
 
   final List<String> signInLogins = [];
@@ -57,6 +60,10 @@ class FakeAuthApi implements AuthApi {
   Future<void> signOut() async {
     signedIn = false;
     aal2 = false;
+    if (signOutError case final e?) {
+      signOutError = null;
+      throw e;
+    }
   }
 
   @override

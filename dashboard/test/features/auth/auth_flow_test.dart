@@ -275,4 +275,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('too easy to guess'), findsOneWidget);
   });
+
+  testWidgets('sign_out_failure_still_lands_on_sign_in', (tester) async {
+    final api = FakeAuthApi()
+      ..signedIn = true
+      ..meFailure = const ApiFailure('offline');
+    await pumpRouterApp(tester, api);
+    expect(find.text("Couldn't load your account"), findsOneWidget);
+    api.signOutError = Exception('offline');
+    await tester.tap(find.text('Use a different account'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.byKey(const Key('signIn')), findsOneWidget);
+  });
 }

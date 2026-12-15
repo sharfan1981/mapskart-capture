@@ -34,7 +34,18 @@ class SupabaseAuthApi implements AuthApi {
 
   @override
   Future<void> signOut() async {
-    await _auth.signOut();
+    // gotrue drops the local session before it calls the server, so a
+    // network failure only means the server-side revoke didn't happen.
+    // Never throw: the person must always get back to sign-in.
+    try {
+      await _auth.signOut();
+    } on Object {
+      try {
+        await _auth.signOut();
+      } on Object {
+        // Nothing left to clear locally.
+      }
+    }
   }
 
   @override
