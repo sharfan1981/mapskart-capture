@@ -8,11 +8,13 @@ import 'package:mapskart_ui/mapskart_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The 6-digit field and Verify button, shared by the 2-step screen and
-/// the enrol screen. [factorId] is set while enrolling.
+/// the enrol screen. [factorId] is set while enrolling. [onVerified] runs
+/// after a code is accepted (the set-password screen saves then).
 class CodeEntry extends ConsumerStatefulWidget {
-  const CodeEntry({this.factorId, super.key});
+  const CodeEntry({this.factorId, this.onVerified, super.key});
 
   final String? factorId;
+  final Future<void> Function()? onVerified;
 
   @override
   ConsumerState<CodeEntry> createState() => _CodeEntryState();
@@ -44,6 +46,10 @@ class _CodeEntryState extends ConsumerState<CodeEntry> {
         .read(authControllerProvider.notifier)
         .verifyCode(code, factorId: widget.factorId);
     if (!mounted) return;
+    if (result is Ok) {
+      if (widget.onVerified case final then?) await then();
+      if (!mounted) return;
+    }
     setState(() {
       _busy = false;
       _error = switch (result) {

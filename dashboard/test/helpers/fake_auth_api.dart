@@ -76,6 +76,10 @@ class FakeAuthApi implements AuthApi {
   @override
   Future<Result<void, ApiFailure>> changePassword(String pw) async {
     if (changePasswordFailure case final f?) return Err(f);
+    // GoTrue refuses a password change at aal1 once a factor is verified.
+    if (factorId != null && !aal2) {
+      return const Err(ApiFailure('needs_aal2'));
+    }
     newPasswords.add(pw);
     account = Me(
       userId: account.userId,

@@ -288,4 +288,53 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.byKey(const Key('signIn')), findsOneWidget);
   });
+
+  group('reset_link_for_admin_with_2step', () {
+    Future<FakeAuthApi> openResetLink(WidgetTester tester) async {
+      // The reset link signs in at aal1 with a recovery session.
+      final api = FakeAuthApi(account: _me(memberships: _adminOf))
+        ..factorId = 'f1'
+        ..signedIn = true;
+      await pumpRouterApp(tester, api, initialLocation: '/set-password');
+      expect(find.text('Set your password'), findsOneWidget);
+      await tester.enterText(
+        find.byKey(const Key('newPassword')),
+        'new-pass-1',
+      );
+      await tester.enterText(
+        find.byKey(const Key('confirmPassword')),
+        'new-pass-1',
+      );
+      await tester.tap(find.byKey(const Key('savePassword')));
+      await tester.pumpAndSettle();
+      return api;
+    }
+
+    testWidgets('admin_with_factor_saves_new_password_after_code', (
+      tester,
+    ) async {
+      final api = await openResetLink(tester);
+      expect(api.newPasswords, isEmpty);
+      expect(find.byKey(const Key('setPasswordCode')), findsOneWidget);
+      expect(find.textContaining('save your new password'), findsOneWidget);
+
+      await tester.enterText(find.byKey(const Key('code')), '123456');
+      await tester.tap(find.byKey(const Key('verify')));
+      await tester.pumpAndSettle();
+
+      expect(api.newPasswords, ['new-pass-1']);
+      expect(currentUri(tester).path, '/');
+      expect(find.byKey(const Key('setPasswordCode')), findsNothing);
+    });
+
+    testWidgets('wrong_code_keeps_the_code_step', (tester) async {
+      final api = await openResetLink(tester);
+      await tester.enterText(find.byKey(const Key('code')), '999999');
+      await tester.tap(find.byKey(const Key('verify')));
+      await tester.pumpAndSettle();
+      expect(api.newPasswords, isEmpty);
+      expect(find.textContaining("That code didn't work"), findsOneWidget);
+      expect(currentUri(tester).path, '/set-password');
+    });
+  });
 }

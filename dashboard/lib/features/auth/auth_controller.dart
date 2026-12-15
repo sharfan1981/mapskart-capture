@@ -136,6 +136,14 @@ class AuthController extends AsyncNotifier<AuthStage> {
     state = const AsyncData(SignedOut(explicit: true));
   }
 
+  /// True when the session must reach aal2 before the password can
+  /// change: the person has a verified 2-step factor and hasn't entered a
+  /// code yet (as after a reset link, which signs in at aal1).
+  bool get needsCodeToChangePassword {
+    final aal = _api.aal();
+    return aal.next == 'aal2' && aal.current != 'aal2';
+  }
+
   Future<Result<void, ApiFailure>> changePassword(String password) async {
     final r = await _api.changePassword(password);
     if (r is Ok) await refresh();
