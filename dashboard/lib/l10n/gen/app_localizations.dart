@@ -409,6 +409,12 @@ abstract class AppLocalizations {
   /// **'This link has expired or was already used. Ask for a new one.'**
   String get setPasswordLinkExpired;
 
+  /// No description provided for @setPasswordCodeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account uses 2-step sign-in. Enter the 6-digit code from your authenticator app to save your new password.'**
+  String get setPasswordCodeBody;
+
   /// No description provided for @noAccessTitle.
   ///
   /// In en, this message translates to:
@@ -2406,6 +2412,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Give it to {name}. It is shown only once: they choose a new one at next sign-in.'**
   String personResetDoneBody(String name);
+
+  /// No description provided for @personResetFlagNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'The password is set, but {name} won\'t be asked to change it. Ask them to change it themselves after they sign in.'**
+  String personResetFlagNotSet(String name);
 
   /// No description provided for @personRoleIn.
   ///

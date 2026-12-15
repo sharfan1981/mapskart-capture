@@ -24,6 +24,9 @@
 // - 404 {error:'not_found'} (only after the caller is known to be allowed
 //   to act, so it reveals nothing to an Admin about other projects).
 // - 502 {error:'upstream'} when the auth server can't be reached.
+// - 500 {error:'flag_failed'} (reset_password only) when the new password
+//   was set but must_change_password couldn't be: the temporary password
+//   works, so the dashboard still shows it.
 //
 // Neither the service-role key nor a temporary password is logged.
 
@@ -441,6 +444,17 @@ async function resetPassword(
       (m) => m.role === 'user' && adminOf.has(m.project_id),
     );
     if (!allowed) return forbidden();
+    // A password works everywhere the person does: an Admin may only reset
+    // someone who works for no organisation but the Admin's own.
+    const myOrgs = new Set(
+      await Promise.all([...adminOf].map((p) => db.organisationOf(p))),
+    );
+    const theirOrgs = await Promise.all(
+      theirs.map((m) => db.organisationOf(m.project_id)),
+    );
+    if (theirOrgs.some((o) => o === null || !myOrgs.has(o))) {
+      return forbidden();
+    }
   }
   if ((await db.profileOf(userId)) === null) return notFound();
 

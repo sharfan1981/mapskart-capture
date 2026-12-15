@@ -184,6 +184,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This link has expired or was already used. Ask for a new one.';
 
   @override
+  String get setPasswordCodeBody =>
+      'Your account uses 2-step sign-in. Enter the 6-digit code from your authenticator app to save your new password.';
+
+  @override
   String get noAccessTitle => 'No project access yet';
 
   @override
@@ -1470,6 +1474,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String personResetDoneBody(String name) {
     return 'Give it to $name. It is shown only once: they choose a new one at next sign-in.';
+  }
+
+  @override
+  String personResetFlagNotSet(String name) {
+    return 'The password is set, but $name won\'t be asked to change it. Ask them to change it themselves after they sign in.';
   }
 
   @override

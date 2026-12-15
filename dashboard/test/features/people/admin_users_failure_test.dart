@@ -26,4 +26,15 @@ void main() {
     expect(code(500, {'error': 'failed'}), 'server');
     expect(code(502, {'error': 'upstream'}), 'server');
   });
+
+  test('reset_flag_failed_is_told_apart', () {
+    bool flagFailed(int status, Object? details) =>
+        SupabasePeopleApi.isFlagFailed(
+          FunctionException(status: status, details: details),
+        );
+    expect(flagFailed(500, {'error': 'flag_failed'}), isTrue);
+    expect(flagFailed(500, {'error': 'failed'}), isFalse);
+    expect(flagFailed(403, {'error': 'flag_failed'}), isFalse);
+    expect(flagFailed(500, 'flag_failed'), isFalse);
+  });
 }

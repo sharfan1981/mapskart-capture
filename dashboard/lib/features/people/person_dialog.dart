@@ -41,6 +41,9 @@ class _PersonDialogState extends ConsumerState<PersonDialog> {
   /// The temporary password just set; shown once, never stored.
   String? _password;
 
+  /// The password was set but the "must change" flag wasn't.
+  bool _flagNotSet = false;
+
   PeopleApi get _api => ref.read(peopleApiProvider);
 
   Future<void> _run(
@@ -112,9 +115,17 @@ class _PersonDialogState extends ConsumerState<PersonDialog> {
     );
     if (!ok || !mounted) return;
     final password = generateTempPassword();
+    var outcome = ResetOutcome.done;
     await _run(
-      () => _api.resetPassword(widget.person.userId, password),
-      () => _password = password,
+      () async {
+        final r = await _api.resetPassword(widget.person.userId, password);
+        if (r case Ok(:final value)) outcome = value;
+        return r;
+      },
+      () {
+        _password = password;
+        _flagNotSet = outcome == ResetOutcome.flagNotSet;
+      },
     );
   }
 
@@ -141,6 +152,12 @@ class _PersonDialogState extends ConsumerState<PersonDialog> {
                   style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
               TempPasswordBox(password: password),
+              if (_flagNotSet)
+                Text(
+                  l10n.personResetFlagNotSet(person.displayName),
+                  key: const Key('resetFlagNotSet'),
+                  style: const TextStyle(color: PulseColors.warning),
+                ),
             ],
           ),
         ),

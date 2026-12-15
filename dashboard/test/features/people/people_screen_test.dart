@@ -170,12 +170,28 @@ void main() {
     expect(pw, hasLength(12));
     expect(_shownPassword(tester), pw);
     expect(find.byKey(const Key('copyTempPassword')), findsOneWidget);
+    expect(find.byKey(const Key('resetFlagNotSet')), findsNothing);
 
     await _tap(tester, const Key('dialogDone'));
     expect(find.text(pw), findsNothing);
     await _tap(tester, const Key('edit-u2'));
     expect(find.text(pw), findsNothing);
     expect(find.byKey(const Key('tempPassword')), findsNothing);
+  });
+
+  testWidgets('reset_with_flag_not_set_still_shows_temp_password', (
+    tester,
+  ) async {
+    final api = await _open(tester)
+      ..resetOutcome = ResetOutcome.flagNotSet;
+    await _tap(tester, const Key('edit-u2'));
+    await _tap(tester, const Key('resetPassword'));
+    await _tap(tester, const Key('confirmReset'));
+
+    final pw = api.resets.single.password;
+    expect(_shownPassword(tester), pw);
+    expect(find.byKey(const Key('resetFlagNotSet')), findsOneWidget);
+    expect(find.textContaining("won't be asked to change it"), findsOneWidget);
   });
 
   testWidgets('remove_member_confirms_first', (tester) async {

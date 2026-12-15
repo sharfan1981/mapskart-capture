@@ -49,6 +49,15 @@ class SupabasePeopleApi implements PeopleApi {
     };
   }
 
+  /// The `admin_users` answer for a reset whose password was set but whose
+  /// "must change" flag wasn't (500 `flag_failed`).
+  static bool isFlagFailed(FunctionException e) =>
+      e.status == 500 &&
+      switch (e.details) {
+        {'error': 'flag_failed'} => true,
+        _ => false,
+      };
+
   Future<Result<T, ApiFailure>> _guard<T>(Future<T> Function() run) async {
     try {
       return Ok(await run());
@@ -296,15 +305,21 @@ class SupabasePeopleApi implements PeopleApi {
       });
 
   @override
-  Future<Result<void, ApiFailure>> resetPassword(
+  Future<Result<ResetOutcome, ApiFailure>> resetPassword(
     String userId,
     String tempPassword,
   ) => _guard(() async {
-    await _invoke({
-      'action': 'reset_password',
-      'user_id': userId,
-      'temp_password': tempPassword,
-    });
+    try {
+      await _invoke({
+        'action': 'reset_password',
+        'user_id': userId,
+        'temp_password': tempPassword,
+      });
+    } on FunctionException catch (e) {
+      if (isFlagFailed(e)) return ResetOutcome.flagNotSet;
+      rethrow;
+    }
+    return ResetOutcome.done;
   });
 }
 

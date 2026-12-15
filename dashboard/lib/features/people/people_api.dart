@@ -122,6 +122,16 @@ class OrgCandidate {
   final String? staffId;
 }
 
+/// How a password reset ended.
+enum ResetOutcome {
+  /// The temporary password is set and the person must change it.
+  done,
+
+  /// The temporary password is set and works, but the "must change"
+  /// flag couldn't be set: the person should change it at next sign-in.
+  flagNotSet,
+}
+
 /// What Users & access reads and writes. Supabase implements it in
 /// `supabase_people_api.dart`; tests use a fake. The database and the
 /// `admin_users` function decide what is allowed; failures come back as
@@ -161,7 +171,9 @@ abstract interface class PeopleApi {
   Future<Result<void, ApiFailure>> remove(String projectId, String userId);
 
   /// Sets [tempPassword] and makes the person change it at next sign-in.
-  Future<Result<void, ApiFailure>> resetPassword(
+  /// [ResetOutcome.flagNotSet] when the password was set but the "must
+  /// change" flag wasn't: the temporary password still works.
+  Future<Result<ResetOutcome, ApiFailure>> resetPassword(
     String userId,
     String tempPassword,
   );

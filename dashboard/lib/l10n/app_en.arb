@@ -53,6 +53,7 @@
   "setPasswordTitle": "Set your password",
   "setPasswordBody": "Choose the password you will use from now on.",
   "setPasswordLinkExpired": "This link has expired or was already used. Ask for a new one.",
+  "setPasswordCodeBody": "Your account uses 2-step sign-in. Enter the 6-digit code from your authenticator app to save your new password.",
   "noAccessTitle": "No project access yet",
   "noAccessBody": "Your account isn't on any project. Ask a project Admin to add you.",
   "signOut": "Sign out",
@@ -1062,6 +1063,14 @@
   "personResetDoneTitle": "New temporary password",
   "personResetDoneBody": "Give it to {name}. It is shown only once: they choose a new one at next sign-in.",
   "@personResetDoneBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personResetFlagNotSet": "The password is set, but {name} won't be asked to change it. Ask them to change it themselves after they sign in.",
+  "@personResetFlagNotSet": {
     "placeholders": {
       "name": {
         "type": "String"

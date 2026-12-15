@@ -58,6 +58,9 @@ class FakePeopleApi implements PeopleApi {
   /// When set, every write fails with it.
   ApiFailure? writeFailure;
 
+  /// What [resetPassword] reports when it works.
+  ResetOutcome resetOutcome = ResetOutcome.done;
+
   final List<NewPerson> creates = [];
   final List<({String userId, String password})> resets = [];
   final List<({String projectId, String userId})> removes = [];
@@ -135,12 +138,12 @@ class FakePeopleApi implements PeopleApi {
   }
 
   @override
-  Future<Result<void, ApiFailure>> resetPassword(
+  Future<Result<ResetOutcome, ApiFailure>> resetPassword(
     String userId,
     String tempPassword,
   ) async {
     resets.add((userId: userId, password: tempPassword));
     if (writeFailure case final f?) return Err(f);
-    return const Ok(null);
+    return Ok(resetOutcome);
   }
 }

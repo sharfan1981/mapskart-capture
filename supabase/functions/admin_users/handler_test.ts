@@ -67,6 +67,8 @@ function fakeDb(opts: {
   createError?: AuthError;
   throwOnMemberInsert?: boolean;
   codes?: string[]; // consumed one per next_collector_code call
+  extraMembers?: Member[];
+  flagError?: DbError;
 } = {}) {
   const calls: string[] = [];
   const profiles = new Map<string, { display_name: string; is_super: boolean }>([
@@ -85,6 +87,7 @@ function fakeDb(opts: {
     { project_id: PROJ_C, user_id: OUTSIDER, role: 'user' },
     { project_id: PROJ_B, user_id: ADMIN_B, role: 'admin' },
     { project_id: PROJ_A, user_id: ADMIN_B, role: 'user' },
+    ...(opts.extraMembers ?? []),
   ];
   const projects = new Map([[PROJ_A, ORG], [PROJ_B, ORG], [PROJ_C, OTHER_ORG]]);
   const profileInserts: Record<string, unknown>[] = [];
@@ -145,7 +148,7 @@ function fakeDb(opts: {
     setMustChangePassword: (_id, value) => {
       calls.push('setMustChangePassword');
       flagUpdates.push(value);
-      return Promise.resolve(null);
+      return Promise.resolve(opts.flagError ?? null);
     },
     insertMember: (row) => {
       calls.push('insertMember');
@@ -534,4 +537,40 @@ Deno.test('create_rejects_staff_id_with_email_or_at_sign', async () => {
     assertEquals(res.status, 400);
     assert(!fake.calls.includes('createUser'));
   }
+});
+
+Deno.test('admin_cannot_reset_user_who_also_works_for_another_organisation', async () => {
+  // OUTSIDER is a user in C, of another organisation, and (here) in A.
+  const fake = fakeDb({
+    extraMembers: [{ project_id: PROJ_A, user_id: OUTSIDER, role: 'user' }],
+  });
+  const { res, json } = await call(
+    { action: 'reset_password', user_id: OUTSIDER, temp_password: 'new-temp-9' },
+    { sub: ADMIN_A },
+    fake,
+  );
+  assertEquals(res.status, 403);
+  assertEquals(json, { error: 'forbidden' });
+  assert(!fake.calls.includes('updateUserById'));
+});
+
+Deno.test('admin_can_reset_user_of_several_projects_in_own_organisation', async () => {
+  // COLLECTOR_A is a user in A and B, both of ORG.
+  const { res } = await call(
+    { action: 'reset_password', user_id: COLLECTOR_A, temp_password: 'new-temp-9' },
+    { sub: ADMIN_A },
+  );
+  assertEquals(res.status, 200);
+});
+
+Deno.test('reset_flag_failure_answers_flag_failed', async () => {
+  const fake = fakeDb({ flagError: { message: 'db down' } });
+  const { res, json } = await call(
+    { action: 'reset_password', user_id: COLLECTOR_A, temp_password: 'new-temp-9' },
+    { sub: ADMIN_A },
+    fake,
+  );
+  assertEquals(res.status, 500);
+  assertEquals(json, { error: 'flag_failed' });
+  assert(fake.calls.includes('updateUserById'));
 });
