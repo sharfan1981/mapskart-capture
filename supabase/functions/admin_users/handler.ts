@@ -207,6 +207,13 @@ async function mayManageProject(
   return mine.some((m) => m.project_id === projectId && m.role === 'admin');
 }
 
+/** Whether [userId] is a Super Admin or has role 'admin' in any project. */
+async function isAdminAnywhere(db: AdminDb, userId: string): Promise<boolean> {
+  if (await db.isSuperAdmin(userId)) return true;
+  const theirs = await db.membershipsOf(userId);
+  return theirs.some((m) => m.role === 'admin');
+}
+
 function isAlreadyExists(e: AuthError): boolean {
   return e.code === 'email_exists' ||
     e.code === 'user_already_exists' ||
@@ -265,13 +272,15 @@ async function createCollector(
   const hasPassword = body.temp_password !== undefined &&
     body.temp_password !== null;
   const password = hasPassword ? parsePassword(body.temp_password) : null;
-  if (body.staff_id != null && (staffId === null || staffId.length < 2 || staffId.length > 64 || /\s/.test(staffId))) {
+  if (body.staff_id != null && (staffId === null || staffId.length < 2 || staffId.length > 64 || /\s/.test(staffId) || staffId.includes('@'))) {
     return invalid();
   }
   if (body.email != null && (email === null || !EMAIL.test(email))) {
     return invalid();
   }
 
+  // Exactly one of: staff_id + temp_password, or email without a password.
+  if (staffId !== null && email !== null) return invalid();
   const staffMode = staffId !== null && hasPassword;
   const inviteMode = !hasPassword && email !== null;
   if (staffMode === inviteMode) return invalid();
@@ -322,32 +331,38 @@ async function createCollector(
     }
   };
 
-  const profileErr = await db.insertProfile({
-    id: userId,
-    display_name: displayName,
-    staff_id: staffId,
-    email,
-    must_change_password: staffMode,
-  });
-  if (profileErr !== null) {
-    await rollback();
-    if (profileErr.code === '23505') {
-      return json(409, { error: staffId !== null ? 'staff_id_taken' : 'email_taken' });
+  try {
+    const profileErr = await db.insertProfile({
+      id: userId,
+      display_name: displayName,
+      staff_id: staffId,
+      email,
+      must_change_password: staffMode,
+    });
+    if (profileErr !== null) {
+      await rollback();
+      if (profileErr.code === '23505') {
+        return json(409, { error: staffId !== null ? 'staff_id_taken' : 'email_taken' });
+      }
+      console.error(`admin_users: profile insert failed: ${profileErr.message}`);
+      return json(500, { error: 'failed' });
     }
-    console.error(`admin_users: profile insert failed: ${profileErr.message}`);
+
+    const member = await addMember(
+      db,
+      { project_id: projectId, user_id: userId, role },
+      displayName,
+    );
+    if (!member.ok) {
+      await rollback();
+      return member.response;
+    }
+    return json(200, { user_id: userId, collector_code: member.code });
+  } catch (e) {
+    console.error(`admin_users: create failed after the account was made: ${String(e)}`);
+    await rollback();
     return json(500, { error: 'failed' });
   }
-
-  const member = await addMember(
-    db,
-    { project_id: projectId, user_id: userId, role },
-    displayName,
-  );
-  if (!member.ok) {
-    await rollback();
-    return member.response;
-  }
-  return json(200, { user_id: userId, collector_code: member.code });
 }
 
 async function addExistingMember(
@@ -361,6 +376,11 @@ async function addExistingMember(
   if (projectId === null || userId === null || role === null) return invalid();
 
   if (!(await mayManageProject(db, callerId, projectId, role))) {
+    return forbidden();
+  }
+  // An Admin never acts on a Super Admin or on anyone who is an Admin
+  // somewhere: that would let them take the person over.
+  if (!(await db.isSuperAdmin(callerId)) && await isAdminAnywhere(db, userId)) {
     return forbidden();
   }
   const org = await db.organisationOf(projectId);
@@ -398,7 +418,7 @@ async function resetPassword(
   if (userId === null || password === null) return invalid();
 
   if (!(await db.isSuperAdmin(callerId))) {
-    if (await db.isSuperAdmin(userId)) return forbidden();
+    if (await isAdminAnywhere(db, userId)) return forbidden();
     const mine = await db.membershipsOf(callerId);
     const adminOf = new Set(
       mine.filter((m) => m.role === 'admin').map((m) => m.project_id),

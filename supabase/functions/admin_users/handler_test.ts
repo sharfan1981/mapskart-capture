@@ -22,6 +22,7 @@ const ADMIN_A = '00000000-0000-4000-8000-000000000002';
 const COLLECTOR_A = '00000000-0000-4000-8000-000000000003';
 const COLLECTOR_B = '00000000-0000-4000-8000-000000000004';
 const OUTSIDER = '00000000-0000-4000-8000-000000000005';
+const ADMIN_B = '00000000-0000-4000-8000-000000000006';
 const NEW_ID = '00000000-0000-4000-8000-0000000000ff';
 
 function b64url(obj: unknown): string {
@@ -64,6 +65,7 @@ function fakeDb(opts: {
   insertMemberErrors?: DbError[]; // consumed one per insertMember call
   profileError?: DbError;
   createError?: AuthError;
+  throwOnMemberInsert?: boolean;
   codes?: string[]; // consumed one per next_collector_code call
 } = {}) {
   const calls: string[] = [];
@@ -73,6 +75,7 @@ function fakeDb(opts: {
     [COLLECTOR_A, { display_name: 'Farah K', is_super: false }],
     [COLLECTOR_B, { display_name: 'Bala', is_super: false }],
     [OUTSIDER, { display_name: 'Olly', is_super: false }],
+    [ADMIN_B, { display_name: 'Bea', is_super: false }],
   ]);
   const members: Member[] = [
     { project_id: PROJ_A, user_id: ADMIN_A, role: 'admin' },
@@ -80,6 +83,8 @@ function fakeDb(opts: {
     { project_id: PROJ_B, user_id: COLLECTOR_A, role: 'user' },
     { project_id: PROJ_B, user_id: COLLECTOR_B, role: 'user' },
     { project_id: PROJ_C, user_id: OUTSIDER, role: 'user' },
+    { project_id: PROJ_B, user_id: ADMIN_B, role: 'admin' },
+    { project_id: PROJ_A, user_id: ADMIN_B, role: 'user' },
   ];
   const projects = new Map([[PROJ_A, ORG], [PROJ_B, ORG], [PROJ_C, OTHER_ORG]]);
   const profileInserts: Record<string, unknown>[] = [];
@@ -144,6 +149,7 @@ function fakeDb(opts: {
     },
     insertMember: (row) => {
       calls.push('insertMember');
+      if (opts.throwOnMemberInsert) throw new Error('db down');
       memberInserts.push(row);
       return Promise.resolve(memberErrors.shift() ?? null);
     },
@@ -447,5 +453,48 @@ Deno.test('unknown_action_and_bad_body_are_400', async () => {
   for (const body of [{ action: 'nope' }, undefined, 'x', []]) {
     const { res } = await call(body, { sub: SUPER });
     assertEquals(res.status, 400);
+  }
+});
+
+Deno.test('admin_cannot_reset_admin_of_other_project', async () => {
+  // ADMIN_B administers B and is also a plain user member of A.
+  const { res, json, fake } = await call(
+    { action: 'reset_password', user_id: ADMIN_B, temp_password: 'new-temp-9' },
+    { sub: ADMIN_A },
+  );
+  assertEquals(res.status, 403);
+  assertEquals(json, { error: 'forbidden' });
+  assert(!fake.calls.includes('updateUserById'));
+});
+
+Deno.test('admin_cannot_add_admin_of_other_project', async () => {
+  const { res, json, fake } = await call(
+    { action: 'add_member', project_id: PROJ_A, user_id: ADMIN_B, role: 'user' },
+    { sub: ADMIN_A },
+  );
+  assertEquals(res.status, 403);
+  assertEquals(json, { error: 'forbidden' });
+  assertEquals(fake.memberInserts.length, 0);
+});
+
+Deno.test('create_rolls_back_on_thrown_error', async () => {
+  const fake = fakeDb({ throwOnMemberInsert: true });
+  const { res } = await call(staffBody, { sub: ADMIN_A }, fake);
+  assertEquals(res.status, 500);
+  assert(fake.calls.includes(`deleteUser:${NEW_ID}`));
+});
+
+Deno.test('create_rejects_staff_id_with_email_or_at_sign', async () => {
+  for (
+    const extra of [
+      { email: 'a@example.com' },
+      { staff_id: 'ar@01' },
+    ]
+  ) {
+    const { res, fake } = await call({ ...staffBody, ...extra }, {
+      sub: ADMIN_A,
+    });
+    assertEquals(res.status, 400);
+    assert(!fake.calls.includes('createUser'));
   }
 });
