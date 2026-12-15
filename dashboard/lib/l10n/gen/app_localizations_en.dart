@@ -195,4 +195,270 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signOut => 'Sign out';
+
+  @override
+  String get brandTagline => 'Tree Inventory';
+
+  @override
+  String get navOverview => 'Overview';
+
+  @override
+  String get navRecords => 'Map & tree records';
+
+  @override
+  String get navReviewQueue => 'Review queue';
+
+  @override
+  String get navMyFixes => 'My fixes';
+
+  @override
+  String get navPeople => 'Users & access';
+
+  @override
+  String get navMain => 'Main';
+
+  @override
+  String get scopeLabelAll => 'Scope';
+
+  @override
+  String get scopeLabelProject => 'Project';
+
+  @override
+  String get scopeAllProjects => 'All projects';
+
+  @override
+  String get roleSuperAdmin => 'Super Admin';
+
+  @override
+  String get roleAdmin => 'Admin';
+
+  @override
+  String get roleUser => 'User';
+
+  @override
+  String roleInScope(String role, String scope) {
+    return '$role · $scope';
+  }
+
+  @override
+  String get statusApproved => 'Approved';
+
+  @override
+  String get statusNew => 'New';
+
+  @override
+  String get statusQcFlag => 'QC flag';
+
+  @override
+  String get statusSentBack => 'Sent back';
+
+  @override
+  String chipAll(int count) {
+    return 'All $count';
+  }
+
+  @override
+  String chipStatus(String label, int count) {
+    return '$label $count';
+  }
+
+  @override
+  String get recordsTitle => 'Tree records';
+
+  @override
+  String reviewQueueSubtitle(String scope) {
+    return '$scope · waiting for review, oldest synced first';
+  }
+
+  @override
+  String recordsSubtitle(String scope, int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString trees',
+      one: '1 tree',
+    );
+    return '$scope · $_temp0';
+  }
+
+  @override
+  String get filterZone => 'Zone';
+
+  @override
+  String get allZones => 'All zones';
+
+  @override
+  String get filterCollector => 'Collector';
+
+  @override
+  String get allCollectors => 'All collectors';
+
+  @override
+  String get filterPeriod => 'Period';
+
+  @override
+  String get periodAllTime => 'All time';
+
+  @override
+  String get periodLast14Days => 'Last 14 days';
+
+  @override
+  String get periodLast30Days => 'Last 30 days';
+
+  @override
+  String get colTag => 'Tag';
+
+  @override
+  String get colSpecies => 'Species';
+
+  @override
+  String get colHeight => 'Height';
+
+  @override
+  String get colDbh => 'DBH';
+
+  @override
+  String get colCollector => 'Collector';
+
+  @override
+  String get colSynced => 'Synced';
+
+  @override
+  String get colStatus => 'Status';
+
+  @override
+  String heightValue(String metres) {
+    return '$metres m';
+  }
+
+  @override
+  String dbhValue(String cm) {
+    return '$cm cm';
+  }
+
+  @override
+  String get noValue => '—';
+
+  @override
+  String pagerShowing(int from, int to, int total) {
+    final intl.NumberFormat fromNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String fromString = fromNumberFormat.format(from);
+    final intl.NumberFormat toNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String toString = toNumberFormat.format(to);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Showing $fromString–$toString of $totalString';
+  }
+
+  @override
+  String pagerPage(int page, int pages) {
+    return 'Page $page of $pages';
+  }
+
+  @override
+  String get pagerPrevious => 'Previous page';
+
+  @override
+  String get pagerNext => 'Next page';
+
+  @override
+  String get recordsEmpty => 'No trees match these filters.';
+
+  @override
+  String get loadRetry => 'Try again';
+
+  @override
+  String mapCapNote(int shown, int total) {
+    final intl.NumberFormat shownNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String shownString = shownNumberFormat.format(shown);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Showing $shownString of $totalString on the map';
+  }
+
+  @override
+  String get mapLayersButton => 'Basemap and layers';
+
+  @override
+  String get basemapTitle => 'Basemap';
+
+  @override
+  String get basemapOsm => 'OpenStreetMap';
+
+  @override
+  String get basemapOsmNote => 'Free · no key';
+
+  @override
+  String get basemapOsmShort => 'Streets';
+
+  @override
+  String get basemapMapboxStreets => 'Mapbox Streets';
+
+  @override
+  String get basemapMapboxSatellite => 'Mapbox Satellite';
+
+  @override
+  String get basemapGoogleRoadmap => 'Google Roadmap';
+
+  @override
+  String get basemapGoogleSatellite => 'Google Satellite';
+
+  @override
+  String get basemapDrone => 'Project drone imagery';
+
+  @override
+  String get basemapGrid => 'Plain grid';
+
+  @override
+  String get basemapGridNote => 'No tiles · fastest';
+
+  @override
+  String get basemapGridShort => 'Grid';
+
+  @override
+  String get basemapNeedsKey =>
+      'Needs the organisation key, coming in a later update';
+
+  @override
+  String get mapShowOn => 'Show on map';
+
+  @override
+  String get mapZoneOutlines => 'Zone outlines';
+
+  @override
+  String get mapTreeTags => 'Tree tags';
+
+  @override
+  String get treeOpen => 'Open';
+
+  @override
+  String treeMeasures(String height, String dbh, String collector) {
+    return 'H $height · DBH $dbh · $collector';
+  }
+
+  @override
+  String treePinLabel(String tag, String status) {
+    return '$tag, $status';
+  }
+
+  @override
+  String treePlaceholder(String id) {
+    return 'Tree $id';
+  }
+
+  @override
+  String get screenComingSoon => 'This screen arrives in a later update.';
 }

@@ -10,10 +10,14 @@ import 'package:mapskart_dashboard/features/auth/no_access_screen.dart';
 import 'package:mapskart_dashboard/features/auth/reset_request_screen.dart';
 import 'package:mapskart_dashboard/features/auth/set_password_screen.dart';
 import 'package:mapskart_dashboard/features/auth/sign_in_screen.dart';
+import 'package:mapskart_dashboard/features/shell/app_shell.dart';
+import 'package:mapskart_dashboard/features/trees/trees_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 abstract final class Routes {
   static const home = '/';
+  static const trees = '/trees';
+  static const people = '/people';
   static const starting = '/starting';
   static const signIn = '/sign-in';
   static const reset = '/reset';
@@ -23,6 +27,9 @@ abstract final class Routes {
   static const mfaEnrol = '/mfa-enrol';
   static const noAccess = '/no-access';
   static const loadFailed = '/load-failed';
+
+  /// One tree's review page.
+  static String tree(String id) => '$trees/${Uri.encodeComponent(id)}';
 }
 
 /// Reachable in any stage.
@@ -81,10 +88,35 @@ final routerProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) =>
         redirectFor(ref.read(authControllerProvider).value, state.uri.path),
     routes: [
-      _route(
-        Routes.home,
-        (context) =>
-            Scaffold(body: Center(child: Text(context.l10n.homePlaceholder))),
+      ShellRoute(
+        pageBuilder: (context, state, child) =>
+            NoTransitionPage(child: AppShell(child: child)),
+        routes: [
+          // Overview: Task 7.
+          _route(
+            Routes.home,
+            (context) => Center(child: Text(context.l10n.homePlaceholder)),
+          ),
+          _route(Routes.trees, (_) => const TreesScreen()),
+          // Tree review: Task 8.
+          GoRoute(
+            path: '${Routes.trees}/:id',
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: Center(
+                key: const Key('treePlaceholder'),
+                child: Text(
+                  context.l10n.treePlaceholder(state.pathParameters['id']!),
+                ),
+              ),
+            ),
+          ),
+          // Users & access: Task 9.
+          _route(
+            Routes.people,
+            (context) => Center(child: Text(context.l10n.screenComingSoon)),
+          ),
+        ],
       ),
       _route(
         Routes.starting,

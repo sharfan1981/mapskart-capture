@@ -6,21 +6,37 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mapskart_dashboard/core/router.dart';
 import 'package:mapskart_dashboard/features/auth/auth_controller.dart';
+import 'package:mapskart_dashboard/features/trees/tree_map.dart';
+import 'package:mapskart_dashboard/features/trees/trees_providers.dart';
 import 'package:mapskart_dashboard/l10n/gen/app_localizations.dart';
 import 'package:mapskart_ui/mapskart_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'fake_auth_api.dart';
+import 'fake_trees_api.dart';
 
 /// Pumps the real router over [api], so redirects by stage are tested.
-Future<void> pumpRouterApp(WidgetTester tester, FakeAuthApi api) async {
+/// The screens read trees from [trees] (a default fake when null). Maps
+/// start on the plain grid so tests fetch no tiles.
+Future<void> pumpRouterApp(
+  WidgetTester tester,
+  FakeAuthApi api, {
+  FakeTreesApi? trees,
+  Size size = const Size(1440, 900),
+}) async {
   tester.view
-    ..physicalSize = const Size(1440, 900)
+    ..physicalSize = size
     ..devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [authApiProvider.overrideWithValue(api)],
+      overrides: [
+        authApiProvider.overrideWithValue(api),
+        treesApiProvider.overrideWithValue(trees ?? FakeTreesApi()),
+        baseMapProvider.overrideWith(
+          () => BaseMapController(initial: BaseMap.offlineGrid),
+        ),
+      ],
       child: Consumer(
         builder: (context, ref, _) => MaterialApp.router(
           theme: buildPulseTheme(),
@@ -38,3 +54,19 @@ Future<void> pumpRouterApp(WidgetTester tester, FakeAuthApi api) async {
   );
   await tester.pumpAndSettle();
 }
+
+/// Navigates the app pumped by [pumpRouterApp] to [location].
+Future<void> goTo(WidgetTester tester, String location) async {
+  ProviderScope.containerOf(tester.element(find.byType(MaterialApp)))
+      .read(routerProvider)
+      .go(location);
+  await tester.pumpAndSettle();
+}
+
+/// The location the router shows now.
+Uri currentUri(WidgetTester tester) =>
+    ProviderScope.containerOf(tester.element(find.byType(MaterialApp)))
+        .read(routerProvider)
+        .routerDelegate
+        .currentConfiguration
+        .uri;

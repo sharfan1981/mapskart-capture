@@ -432,6 +432,426 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign out'**
   String get signOut;
+
+  /// No description provided for @brandTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Tree Inventory'**
+  String get brandTagline;
+
+  /// No description provided for @navOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get navOverview;
+
+  /// No description provided for @navRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Map & tree records'**
+  String get navRecords;
+
+  /// No description provided for @navReviewQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Review queue'**
+  String get navReviewQueue;
+
+  /// No description provided for @navMyFixes.
+  ///
+  /// In en, this message translates to:
+  /// **'My fixes'**
+  String get navMyFixes;
+
+  /// No description provided for @navPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Users & access'**
+  String get navPeople;
+
+  /// No description provided for @navMain.
+  ///
+  /// In en, this message translates to:
+  /// **'Main'**
+  String get navMain;
+
+  /// No description provided for @scopeLabelAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Scope'**
+  String get scopeLabelAll;
+
+  /// No description provided for @scopeLabelProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get scopeLabelProject;
+
+  /// No description provided for @scopeAllProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'All projects'**
+  String get scopeAllProjects;
+
+  /// No description provided for @roleSuperAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Super Admin'**
+  String get roleSuperAdmin;
+
+  /// No description provided for @roleAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get roleAdmin;
+
+  /// No description provided for @roleUser.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get roleUser;
+
+  /// No description provided for @roleInScope.
+  ///
+  /// In en, this message translates to:
+  /// **'{role} · {scope}'**
+  String roleInScope(String role, String scope);
+
+  /// No description provided for @statusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get statusApproved;
+
+  /// No description provided for @statusNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get statusNew;
+
+  /// No description provided for @statusQcFlag.
+  ///
+  /// In en, this message translates to:
+  /// **'QC flag'**
+  String get statusQcFlag;
+
+  /// No description provided for @statusSentBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent back'**
+  String get statusSentBack;
+
+  /// No description provided for @chipAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count}'**
+  String chipAll(int count);
+
+  /// No description provided for @chipStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} {count}'**
+  String chipStatus(String label, int count);
+
+  /// No description provided for @recordsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tree records'**
+  String get recordsTitle;
+
+  /// No description provided for @reviewQueueSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{scope} · waiting for review, oldest synced first'**
+  String reviewQueueSubtitle(String scope);
+
+  /// No description provided for @recordsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{scope} · {count, plural, =1{1 tree} other{{count} trees}}'**
+  String recordsSubtitle(String scope, int count);
+
+  /// No description provided for @filterZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Zone'**
+  String get filterZone;
+
+  /// No description provided for @allZones.
+  ///
+  /// In en, this message translates to:
+  /// **'All zones'**
+  String get allZones;
+
+  /// No description provided for @filterCollector.
+  ///
+  /// In en, this message translates to:
+  /// **'Collector'**
+  String get filterCollector;
+
+  /// No description provided for @allCollectors.
+  ///
+  /// In en, this message translates to:
+  /// **'All collectors'**
+  String get allCollectors;
+
+  /// No description provided for @filterPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get filterPeriod;
+
+  /// No description provided for @periodAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get periodAllTime;
+
+  /// No description provided for @periodLast14Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 14 days'**
+  String get periodLast14Days;
+
+  /// No description provided for @periodLast30Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get periodLast30Days;
+
+  /// No description provided for @colTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag'**
+  String get colTag;
+
+  /// No description provided for @colSpecies.
+  ///
+  /// In en, this message translates to:
+  /// **'Species'**
+  String get colSpecies;
+
+  /// No description provided for @colHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Height'**
+  String get colHeight;
+
+  /// No description provided for @colDbh.
+  ///
+  /// In en, this message translates to:
+  /// **'DBH'**
+  String get colDbh;
+
+  /// No description provided for @colCollector.
+  ///
+  /// In en, this message translates to:
+  /// **'Collector'**
+  String get colCollector;
+
+  /// No description provided for @colSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced'**
+  String get colSynced;
+
+  /// No description provided for @colStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get colStatus;
+
+  /// No description provided for @heightValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{metres} m'**
+  String heightValue(String metres);
+
+  /// No description provided for @dbhValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{cm} cm'**
+  String dbhValue(String cm);
+
+  /// No description provided for @noValue.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get noValue;
+
+  /// No description provided for @pagerShowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {from}–{to} of {total}'**
+  String pagerShowing(int from, int to, int total);
+
+  /// No description provided for @pagerPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {pages}'**
+  String pagerPage(int page, int pages);
+
+  /// No description provided for @pagerPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get pagerPrevious;
+
+  /// No description provided for @pagerNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get pagerNext;
+
+  /// No description provided for @recordsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No trees match these filters.'**
+  String get recordsEmpty;
+
+  /// No description provided for @loadRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get loadRetry;
+
+  /// No description provided for @mapCapNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {shown} of {total} on the map'**
+  String mapCapNote(int shown, int total);
+
+  /// No description provided for @mapLayersButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Basemap and layers'**
+  String get mapLayersButton;
+
+  /// No description provided for @basemapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Basemap'**
+  String get basemapTitle;
+
+  /// No description provided for @basemapOsm.
+  ///
+  /// In en, this message translates to:
+  /// **'OpenStreetMap'**
+  String get basemapOsm;
+
+  /// No description provided for @basemapOsmNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Free · no key'**
+  String get basemapOsmNote;
+
+  /// No description provided for @basemapOsmShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Streets'**
+  String get basemapOsmShort;
+
+  /// No description provided for @basemapMapboxStreets.
+  ///
+  /// In en, this message translates to:
+  /// **'Mapbox Streets'**
+  String get basemapMapboxStreets;
+
+  /// No description provided for @basemapMapboxSatellite.
+  ///
+  /// In en, this message translates to:
+  /// **'Mapbox Satellite'**
+  String get basemapMapboxSatellite;
+
+  /// No description provided for @basemapGoogleRoadmap.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Roadmap'**
+  String get basemapGoogleRoadmap;
+
+  /// No description provided for @basemapGoogleSatellite.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Satellite'**
+  String get basemapGoogleSatellite;
+
+  /// No description provided for @basemapDrone.
+  ///
+  /// In en, this message translates to:
+  /// **'Project drone imagery'**
+  String get basemapDrone;
+
+  /// No description provided for @basemapGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain grid'**
+  String get basemapGrid;
+
+  /// No description provided for @basemapGridNote.
+  ///
+  /// In en, this message translates to:
+  /// **'No tiles · fastest'**
+  String get basemapGridNote;
+
+  /// No description provided for @basemapGridShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid'**
+  String get basemapGridShort;
+
+  /// No description provided for @basemapNeedsKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs the organisation key, coming in a later update'**
+  String get basemapNeedsKey;
+
+  /// No description provided for @mapShowOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on map'**
+  String get mapShowOn;
+
+  /// No description provided for @mapZoneOutlines.
+  ///
+  /// In en, this message translates to:
+  /// **'Zone outlines'**
+  String get mapZoneOutlines;
+
+  /// No description provided for @mapTreeTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tree tags'**
+  String get mapTreeTags;
+
+  /// No description provided for @treeOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get treeOpen;
+
+  /// No description provided for @treeMeasures.
+  ///
+  /// In en, this message translates to:
+  /// **'H {height} · DBH {dbh} · {collector}'**
+  String treeMeasures(String height, String dbh, String collector);
+
+  /// No description provided for @treePinLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{tag}, {status}'**
+  String treePinLabel(String tag, String status);
+
+  /// No description provided for @treePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Tree {id}'**
+  String treePlaceholder(String id);
+
+  /// No description provided for @screenComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'This screen arrives in a later update.'**
+  String get screenComingSoon;
 }
 
 class _AppLocalizationsDelegate

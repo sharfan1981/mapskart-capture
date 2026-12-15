@@ -56,5 +56,202 @@
   "setPasswordLinkExpired": "This link has expired or was already used. Ask for a new one.",
   "noAccessTitle": "No project access yet",
   "noAccessBody": "Your account isn't on any project. Ask a project Admin to add you.",
-  "signOut": "Sign out"
+  "signOut": "Sign out",
+  "brandTagline": "Tree Inventory",
+  "navOverview": "Overview",
+  "navRecords": "Map & tree records",
+  "navReviewQueue": "Review queue",
+  "navMyFixes": "My fixes",
+  "navPeople": "Users & access",
+  "navMain": "Main",
+  "scopeLabelAll": "Scope",
+  "scopeLabelProject": "Project",
+  "scopeAllProjects": "All projects",
+  "roleSuperAdmin": "Super Admin",
+  "roleAdmin": "Admin",
+  "roleUser": "User",
+  "roleInScope": "{role} · {scope}",
+  "@roleInScope": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      },
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "statusApproved": "Approved",
+  "statusNew": "New",
+  "statusQcFlag": "QC flag",
+  "statusSentBack": "Sent back",
+  "chipAll": "All {count}",
+  "@chipAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chipStatus": "{label} {count}",
+  "@chipStatus": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsTitle": "Tree records",
+  "reviewQueueSubtitle": "{scope} · waiting for review, oldest synced first",
+  "@reviewQueueSubtitle": {
+    "placeholders": {
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsSubtitle": "{scope} · {count, plural, =1{1 tree} other{{count} trees}}",
+  "@recordsSubtitle": {
+    "placeholders": {
+      "scope": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "filterZone": "Zone",
+  "allZones": "All zones",
+  "filterCollector": "Collector",
+  "allCollectors": "All collectors",
+  "filterPeriod": "Period",
+  "periodAllTime": "All time",
+  "periodLast14Days": "Last 14 days",
+  "periodLast30Days": "Last 30 days",
+  "colTag": "Tag",
+  "colSpecies": "Species",
+  "colHeight": "Height",
+  "colDbh": "DBH",
+  "colCollector": "Collector",
+  "colSynced": "Synced",
+  "colStatus": "Status",
+  "heightValue": "{metres} m",
+  "@heightValue": {
+    "placeholders": {
+      "metres": {
+        "type": "String"
+      }
+    }
+  },
+  "dbhValue": "{cm} cm",
+  "@dbhValue": {
+    "placeholders": {
+      "cm": {
+        "type": "String"
+      }
+    }
+  },
+  "noValue": "—",
+  "pagerShowing": "Showing {from}–{to} of {total}",
+  "@pagerShowing": {
+    "placeholders": {
+      "from": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "to": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "pagerPage": "Page {page} of {pages}",
+  "@pagerPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "pagerPrevious": "Previous page",
+  "pagerNext": "Next page",
+  "recordsEmpty": "No trees match these filters.",
+  "loadRetry": "Try again",
+  "mapCapNote": "Showing {shown} of {total} on the map",
+  "@mapCapNote": {
+    "placeholders": {
+      "shown": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "mapLayersButton": "Basemap and layers",
+  "basemapTitle": "Basemap",
+  "basemapOsm": "OpenStreetMap",
+  "basemapOsmNote": "Free · no key",
+  "basemapOsmShort": "Streets",
+  "basemapMapboxStreets": "Mapbox Streets",
+  "basemapMapboxSatellite": "Mapbox Satellite",
+  "basemapGoogleRoadmap": "Google Roadmap",
+  "basemapGoogleSatellite": "Google Satellite",
+  "basemapDrone": "Project drone imagery",
+  "basemapGrid": "Plain grid",
+  "basemapGridNote": "No tiles · fastest",
+  "basemapGridShort": "Grid",
+  "basemapNeedsKey": "Needs the organisation key, coming in a later update",
+  "mapShowOn": "Show on map",
+  "mapZoneOutlines": "Zone outlines",
+  "mapTreeTags": "Tree tags",
+  "treeOpen": "Open",
+  "treeMeasures": "H {height} · DBH {dbh} · {collector}",
+  "@treeMeasures": {
+    "placeholders": {
+      "height": {
+        "type": "String"
+      },
+      "dbh": {
+        "type": "String"
+      },
+      "collector": {
+        "type": "String"
+      }
+    }
+  },
+  "treePinLabel": "{tag}, {status}",
+  "@treePinLabel": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "treePlaceholder": "Tree {id}",
+  "@treePlaceholder": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "screenComingSoon": "This screen arrives in a later update."
 }
