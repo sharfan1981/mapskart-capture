@@ -1,12 +1,20 @@
-# Builds the Flutter web apps and publishes them to GitHub Pages on every push
-# to main: the phone app at /<repo>/ and the dashboard at /<repo>/dashboard/. It gets no Pl@ntNet key: anything in a web bundle is readable by
-# visitors, so the site has no photo ID and uses the offline species list.
-# (Builds with a server identify species through the plantnet_identify Edge
-# Function instead; see supabase/README.md.)
-# MAPBOX_ACCESS_TOKEN and GOOGLE_MAPS_API_KEY secrets enable those base maps;
-# without them the map offers OpenStreetMap and the offline grid only.
+# Builds the Flutter web apps and publishes them to GitHub Pages on every
+# push to main: the phone app at /<repo>/ and the dashboard at
+# /<repo>/dashboard/.
+#
+# The phone app gets no Pl@ntNet key: anything in a web bundle is readable
+# by visitors, so the site has no photo ID and uses the offline species
+# list. (Builds with a server identify species through the plantnet_identify
+# Edge Function instead; see supabase/README.md.)
+#
+# MAPBOX_ACCESS_TOKEN and GOOGLE_MAPS_API_KEY secrets enable those base maps
+# in the phone app; without them the map offers OpenStreetMap and the
+# offline grid only.
+#
 # The dashboard gets only SUPABASE_URL and SUPABASE_ANON_KEY (public by
-# design): no map or Pl@ntNet key ever goes into its bundle.
+# design); no map or Pl@ntNet key ever goes into its bundle. The build
+# fails if either is missing.
+#
 # The SQL tests and Deno tests need a database or Deno, so CI skips them.
 name: Deploy web
 
@@ -41,6 +49,9 @@ jobs:
       - name: flutter test (dashboard)
         working-directory: dashboard
         run: flutter test
+      - name: flutter test (mapskart_core)
+        working-directory: packages/mapskart_core
+        run: flutter test
       - name: flutter build web
         env:
           MAPBOX_ACCESS_TOKEN: ${{ secrets.MAPBOX_ACCESS_TOKEN }}
@@ -50,6 +61,17 @@ jobs:
           flutter build web --release --base-href "$BASE_HREF"
           --dart-define=MAPBOX_ACCESS_TOKEN="$MAPBOX_ACCESS_TOKEN"
           --dart-define=GOOGLE_MAPS_API_KEY="$GOOGLE_MAPS_API_KEY"
+      - name: Check the dashboard secrets
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          for name in SUPABASE_URL SUPABASE_ANON_KEY; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Repo secret $name is empty. Add it under Settings > Secrets and variables > Actions, or the dashboard would deploy unconfigured."
+              exit 1
+            fi
+          done
       - name: flutter build web (dashboard)
         working-directory: dashboard
         env:

@@ -811,8 +811,8 @@ Items found while building M1 that were left for later.
 
 ### Check on the live project
 
-- Invitation link to the bare dashboard origin (implicit flow) creates a session and lands on "Choose a new password".
-- Password-reset link to `/#/set-password` works (PKCE, same browser); both URLs are in the Supabase redirect allow-list.
+- Invitation link to the dashboard address (implicit flow) creates a session and lands on "Choose a new password".
+- Password-reset link to `<dashboard>/#/set-password` works (PKCE, same browser). Both `https://<user>.github.io/<repo>/dashboard/` and `.../dashboard/#/set-password` (or `.../dashboard/**`) are in the Supabase redirect allow-list; check both links.
 - An Admin can change their password at 2-step (aal2) level.
 - Signed photo URLs load in the browser (Storage CORS).
 - The `organs` text-array insert and the name embeds work against the real schema.

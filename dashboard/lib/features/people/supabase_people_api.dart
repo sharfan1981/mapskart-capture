@@ -1,5 +1,6 @@
 import 'package:mapskart_core/mapskart_core.dart';
 import 'package:mapskart_dashboard/core/api_failure.dart';
+import 'package:mapskart_dashboard/core/app_base_url.dart';
 import 'package:mapskart_dashboard/features/people/people_api.dart';
 import 'package:mapskart_dashboard/features/shell/scope_controller.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -221,6 +222,7 @@ class SupabasePeopleApi implements PeopleApi {
       'staff_id': ?person.staffId,
       'temp_password': ?person.tempPassword,
       'email': ?person.email,
+      if (person.email != null) 'redirect_to': ?appBaseUrl(Uri.base),
     });
     final userId = data['user_id'];
     final code = data['collector_code'];

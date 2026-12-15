@@ -302,6 +302,42 @@ Deno.test('create_collector_email_invites', async () => {
   assertEquals(fake.profileInserts[0].must_change_password, true);
 });
 
+Deno.test('invite_redirect_to_on_same_origin_is_used', async () => {
+  const { fake } = await call(
+    {
+      action: 'create_collector',
+      project_id: PROJ_A,
+      display_name: 'Farah Kamal',
+      role: 'user',
+      email: 'farah@example.com',
+      redirect_to: 'https://dash.example.com/repo/dashboard/',
+    },
+    { sub: ADMIN_A },
+  );
+  assertEquals(
+    fake.invited[0].options.redirectTo,
+    'https://dash.example.com/repo/dashboard/',
+  );
+});
+
+Deno.test('invite_redirect_to_on_other_origin_is_ignored', async () => {
+  const { fake } = await call(
+    {
+      action: 'create_collector',
+      project_id: PROJ_A,
+      display_name: 'Farah Kamal',
+      role: 'user',
+      email: 'farah@example.com',
+      redirect_to: 'https://evil.example.net/phish/',
+    },
+    { sub: ADMIN_A },
+  );
+  assertEquals(
+    fake.invited[0].options.redirectTo,
+    'https://dash.example.com/',
+  );
+});
+
 Deno.test('create_collector_needs_password_or_email', async () => {
   const { res, json } = await call(
     { ...staffBody, temp_password: undefined },

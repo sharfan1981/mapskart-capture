@@ -2,21 +2,19 @@ import 'dart:async';
 
 import 'package:mapskart_core/mapskart_core.dart';
 import 'package:mapskart_dashboard/core/api_failure.dart';
+import 'package:mapskart_dashboard/core/app_base_url.dart';
 import 'package:mapskart_dashboard/features/auth/auth_api.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// [AuthApi] on Supabase Auth, `profiles` and the `my_projects()` RPC.
 class SupabaseAuthApi implements AuthApi {
-  SupabaseAuthApi(this._client, {String? Function()? redirectOrigin})
-    : _redirectOrigin = redirectOrigin ?? _currentOrigin;
+  SupabaseAuthApi(this._client, {String? Function()? redirectBase})
+    : _redirectBase = redirectBase ?? _currentBase;
 
   final SupabaseClient _client;
-  final String? Function() _redirectOrigin;
+  final String? Function() _redirectBase;
 
-  static String? _currentOrigin() {
-    final base = Uri.base;
-    return base.scheme == 'http' || base.scheme == 'https' ? base.origin : null;
-  }
+  static String? _currentBase() => appBaseUrl(Uri.base);
 
   GoTrueClient get _auth => _client.auth;
 
@@ -86,8 +84,8 @@ class SupabaseAuthApi implements AuthApi {
   Future<Result<void, ApiFailure>> sendReset(String email) => _guard(
     () => _auth.resetPasswordForEmail(
       email.trim(),
-      redirectTo: switch (_redirectOrigin()) {
-        final origin? => '$origin/#/set-password',
+      redirectTo: switch (_redirectBase()) {
+        final base? => '$base#/set-password',
         null => null,
       },
     ),

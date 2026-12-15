@@ -100,16 +100,16 @@ and served at `https://<user>.github.io/<repo>/dashboard/`.
 One-time setup (yours to do; none of it is in the repo):
 
 1. **Supabase, Authentication > URL Configuration > Redirect URLs.** Add
-   - `https://<user>.github.io/<repo>/dashboard/**` (covers the bare
-     address that invitation emails use, and `/#/set-password` for password
-     reset links)
-   - `http://localhost:*/**` (for local runs)
+   - `https://<user>.github.io/<repo>/dashboard/` (invitation emails)
+   - `https://<user>.github.io/<repo>/dashboard/#/set-password` (password
+     reset emails)
+   - `http://localhost:<port>/` and `http://localhost:<port>/#/set-password`
+     for the port you run on (or `http://localhost:*/**` for any port)
 
-   `*` matches within one path part and `**` matches anything, so these two
-   cover every link the dashboard sends. If you prefer exact entries, list
-   `https://<user>.github.io/<repo>/dashboard/` and
-   `https://<user>.github.io/<repo>/dashboard/#/set-password`. A reset link
-   must be opened in the same browser that asked for it.
+   The shorter alternative is the wildcard
+   `https://<user>.github.io/<repo>/dashboard/**`, which covers both Pages
+   links. A reset link must be opened in the same browser that asked for
+   it. Check both links (an invitation and a reset) in the live check.
 2. **Supabase, Authentication > Multi-Factor:** TOTP enabled.
 3. **GitHub repo secrets** (Settings > Secrets and variables > Actions):
    `SUPABASE_URL` and `SUPABASE_ANON_KEY` (the publishable key, which is

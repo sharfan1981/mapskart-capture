@@ -5,6 +5,7 @@
 //
 // Body: {action, ...}
 // - create_collector {project_id, display_name, role, staff_id?, email?,
+//   redirect_to? (invites only; used when on the caller's Origin),
 //   temp_password?}: either staff_id + temp_password (an account without a
 //   mailbox, forced to change the password at first sign-in) or email
 //   without a password (an invitation by email).
@@ -304,9 +305,19 @@ async function createCollector(
     try {
       const o = origin === null ? null : new URL(origin);
       if (o !== null && (o.protocol === 'https:' || o.protocol === 'http:')) {
-        // The bare origin: the invite link signs the person in, and the
-        // dashboard then sends them to choose a password.
+        // The invite link signs the person in, and the dashboard then sends
+        // them to choose a password. Use the dashboard's own address
+        // (`redirect_to`) only when it is on the caller's origin, so the
+        // function is not an open redirect; else the bare origin.
         redirectTo = `${o.origin}/`;
+        if (typeof body.redirect_to === 'string') {
+          try {
+            const r = new URL(body.redirect_to);
+            if (r.origin === o.origin) redirectTo = r.origin + r.pathname;
+          } catch {
+            // Keep the bare origin.
+          }
+        }
       }
     } catch {
       redirectTo = undefined;
