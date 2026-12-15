@@ -1,0 +1,7 @@
+{
+  "@@locale": "en",
+  "appName": "Mapskart Capture dashboard",
+  "unconfiguredTitle": "This build has no server configured",
+  "unconfiguredBody": "Build the dashboard with SUPABASE_URL and SUPABASE_ANON_KEY defined, for example with --dart-define-from-file=../config/secrets.json.",
+  "homePlaceholder": "Dashboard"
+}

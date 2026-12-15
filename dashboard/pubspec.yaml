@@ -1,0 +1,38 @@
+name: mapskart_dashboard
+description: "Mapskart Capture web dashboard: review trees, manage people and access."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.14.3
+
+resolution: workspace
+
+dependencies:
+  cupertino_ui: ^1.1.8
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_map: ^8.4.0
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.2.0
+  http: ^1.7.0
+  intl: ^0.20.3
+  latlong2: ^0.10.1
+  mapskart_core:
+    path: ../packages/mapskart_core
+  mapskart_ui:
+    path: ../packages/mapskart_ui
+  material_ui: ^1.1.0
+  qr_flutter: ^4.1.0
+  supabase_flutter: ^2.18.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^11.1.0
+
+flutter:
+  generate: true
+  uses-material-design: true
