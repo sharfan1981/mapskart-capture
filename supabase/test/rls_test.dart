@@ -515,6 +515,26 @@ void main() {
       expect(counts.values.toSet(), {0}, reason: '$counts');
     });
 
+    // Edge Functions write with the service role. It bypasses RLS but still
+    // needs table privileges, which hosted projects no longer grant it by
+    // default.
+    test('service_role_can_read_and_write_every_table', () async {
+      final missing = await asUser(null, (tx) async {
+        final out = <String>[];
+        for (final name in _relations) {
+          for (final p in const ['select', 'insert', 'update', 'delete']) {
+            final rows = await tx.execute(
+              "select has_table_privilege('service_role', 'public.$name', "
+              "'$p')",
+            );
+            if (rows.first.first != true) out.add('$name:$p');
+          }
+        }
+        return out;
+      });
+      expect(missing, isEmpty);
+    });
+
     test('user_cannot_write_trees_directly', () async {
       await expectLater(
         asUser(userA, (tx) async {
