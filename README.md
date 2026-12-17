@@ -99,6 +99,16 @@ page.
 The live site is built by the same GitHub Pages workflow as the phone app
 and served at `https://<user>.github.io/<repo>/dashboard/`.
 
+Deploy order for a change that touches the phone, the server and the
+dashboard: push the migration first (`supabase db push`), then redeploy
+the dashboard, then release phone builds, including the GitHub Pages web
+phone build.
+
+- The species-check trigger has no backfill: checks synced before the
+  migration reach `species_checks` only when their tree is pushed again.
+- The dashboard deployed today has the old core, which throws on a `leaf`
+  photo key and hides that record.
+
 One-time setup (yours to do; none of it is in the repo):
 
 1. **Supabase, Authentication > URL Configuration > Redirect URLs.** Add

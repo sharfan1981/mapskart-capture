@@ -35,7 +35,8 @@ class SyncLedger {
           key as String: (value as Map).cast<String, Object?>(),
       };
     } on Object {
-      // Losing the ledger only costs re-uploads; records are untouched.
+      // Losing the ledger costs re-uploads and the `accepted` marks (which
+      // guard deletion; sync backfills them for synced records).
       return {};
     }
   }

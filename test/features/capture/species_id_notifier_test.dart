@@ -11,6 +11,7 @@ import 'package:mapskart_capture/features/capture/services/camera_service.dart';
 import 'package:mapskart_capture/features/capture/services/species_identifier.dart';
 import 'package:mapskart_capture/features/trees/data/photo_storage_memory.dart';
 import 'package:mapskart_capture/features/trees/data/tree_repository.dart';
+import 'package:mapskart_capture/features/trees/data/tree_store.dart';
 import 'package:mapskart_core/mapskart_core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -48,6 +49,30 @@ class _Identifier implements SpeciesIdentifier {
   ) async => result;
 }
 
+/// Stores photos in memory, or fails every save while [failing].
+class _Storage extends MemoryPhotoStorage {
+  bool failing = false;
+  @override
+  Future<Result<String, PersistFailure>> save(
+    Uint8List bytes,
+    String key,
+  ) async => failing
+      ? const Err(PersistFailure('disk_full'))
+      : await super.save(bytes, key);
+}
+
+class _CountingIdentifier extends _Identifier {
+  _CountingIdentifier() : super(const Ok(_two));
+  int calls = 0;
+  @override
+  Future<Result<List<SpeciesSuggestion>, IdentifyFailure>> identifyLeaf(
+    Uint8List jpeg,
+  ) async {
+    calls++;
+    return await super.identifyLeaf(jpeg);
+  }
+}
+
 const _two = [
   SpeciesSuggestion(scientificName: 'Pterocarpus indicus', score: 0.62),
   SpeciesSuggestion(
@@ -61,18 +86,20 @@ void main() {
   late ProviderContainer container;
   late FixedClock clock;
   late _Identifier identifier;
+  late _Storage storage;
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({'session.v2': _session});
     final prefs = await SharedPreferences.getInstance();
     clock = FixedClock();
-    identifier = _Identifier(const Ok(_two));
+    identifier = _CountingIdentifier();
+    storage = _Storage();
     container = ProviderContainer(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
         clockProvider.overrideWithValue(clock),
         cameraServiceProvider.overrideWithValue(_Camera()),
-        photoStorageProvider.overrideWithValue(MemoryPhotoStorage()),
+        photoStorageProvider.overrideWithValue(storage),
         speciesIdentifierProvider.overrideWith((ref) => identifier),
       ],
     );
@@ -128,19 +155,36 @@ void main() {
     expect(record().plantNetCheck, isNull);
   });
 
-  test('error_after_a_good_check_keeps_the_old_check', () async {
+  test('retake_then_error_clears_the_old_check', () async {
     container.listen(speciesIdProvider, (_, _) {});
     final notifier = container.read(speciesIdProvider.notifier);
     await notifier.identify();
-    final before = record().plantNetCheck;
+    expect(record().plantNetCheck, isNotNull);
     clock.advance(const Duration(seconds: 5));
     identifier.result = const Err(IdentifyFailure('offline'));
     await notifier.identify();
 
-    expect(record().plantNetCheck, same(before));
+    // The check described the old photo; the new photo has none.
+    expect(record().plantNetCheck, isNull);
     expect(
       record().photos[PhotoKind.leaf],
       endsWith('${clock.now().millisecondsSinceEpoch}'),
     );
+  });
+
+  test('failed_photo_save_keeps_record_and_skips_identifier', () async {
+    container.listen(speciesIdProvider, (_, _) {});
+    final notifier = container.read(speciesIdProvider.notifier);
+    await notifier.identify();
+    final before = record();
+    clock.advance(const Duration(seconds: 5));
+    storage.failing = true;
+    await notifier.identify();
+
+    expect(record().photos[PhotoKind.leaf], before.photos[PhotoKind.leaf]);
+    expect(record().plantNetCheck, same(before.plantNetCheck));
+    expect((identifier as _CountingIdentifier).calls, 1);
+    expect(container.read(speciesIdProvider).errorCode, 'save');
+    expect(container.read(speciesIdProvider).busy, isFalse);
   });
 }

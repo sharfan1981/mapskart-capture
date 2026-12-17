@@ -90,9 +90,13 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     );
     if (ok != true || !mounted) return;
     setState(() => _saving = true);
-    final outcome = await ref.read(captureProvider.notifier).delete();
+    final DeleteOutcome outcome;
+    try {
+      outcome = await ref.read(captureProvider.notifier).delete();
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
     if (!mounted) return;
-    setState(() => _saving = false);
     switch (outcome) {
       // A sync started, or accepted the tree, while the dialog was open:
       // the button now reads "Syncing…" or is gone.

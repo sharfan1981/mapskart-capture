@@ -240,6 +240,24 @@ void main() {
         ],
   ];
 
+  test('run_marks_already_synced_records_accepted', () async {
+    final r = (await build(1)).copyWith(synced: true);
+    await seed([r]);
+    expect(ledger.accepted(r.id), isFalse);
+
+    // Nothing to push: the run still backfills the mark.
+    await service().run();
+    expect(ledger.accepted(r.id), isTrue);
+
+    // A later edit unsyncs the tree, but the server still has it.
+    final edited = await repo.put(
+      repo.byId(r.id)!.copyWith(girthCm: 99),
+      status: RecordStatus.saved,
+    );
+    expect((edited as Ok<TreeRecord, PersistFailure>).value.synced, isFalse);
+    expect(serverHasTree(repo.byId(r.id)!, ledger, ReviewStore(prefs)), isTrue);
+  });
+
   test('uploads_photos_then_pushes_and_marks_synced', () async {
     await seed([await build(1)]);
 

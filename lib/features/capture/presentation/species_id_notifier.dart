@@ -47,18 +47,32 @@ class SpeciesIdNotifier extends Notifier<SpeciesIdState> {
     }
     final now = ref.read(clockProvider).now();
     final key = photoKey(record.id, PhotoKind.leaf, now);
-    await ref.read(photoStorageProvider).save(bytes, key);
-    ref.invalidate(photoBytesProvider(key));
+    final stored = await ref.read(photoStorageProvider).save(bytes, key);
     if (!ref.mounted) return;
-    // The record keeps the photo even if the check below fails.
+    if (stored is Err) {
+      // Nothing was stored: the record keeps its old photo and check.
+      state = SpeciesIdState(
+        leafPhotoKey: state.leafPhotoKey,
+        errorCode: 'save',
+      );
+      return;
+    }
+    ref.invalidate(photoBytesProvider(key));
+    // The record keeps the new photo even if the check below fails. A check
+    // describes the photo it was run on, so the old one goes.
     ref
         .read(captureProvider.notifier)
-        .edit((r) => r.copyWith(photos: {...r.photos, PhotoKind.leaf: key}));
+        .edit(
+          (r) => r.copyWith(
+            photos: {...r.photos, PhotoKind.leaf: key},
+            plantNetCheck: null,
+          ),
+        );
     final result = await ref
         .read(speciesIdentifierProvider)
         .identifyLeaf(bytes);
     if (!ref.mounted) return;
-    // A real answer (even "no match") replaces the check; an error doesn't.
+    // A real answer (even "no match") becomes the new photo's check.
     if (result case Ok(:final value)) {
       ref
           .read(captureProvider.notifier)

@@ -150,11 +150,23 @@ class ServerSyncService implements SyncService {
   /// push and no ledger or repository marks.
   bool _stored(String id) => _repo.byId(id) != null;
 
+  /// Trees synced before the ledger's `accepted` mark existed have none; if
+  /// one is edited (which unsyncs it) it would look unknown to the server.
+  /// Marks every synced record that lacks it. Writes only when it changes.
+  Future<void> _backfillAccepted() async {
+    for (final r in _repo.all) {
+      if (r.synced && !_ledger.accepted(r.id)) {
+        await _ledger.markAccepted(r.id);
+      }
+    }
+  }
+
   /// Rejected, and not edited since.
   bool _waitsForEdit(TreeRecord r) => _ledger.activeRejection(r) != null;
 
   @override
   Future<SyncState> run() async {
+    await _backfillAccepted();
     final project = _project();
     if (project == null) return const SyncFailed('no_project');
     final userId = _user();

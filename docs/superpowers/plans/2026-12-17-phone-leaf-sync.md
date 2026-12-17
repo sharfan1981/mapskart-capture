@@ -226,8 +226,13 @@ by a new "accepted" mark in the sync ledger.
 - [ ] **Step 2:** Full run: core tests, app tests, dashboard tests,
   analyze, format.
 - [ ] **Step 3:** Commit `Docs: leaf sync and deleting unsynced trees`.
-- [ ] **Step 4 (with the user's yes):** `supabase db push --remote
-  --yes`, then a live check: capture a tree in the phone web build,
+- [ ] **Step 4 (with the user's yes):** deploy in this order: push the
+  migration first, then redeploy the dashboard, then release phone builds
+  (including the GitHub Pages web phone build). The trigger has no
+  backfill, so checks synced before the migration never reach
+  `species_checks` until the tree is pushed again; the currently deployed
+  dashboard's old core throws on a `leaf` photo key and hides the record.
+  `supabase db push --remote --yes`, then a live check: capture a tree in the phone web build,
   identify from a leaf photo, sync; the dashboard shows the leaf photo,
   "Run on the collector's phone", and a working re-check; capture and
   delete another tree before syncing.

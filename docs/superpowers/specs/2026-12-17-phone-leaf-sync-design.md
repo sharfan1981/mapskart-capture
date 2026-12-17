@@ -98,7 +98,9 @@ For the check's path to the server, two ways were weighed:
   it, the button disappears.
 - The tag number is not reused (the counter only goes up), so a deleted
   tree leaves a gap in the numbers. Reusing it could clash with a number
-  another sync already reserved.
+  another sync already reserved. The exception: deleting a never-saved
+  new capture frees its unsaved number, as abandoning a draft already
+  does. Saved trees' numbers are never reused.
 - A tree whose photos were partly uploaded before deletion leaves those
   files in storage, unlinked. Harmless; not cleaned up in this change.
 - Note for the user: with Auto-sync on and Wi-Fi, a saved tree usually
