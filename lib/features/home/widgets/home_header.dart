@@ -15,7 +15,11 @@ class HomeHeader extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final pending = ref.watch(pendingSyncProvider).length;
-    final color = pending == 0 ? PulseColors.pulseGreen : PulseColors.warning;
+    final (icon, label, color) = _pill(
+      l10n,
+      ref.watch(syncStatusProvider),
+      pending,
+    );
     return Row(
       spacing: 8,
       children: [
@@ -57,15 +61,9 @@ class HomeHeader extends ConsumerWidget {
             child: Row(
               spacing: 6,
               children: [
-                Icon(
-                  pending == 0
-                      ? Icons.cloud_done_outlined
-                      : Icons.cloud_upload_outlined,
-                  size: 14,
-                  color: color,
-                ),
+                Icon(icon, size: 14, color: color),
                 Text(
-                  pending == 0 ? l10n.allSynced : l10n.toSync(pending),
+                  label,
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -85,3 +83,40 @@ class HomeHeader extends ConsumerWidget {
     );
   }
 }
+
+/// The sync pill: a state worth showing wins over the pending count.
+(IconData, String, Color) _pill(
+  AppLocalizations l10n,
+  SyncState state,
+  int pending,
+) => switch (state) {
+  Running() => (Icons.sync, l10n.pillSyncing, PulseColors.inkMuted),
+  WaitingForWifi() => (
+    Icons.wifi_off_outlined,
+    l10n.pillWaitingForWifi,
+    PulseColors.warning,
+  ),
+  Offline() => (
+    Icons.cloud_off_outlined,
+    l10n.pillOffline,
+    PulseColors.warning,
+  ),
+  SignInAgain() => (
+    Icons.lock_outline,
+    l10n.pillSignInAgain,
+    PulseColors.danger,
+  ),
+  NeedsAttention(:final count) => (
+    Icons.error_outline,
+    l10n.pillNeedsAttention(count),
+    PulseColors.danger,
+  ),
+  Idle() || Done() || SyncFailed() =>
+    pending == 0
+        ? (Icons.cloud_done_outlined, l10n.allSynced, PulseColors.pulseGreen)
+        : (
+            Icons.cloud_upload_outlined,
+            l10n.toSync(pending),
+            PulseColors.warning,
+          ),
+};

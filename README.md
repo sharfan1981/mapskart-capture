@@ -21,8 +21,18 @@ flutter run                                 # phone / simulator (needs Xcode or 
 Leaf-photo identification uses the [Pl@ntNet API](https://my.plantnet.org)
 (Malesia flora by default; 500 free identifications a day).
 
-1. Copy `config/secrets.example.json` to `config/secrets.json` and put your key
-   in it. That file is git-ignored — never commit the key.
+- **Builds with a server** (`SUPABASE_URL` and `SUPABASE_ANON_KEY` set) send
+  photos through the `plantnet_identify` Edge Function. The key is a Supabase
+  secret, not part of the app: see `supabase/README.md`. If your
+  `config/secrets.json` still has `PLANTNET_API_KEY` from before, delete that
+  line. (A build with `SUPABASE_URL` ignores it anyway.)
+- **Builds without a server** call Pl@ntNet directly. The rest of this
+  section is about those builds.
+
+1. Copy `config/secrets.example.json` to `config/secrets.json`, leave
+   `SUPABASE_URL` and `SUPABASE_ANON_KEY` empty, and add your key as
+   `"PLANTNET_API_KEY": "..."` (the example no longer lists it). That file is
+   git-ignored — never commit it.
 2. Run or build with it:
 
 ```bash
@@ -37,8 +47,9 @@ Optional: add `"PLANTNET_PROJECT": "all"` to the file for world flora.
   `localhost`, `sharfan1981.github.io`) is added under *Authorised domains* at
   my.plantnet.org. The key is readable inside any web build, so keep it
   restricted to your domains.
-- **The live site** gets the key from the `PLANTNET_API_KEY` repository secret
-  (Settings → Secrets and variables → Actions).
+- **The live site** (GitHub Pages) is built with no Pl@ntNet key, because
+  anything in a public web bundle is readable by visitors. Photo ID there
+  reports that it isn't set up; search the offline species list instead.
 
 Checks (the PR gate):
 

@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mapskart_capture/core/routes.dart';
 import 'package:mapskart_capture/features/auth/data/auth_service.dart';
+import 'package:mapskart_capture/features/auth/presentation/change_password_screen.dart';
+import 'package:mapskart_capture/features/auth/presentation/choose_project_screen.dart';
 import 'package:mapskart_capture/features/auth/presentation/sign_in_screen.dart';
 import 'package:mapskart_capture/features/capture/presentation/capture_notifier.dart';
 import 'package:mapskart_capture/features/capture/presentation/condition_screen.dart';
@@ -16,8 +18,9 @@ import 'package:mapskart_capture/features/settings/presentation/settings_screen.
 import 'package:mapskart_core/mapskart_core.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The single app router. Signed-out users go to sign-in; capture steps
-/// need an open record.
+/// The single app router. In order: signed-out users go to sign-in, a
+/// forced password change comes next, then choosing a project; capture
+/// steps need an open record.
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
   ref
@@ -34,10 +37,15 @@ final routerProvider = Provider<GoRouter>((ref) {
     initialLocation: Routes.home,
     refreshListenable: refresh,
     redirect: (context, state) {
-      final signedIn = ref.read(sessionProvider) != null;
+      final session = ref.read(sessionProvider);
       final path = state.matchedLocation;
-      if (!signedIn) return path == Routes.signIn ? null : Routes.signIn;
-      if (path == Routes.signIn) return Routes.home;
+      String? only(String route) => path == route ? null : route;
+      if (session == null) return only(Routes.signIn);
+      if (session.mustChangePassword) return only(Routes.changePassword);
+      if (session.activeProjectId == null) return only(Routes.chooseProject);
+      if (path == Routes.signIn || path == Routes.changePassword) {
+        return Routes.home;
+      }
       if (Routes.isCapture(path) && ref.read(captureProvider) == null) {
         return Routes.home;
       }
@@ -45,6 +53,8 @@ final routerProvider = Provider<GoRouter>((ref) {
     },
     routes: [
       route(Routes.signIn, const SignInScreen()),
+      route(Routes.changePassword, const ChangePasswordScreen()),
+      route(Routes.chooseProject, const ChooseProjectScreen()),
       route(Routes.home, const HomeScreen()),
       route(Routes.map, const MapScreen()),
       route(Routes.settings, const SettingsScreen()),

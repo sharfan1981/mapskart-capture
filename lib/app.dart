@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mapskart_capture/core/l10n.dart';
 import 'package:mapskart_capture/core/router.dart';
 import 'package:mapskart_capture/core/theme/app_theme.dart';
+import 'package:mapskart_capture/features/sync/auto_sync.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MapskartCaptureApp extends ConsumerWidget {
@@ -13,6 +14,7 @@ class MapskartCaptureApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(autoSyncProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => context.l10n.appName,
       theme: buildPulseTheme(),

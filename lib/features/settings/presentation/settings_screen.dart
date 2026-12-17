@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:mapskart_capture/core/format.dart';
 import 'package:mapskart_capture/core/l10n.dart';
 import 'package:mapskart_capture/core/routes.dart';
+import 'package:mapskart_capture/core/server/server_config.dart';
 import 'package:mapskart_capture/core/theme/pulse_tokens.dart';
 import 'package:mapskart_capture/core/widgets/show_message.dart';
 import 'package:mapskart_capture/features/auth/data/auth_service.dart';
@@ -27,12 +28,25 @@ class SettingsScreen extends ConsumerWidget {
     if (!context.mounted) return;
     final l10n = context.l10n;
     showMessage(context, switch (result) {
-      Ok(:final value) => l10n.syncDone(value),
-      Err(failure: SyncFailure(code: 'not_configured')) =>
-        l10n.syncNotConfigured,
-      Err(:final failure) => l10n.syncFailed(failure.code),
+      Done(:final count) => l10n.syncDone(count),
+      Running() => l10n.syncBusy,
+      SyncFailed(code: 'not_configured') => l10n.syncNotConfigured,
+      _ => _syncDetail(l10n, result) ?? l10n.syncDone(0),
     });
   }
+
+  /// The line under "trees waiting" for states worth saying; else null.
+  static String? _syncDetail(AppLocalizations l10n, SyncState state) =>
+      switch (state) {
+        Running() => l10n.syncRunning,
+        WaitingForWifi() => l10n.syncWaitingForWifi,
+        Offline() => l10n.syncOffline,
+        SignInAgain() => l10n.syncSignInAgain,
+        NeedsAttention(:final count) => l10n.syncNeedsAttention(count),
+        SyncFailed(code: 'not_configured') => null,
+        SyncFailed(:final code) => l10n.syncFailed(code),
+        Idle() || Done() => null,
+      };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -40,6 +54,7 @@ class SettingsScreen extends ConsumerWidget {
     final s = ref.watch(settingsProvider);
     final session = ref.watch(sessionProvider);
     final pending = ref.watch(pendingSyncProvider).length;
+    final syncState = ref.watch(syncStatusProvider);
     final settings = ref.read(settingsProvider.notifier);
     return Scaffold(
       body: SafeArea(
@@ -71,7 +86,11 @@ class SettingsScreen extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: 20,
                 children: [
-                  if (session != null) ProfileCard(session: session),
+                  if (session != null)
+                    ProfileCard(
+                      session: session,
+                      onSwitchProject: () => context.go(Routes.chooseProject),
+                    ),
                   SettingsGroup(
                     title: l10n.dataAndSync,
                     children: [
@@ -90,9 +109,11 @@ class SettingsScreen extends ConsumerWidget {
                       ),
                       ActionRow(
                         label: l10n.treesWaiting(pending),
-                        detail: pending == 0
-                            ? l10n.syncStatusClear
-                            : l10n.syncStatusPending,
+                        detail:
+                            _syncDetail(l10n, syncState) ??
+                            (pending == 0
+                                ? l10n.syncStatusClear
+                                : l10n.syncStatusPending),
                         action: l10n.syncNow,
                         onPressed: () => _sync(context, ref),
                       ),
@@ -124,8 +145,14 @@ class SettingsScreen extends ConsumerWidget {
                     ],
                   ),
                   _SignOut(
-                    onPressed: () =>
-                        ref.read(sessionProvider.notifier).signOut(),
+                    onPressed: () async {
+                      final unsynced =
+                          ref.read(serverConfigProvider).isConfigured
+                          ? ref.read(unsyncedTreesOfUserProvider)
+                          : 0;
+                      if (!await confirmSignOut(context, unsynced)) return;
+                      await ref.read(sessionProvider.notifier).signOut();
+                    },
                   ),
                 ],
               ),
@@ -135,6 +162,32 @@ class SettingsScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Asks before signing out while [unsynced] trees are not uploaded yet.
+/// True to sign out: at once when there are none, else for the dialog's
+/// "Sign out"; false for Cancel or dismiss.
+Future<bool> confirmSignOut(BuildContext context, int unsynced) async {
+  if (unsynced == 0) return true;
+  final l10n = context.l10n;
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(l10n.signOutUnsyncedTitle),
+      content: Text(l10n.signOutUnsyncedBody(unsynced)),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(l10n.cancel),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(true),
+          child: Text(l10n.signOut),
+        ),
+      ],
+    ),
+  );
+  return ok ?? false;
 }
 
 class _FieldDefaults extends ConsumerWidget {

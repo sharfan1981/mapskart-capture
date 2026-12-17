@@ -36,7 +36,7 @@ class ProjectCard extends ConsumerWidget {
                 ),
               ),
               Text(
-                project ?? l10n.dash,
+                project == null || project.isEmpty ? l10n.dash : project,
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,

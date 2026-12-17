@@ -19,3 +19,7 @@ double? parseDecimal(String text) =>
 
 /// Clock time, e.g. 10:42.
 String formatTime(DateTime t) => DateFormat.Hm().format(t);
+
+/// Month, day and clock time in local time, e.g. Dec 13 10:42 (English).
+String formatDayTime(DateTime t) =>
+    DateFormat.MMMd().add_Hm().format(t.toLocal());

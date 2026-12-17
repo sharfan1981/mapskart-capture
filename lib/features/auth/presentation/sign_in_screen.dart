@@ -40,12 +40,13 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     setState(() => _busy = false);
     if (result case Err(:final failure)) {
       final l10n = context.l10n;
-      showMessage(
-        context,
-        failure.code == 'missing_credentials'
-            ? l10n.signInMissing
-            : l10n.signInFailed,
-      );
+      showMessage(context, switch (failure.code) {
+        'missing_credentials' => l10n.signInMissing,
+        'invalid_credentials' => l10n.signInInvalid,
+        'offline' => l10n.signInOffline,
+        'no_projects' => l10n.signInNoProjects,
+        _ => l10n.signInFailed,
+      });
     }
   }
 

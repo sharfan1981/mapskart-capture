@@ -50,3 +50,6 @@ app.*.map.json
 
 # Local secrets (API keys); see config/secrets.example.json
 /config/secrets.json
+
+# Supabase CLI link state
+supabase/.temp/

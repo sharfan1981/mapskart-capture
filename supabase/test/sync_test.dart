@@ -394,7 +394,7 @@ void main() {
         ]);
         final ids = await _rows(
           tx,
-          'select id::text from public.trees where id = any(@ids:uuid[]) '
+          'select id::text from public.trees where id = any(@ids:_uuid) '
           'order by id',
           {
             'ids': [_pushed1, _pushed2],
@@ -426,7 +426,7 @@ void main() {
         final owners = await _rows(
           tx,
           'select id::text, collector_id::text, tag from public.trees '
-          'where id = any(@ids:uuid[]) order by id',
+          'where id = any(@ids:_uuid) order by id',
           {
             'ids': [treeAdminA, treeUserB],
           },

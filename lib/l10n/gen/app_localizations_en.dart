@@ -82,6 +82,62 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t sign in. Check your details and try again.';
 
   @override
+  String get signInInvalid => 'Wrong staff ID or password. Try again.';
+
+  @override
+  String get signInOffline => 'No connection. Sign in once with signal.';
+
+  @override
+  String get signInNoProjects =>
+      'Your account isn\'t in any project yet. Ask your project manager.';
+
+  @override
+  String get roleAdmin => 'Admin';
+
+  @override
+  String get roleUser => 'Data collector';
+
+  @override
+  String get chooseProjectTitle => 'Choose a project';
+
+  @override
+  String get chooseProjectSubtitle =>
+      'Trees you capture are saved to this project.';
+
+  @override
+  String get chooseProjectEmpty =>
+      'You\'re not in any project. Ask your project manager.';
+
+  @override
+  String get switchProject => 'Switch project';
+
+  @override
+  String get changePasswordTitle => 'Set a new password';
+
+  @override
+  String get changePasswordSubtitle =>
+      'Choose your own password before you start.';
+
+  @override
+  String get newPasswordLabel => 'New password';
+
+  @override
+  String get confirmPasswordLabel => 'Confirm new password';
+
+  @override
+  String get passwordTooShort => 'Use at least 8 characters.';
+
+  @override
+  String get passwordMismatch => 'The passwords don\'t match.';
+
+  @override
+  String get savePassword => 'Save password';
+
+  @override
+  String get changePasswordFailed =>
+      'Couldn\'t change the password. Try again.';
+
+  @override
   String get settings => 'Settings';
 
   @override
@@ -796,6 +852,74 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get syncBusy => 'A sync is already running.';
+
+  @override
+  String get syncRunning => 'Syncing…';
+
+  @override
+  String get syncWaitingForWifi =>
+      'Waiting for Wi-Fi to send photos. Records stay safe on this phone.';
+
+  @override
+  String get syncOffline =>
+      'No connection. Records stay safe on this phone and sync when you\'re back online.';
+
+  @override
+  String get syncSignInAgain =>
+      'Your session has ended. Sign in again to sync. Records stay safe on this phone.';
+
+  @override
+  String syncNeedsAttention(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trees need attention before they can sync.',
+      one: '1 tree needs attention before it can sync.',
+    );
+    return '$_temp0 Records stay safe on this phone.';
+  }
+
+  @override
+  String get pillSyncing => 'Syncing';
+
+  @override
+  String get pillWaitingForWifi => 'Waiting for Wi-Fi';
+
+  @override
+  String get pillOffline => 'Offline';
+
+  @override
+  String get pillSignInAgain => 'Sign in again';
+
+  @override
+  String pillNeedsAttention(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count need attention',
+      one: '1 needs attention',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rejectedDuplicateTag => 'Tag already used. Pick another tag.';
+
+  @override
+  String get rejectedInvalid =>
+      'Server refused this record. Edit and save it to retry.';
+
+  @override
+  String get rejectedNotOwner => 'Belongs to another collector.';
+
+  @override
+  String get rejectedWrongProject => 'Saved under another project.';
+
+  @override
+  String get rejectedOther => 'Not accepted by the server.';
+
+  @override
   String get fieldDefaults => 'Field defaults';
 
   @override
@@ -835,6 +959,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signOut => 'Sign out';
+
+  @override
+  String get signOutUnsyncedTitle => 'Sign out?';
+
+  @override
+  String signOutUnsyncedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trees not uploaded yet.',
+      one: '1 tree not uploaded yet.',
+    );
+    return '$_temp0 They stay on this phone and upload when you sign in again.';
+  }
 
   @override
   String get versionLine =>
@@ -983,4 +1121,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nextPhoto => 'Next photo';
+
+  @override
+  String get toFixTitle => 'To fix';
+
+  @override
+  String get reviewApproved => 'Approved';
+
+  @override
+  String get reviewSentBack => 'Sent back';
+
+  @override
+  String get reviewSentBackEdited => 'Sent back · edited';
+
+  @override
+  String get reviewResubmitted => 'Resubmitted';
+
+  @override
+  String sentBackAt(String when) {
+    return 'Sent back $when';
+  }
+
+  @override
+  String get sentBackNoNote => 'No note from the reviewer.';
+
+  @override
+  String get editApprovedTitle => 'Edit an approved record?';
+
+  @override
+  String get editApprovedBody =>
+      'This record is approved. Saving changes sends it back to review.';
+
+  @override
+  String get editAnyway => 'Edit anyway';
 }

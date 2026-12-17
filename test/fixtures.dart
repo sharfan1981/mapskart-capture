@@ -11,10 +11,10 @@ class FixedClock implements Clock {
   DateTime now() => _now;
 }
 
-TreeRecord emptyTree({String id = 'a', String tag = 'T-00001'}) =>
+TreeRecord emptyTree({String id = 'a', String tag = 'T-XX-00001'}) =>
     TreeRecord(id: id, tag: tag, createdAt: fixedNow, updatedAt: fixedNow);
 
-TreeRecord completeTree({String id = 'a', String tag = 'T-00001'}) =>
+TreeRecord completeTree({String id = 'a', String tag = 'T-XX-00001'}) =>
     emptyTree(id: id, tag: tag).copyWith(
       photos: {
         PhotoKind.fullTree: '$id-fullTree',

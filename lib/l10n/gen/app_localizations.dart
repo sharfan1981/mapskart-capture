@@ -229,6 +229,108 @@ abstract class AppLocalizations {
   /// **'Couldn\'t sign in. Check your details and try again.'**
   String get signInFailed;
 
+  /// No description provided for @signInInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong staff ID or password. Try again.'**
+  String get signInInvalid;
+
+  /// No description provided for @signInOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Sign in once with signal.'**
+  String get signInOffline;
+
+  /// No description provided for @signInNoProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account isn\'t in any project yet. Ask your project manager.'**
+  String get signInNoProjects;
+
+  /// No description provided for @roleAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get roleAdmin;
+
+  /// No description provided for @roleUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Data collector'**
+  String get roleUser;
+
+  /// No description provided for @chooseProjectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a project'**
+  String get chooseProjectTitle;
+
+  /// No description provided for @chooseProjectSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trees you capture are saved to this project.'**
+  String get chooseProjectSubtitle;
+
+  /// No description provided for @chooseProjectEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re not in any project. Ask your project manager.'**
+  String get chooseProjectEmpty;
+
+  /// No description provided for @switchProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch project'**
+  String get switchProject;
+
+  /// No description provided for @changePasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a new password'**
+  String get changePasswordTitle;
+
+  /// No description provided for @changePasswordSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your own password before you start.'**
+  String get changePasswordSubtitle;
+
+  /// No description provided for @newPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get newPasswordLabel;
+
+  /// No description provided for @confirmPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get confirmPasswordLabel;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters.'**
+  String get passwordTooShort;
+
+  /// No description provided for @passwordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords don\'t match.'**
+  String get passwordMismatch;
+
+  /// No description provided for @savePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Save password'**
+  String get savePassword;
+
+  /// No description provided for @changePasswordFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t change the password. Try again.'**
+  String get changePasswordFailed;
+
   /// No description provided for @settings.
   ///
   /// In en, this message translates to:
@@ -1441,6 +1543,102 @@ abstract class AppLocalizations {
   /// **'Sync failed ({code}). Records stay safe on this phone.'**
   String syncFailed(String code);
 
+  /// No description provided for @syncBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'A sync is already running.'**
+  String get syncBusy;
+
+  /// No description provided for @syncRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get syncRunning;
+
+  /// No description provided for @syncWaitingForWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for Wi-Fi to send photos. Records stay safe on this phone.'**
+  String get syncWaitingForWifi;
+
+  /// No description provided for @syncOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Records stay safe on this phone and sync when you\'re back online.'**
+  String get syncOffline;
+
+  /// No description provided for @syncSignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has ended. Sign in again to sync. Records stay safe on this phone.'**
+  String get syncSignInAgain;
+
+  /// No description provided for @syncNeedsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 tree needs attention before it can sync.} other{{count} trees need attention before they can sync.}} Records stay safe on this phone.'**
+  String syncNeedsAttention(int count);
+
+  /// No description provided for @pillSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing'**
+  String get pillSyncing;
+
+  /// No description provided for @pillWaitingForWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for Wi-Fi'**
+  String get pillWaitingForWifi;
+
+  /// No description provided for @pillOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get pillOffline;
+
+  /// No description provided for @pillSignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again'**
+  String get pillSignInAgain;
+
+  /// No description provided for @pillNeedsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 needs attention} other{{count} need attention}}'**
+  String pillNeedsAttention(int count);
+
+  /// No description provided for @rejectedDuplicateTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag already used. Pick another tag.'**
+  String get rejectedDuplicateTag;
+
+  /// No description provided for @rejectedInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Server refused this record. Edit and save it to retry.'**
+  String get rejectedInvalid;
+
+  /// No description provided for @rejectedNotOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Belongs to another collector.'**
+  String get rejectedNotOwner;
+
+  /// No description provided for @rejectedWrongProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved under another project.'**
+  String get rejectedWrongProject;
+
+  /// No description provided for @rejectedOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Not accepted by the server.'**
+  String get rejectedOther;
+
   /// No description provided for @fieldDefaults.
   ///
   /// In en, this message translates to:
@@ -1512,6 +1710,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign out'**
   String get signOut;
+
+  /// No description provided for @signOutUnsyncedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get signOutUnsyncedTitle;
+
+  /// No description provided for @signOutUnsyncedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 tree not uploaded yet.} other{{count} trees not uploaded yet.}} They stay on this phone and upload when you sign in again.'**
+  String signOutUnsyncedBody(int count);
 
   /// No description provided for @versionLine.
   ///
@@ -1758,6 +1968,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next photo'**
   String get nextPhoto;
+
+  /// No description provided for @toFixTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'To fix'**
+  String get toFixTitle;
+
+  /// No description provided for @reviewApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get reviewApproved;
+
+  /// No description provided for @reviewSentBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent back'**
+  String get reviewSentBack;
+
+  /// No description provided for @reviewSentBackEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent back · edited'**
+  String get reviewSentBackEdited;
+
+  /// No description provided for @reviewResubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Resubmitted'**
+  String get reviewResubmitted;
+
+  /// No description provided for @sentBackAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent back {when}'**
+  String sentBackAt(String when);
+
+  /// No description provided for @sentBackNoNote.
+  ///
+  /// In en, this message translates to:
+  /// **'No note from the reviewer.'**
+  String get sentBackNoNote;
+
+  /// No description provided for @editApprovedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit an approved record?'**
+  String get editApprovedTitle;
+
+  /// No description provided for @editApprovedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This record is approved. Saving changes sends it back to review.'**
+  String get editApprovedBody;
+
+  /// No description provided for @editAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit anyway'**
+  String get editAnyway;
 }
 
 class _AppLocalizationsDelegate
