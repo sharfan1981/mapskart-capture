@@ -42,7 +42,9 @@ flutter build apk --dart-define-from-file=config/secrets.json
 
 Optional: add `"PLANTNET_PROJECT": "all"` to the file for world flora.
 
-- **Phones** work straight away.
+- **Phones** work straight away. A tree's leaf photo and its last Pl@ntNet
+  check sync to the dashboard, which shows them as the phone species check.
+- A tree can be deleted on the phone's Review step until it has synced.
 - **Web builds** are blocked by Pl@ntNet until the site's domain (e.g.
   `localhost`, `sharfan1981.github.io`) is added under *Authorised domains* at
   my.plantnet.org. The key is readable inside any web build, so keep it

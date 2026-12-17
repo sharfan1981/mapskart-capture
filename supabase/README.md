@@ -16,6 +16,9 @@ Push all five migrations together (they apply in file-name order:
 `...0100_schema`, `...0200_rls`, `...0300_sync`, `...0400_storage`,
 `20261215000100_phone`):
 
+The phone species-check migration (`20261217000200_phone_species_checks.sql`)
+runs after them, in the same push.
+
 ```sh
 supabase link --project-ref <your project ref>
 supabase db push
