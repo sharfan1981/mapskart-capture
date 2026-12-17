@@ -45,6 +45,24 @@ void main() {
     expect(reloaded.photoUploaded('t2', PhotoKind.trunk, 'k9'), isTrue);
   });
 
+  test('accepted_mark_survives_clear_rejection', () async {
+    final ledger = SyncLedger(prefs);
+    expect(ledger.accepted('t1'), isFalse);
+    await ledger.markPhotoUploaded('t1', PhotoKind.trunk, 'k1');
+    await ledger.markRejected('t1', 'invalid', DateTime(2026));
+    await ledger.markAccepted('t1');
+    await ledger.clearRejection('t1');
+
+    final reloaded = SyncLedger(prefs);
+    expect(reloaded.accepted('t1'), isTrue);
+    expect(reloaded.rejection('t1'), isNull);
+    expect(reloaded.photoUploaded('t1', PhotoKind.trunk, 'k1'), isTrue);
+    expect(reloaded.accepted('t2'), isFalse);
+
+    await reloaded.clear('t1');
+    expect(SyncLedger(prefs).accepted('t1'), isFalse);
+  });
+
   test('corrupt_ledger_reads_as_empty', () async {
     SharedPreferences.setMockInitialValues({'sync.ledger.v1': '{not json'});
     final p = await SharedPreferences.getInstance();

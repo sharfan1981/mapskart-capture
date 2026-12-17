@@ -216,4 +216,48 @@ void main() {
     expect(repo.byId('a')!.synced, isTrue);
     expect(repo.byId('b')!.synced, isFalse);
   });
+
+  test('delete_removes_record_and_keeps_counter', () async {
+    final repo = repoOver(PrefsTreeStore(prefs));
+    final first = draftIn(repo);
+    expect(first.tag, 'T-AR-00001');
+    await repo.put(first, status: RecordStatus.saved);
+    await repo.put(completeTree(id: 'b'), status: RecordStatus.saved);
+    final emitted = <List<TreeRecord>>[];
+    final sub = repo.watchAll().listen(emitted.add);
+
+    final result = await repo.delete(first.id);
+    await Future<void>.delayed(Duration.zero);
+
+    expect(result, isA<Ok<void, PersistFailure>>());
+    expect(repo.byId(first.id), isNull);
+    expect(repo.byId('b'), isNotNull);
+    expect(repoOver(PrefsTreeStore(prefs)).byId(first.id), isNull);
+    expect(emitted.last.map((r) => r.id), ['b']);
+    // The deleted tree's number is not reused.
+    expect(tags.highWater(_ar.projectId), 1);
+    expect(draftIn(repo).tag, 'T-AR-00002');
+    // Deleting an id that isn't stored changes nothing.
+    expect(await repo.delete('missing'), isA<Ok<void, PersistFailure>>());
+    await sub.cancel();
+  });
+
+  test('a failed delete keeps the record', () async {
+    final store = _FlakyStore();
+    final repo = repoOver(store);
+    await repo.put(completeTree(), status: RecordStatus.saved);
+    store.fail = true;
+    final result = await repo.delete('a');
+    expect(result, isA<Err<void, PersistFailure>>());
+    expect(repo.byId('a'), isNotNull);
+  });
+}
+
+class _FlakyStore implements TreeStore {
+  bool fail = false;
+  @override
+  List<TreeRecord> readAll() => const [];
+  @override
+  Future<Result<void, PersistFailure>> writeAll(List<TreeRecord> r) async =>
+      fail ? const Err(PersistFailure('disk_full')) : const Ok(null);
 }

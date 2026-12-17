@@ -84,6 +84,7 @@ class _IdError extends StatelessWidget {
       'bad_key' => l10n.identifyBadKey,
       'domain_not_allowed' => l10n.identifyDomainNotAllowed,
       'camera' => l10n.cameraFailed,
+      'save' => l10n.saveFailed,
       _ => l10n.identifyFailed(code),
     };
     return Text(

@@ -8,6 +8,9 @@ import 'package:mapskart_capture/features/capture/presentation/widgets/capture_s
 import 'package:mapskart_capture/features/capture/presentation/widgets/qc_list.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/review_photos.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/review_summary.dart';
+import 'package:mapskart_capture/features/reviews/review_store.dart';
+import 'package:mapskart_capture/features/sync/sync_ledger.dart';
+import 'package:mapskart_capture/features/sync/sync_service.dart';
 import 'package:mapskart_capture/features/trees/presentation/tree_labels.dart';
 import 'package:mapskart_core/mapskart_core.dart';
 import 'package:mapskart_ui/mapskart_ui.dart';
@@ -56,10 +59,68 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     }
   }
 
+  /// Whether [r] may be deleted: the server has never received it.
+  bool _deletable(TreeRecord r) => !serverHasTree(
+    r,
+    ref.read(syncLedgerProvider),
+    ref.read(reviewStoreProvider),
+  );
+
+  Future<void> _delete() async {
+    final record = ref.read(captureProvider);
+    if (record == null) return;
+    final l10n = context.l10n;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.deleteTreeTitle(record.tag)),
+        content: Text(l10n.deleteTreeBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          TextButton(
+            style: TextButton.styleFrom(foregroundColor: PulseColors.danger),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.deleteTreeConfirm),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    setState(() => _saving = true);
+    final DeleteOutcome outcome;
+    try {
+      outcome = await ref.read(captureProvider.notifier).delete();
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+    if (!mounted) return;
+    switch (outcome) {
+      // A sync started, or accepted the tree, while the dialog was open:
+      // the button now reads "Syncing…" or is gone.
+      case DeleteOutcome.refused:
+        return;
+      case DeleteOutcome.failed:
+        showMessage(context, l10n.deleteTreeFailed);
+      case DeleteOutcome.deleted:
+        showMessage(context, l10n.treeDeleted);
+        context.go(Routes.home);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final checks = ref.watch(captureChecksProvider);
+    final record = ref.watch(captureProvider);
+    // Rebuild when a sync accepts the tree or a review arrives.
+    ref
+      ..watch(syncLedgerRevisionProvider)
+      ..watch(reviewsProvider);
+    final syncing = ref.watch(syncStatusProvider) is Running;
+    final deletable = record != null && _deletable(record);
     final firstFailure = checks.failures.firstOrNull;
     return CaptureScaffold(
       step: 5,
@@ -78,6 +139,12 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
             label: l10n.saveDraft,
             onPressed: _saving ? null : () => _save(asDraft: true),
           ),
+          if (deletable)
+            TextButton(
+              style: TextButton.styleFrom(foregroundColor: PulseColors.danger),
+              onPressed: _saving || syncing ? null : _delete,
+              child: Text(syncing ? l10n.syncRunning : l10n.deleteTree),
+            ),
           PrimaryButton(
             label: l10n.saveAndNext,
             busy: _saving,
@@ -87,7 +154,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
       ),
       children: [
         const ReviewSummary(),
-        ReviewPhotos(photos: ref.watch(captureProvider)?.photos ?? const {}),
+        ReviewPhotos(photos: record?.photos ?? const {}),
         Text(
           l10n.onSiteChecks,
           style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),

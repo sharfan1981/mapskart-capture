@@ -146,11 +146,27 @@ class ServerSyncService implements SyncService {
       if (isQueuedForSync(r, project.projectId, userId)) r,
   ];
 
+  /// Still on the phone. A record deleted during a run gets no upload, no
+  /// push and no ledger or repository marks.
+  bool _stored(String id) => _repo.byId(id) != null;
+
+  /// Trees synced before the ledger's `accepted` mark existed have none; if
+  /// one is edited (which unsyncs it) it would look unknown to the server.
+  /// Marks every synced record that lacks it. Writes only when it changes.
+  Future<void> _backfillAccepted() async {
+    for (final r in _repo.all) {
+      if (r.synced && !_ledger.accepted(r.id)) {
+        await _ledger.markAccepted(r.id);
+      }
+    }
+  }
+
   /// Rejected, and not edited since.
   bool _waitsForEdit(TreeRecord r) => _ledger.activeRejection(r) != null;
 
   @override
   Future<SyncState> run() async {
+    await _backfillAccepted();
     final project = _project();
     if (project == null) return const SyncFailed('no_project');
     final userId = _user();
@@ -202,6 +218,8 @@ class ServerSyncService implements SyncService {
     final ready = <(TreeRecord, List<Map<String, Object?>>)>[];
     ServerFailure? photoFailure;
     for (final r in pending) {
+      // Deleted on the phone since the run started: never sent.
+      if (!_stored(r.id)) continue;
       final entries = <Map<String, Object?>>[];
       var complete = true;
       for (final MapEntry(key: kind, value: key) in r.photos.entries) {
@@ -231,6 +249,10 @@ class ServerSyncService implements SyncService {
             complete = false;
             break;
           }
+          if (!_stored(r.id)) {
+            complete = false;
+            break;
+          }
           await _ledger.markPhotoUploaded(r.id, kind, key);
         }
         entries.add(photoEntry(project.projectId, r.id, kind));
@@ -242,10 +264,14 @@ class ServerSyncService implements SyncService {
     var synced = 0;
     var refreshedHighWater = false;
     for (var start = 0; start < ready.length; start += batchSize) {
-      final batch = ready.sublist(
-        start,
-        (start + batchSize).clamp(0, ready.length),
-      );
+      final batch = [
+        for (final item in ready.sublist(
+          start,
+          (start + batchSize).clamp(0, ready.length),
+        ))
+          if (_stored(item.$1.id)) item,
+      ];
+      if (batch.isEmpty) continue;
       final sent = {for (final (r, _) in batch) r.id: r};
       if (!sameUser()) return const Idle();
       final pushed = await _call(
@@ -270,8 +296,13 @@ class ServerSyncService implements SyncService {
 
       final accepted = {
         for (final id in outcome.accepted)
-          if (sent.containsKey(id)) id,
+          if (sent.containsKey(id) && _stored(id)) id,
       };
+      // The server has these now, even ones edited meanwhile (left
+      // unsynced below): they can no longer be deleted on the phone.
+      for (final id in accepted) {
+        await _ledger.markAccepted(id);
+      }
       await _repo.markSynced(
         accepted,
         versions: {for (final id in accepted) id: sent[id]!.updatedAt},
@@ -285,7 +316,7 @@ class ServerSyncService implements SyncService {
 
       for (final MapEntry(key: id, value: code) in outcome.rejected.entries) {
         final r = sent[id];
-        if (r == null) continue;
+        if (r == null || !_stored(id)) continue;
         if (code == 'duplicate_tag' &&
             TagCounter.numberOf(project, r.tag) != null &&
             // The high-water mark is per user: ask only under this one.
@@ -370,19 +401,23 @@ final syncServiceProvider = Provider<SyncService>((ref) {
 
 /// The single write path for [SyncState]. Only one sync runs at a time.
 class SyncStatusNotifier extends Notifier<SyncState> {
-  /// A trigger arrived while a run was going.
+  /// A trigger arrived while a run was going (or while held).
   bool _rerun = false;
+
+  /// A [whileNotSyncing] action is under way: no run starts.
+  bool _held = false;
 
   @override
   SyncState build() => const Idle();
 
   /// Runs one sync and returns how it ended, or null when a sync is already
-  /// running. A trigger during a run is not lost: once the run ends, one
+  /// running or [whileNotSyncing] holds sync off (then it runs once that
+  /// ends). A trigger during a run is not lost: once the run ends, one
   /// more run follows (however many triggers came), so records saved or
   /// renumbered meanwhile go too. Not after a run that would end the same
   /// way again (offline, signed out, waiting for Wi-Fi, failed).
   Future<SyncState?> run() async {
-    if (state is Running) {
+    if (state is Running || _held) {
       _rerun = true;
       return null;
     }
@@ -400,6 +435,24 @@ class SyncStatusNotifier extends Notifier<SyncState> {
     _rerun = false;
     if (ref.mounted) state = result;
     return result;
+  }
+
+  /// Runs [action] with no sync under way, and keeps any sync from starting
+  /// until it ends; a trigger meanwhile runs once it has. Returns null,
+  /// without running [action], while a sync runs (or another action holds).
+  /// Checked and taken in the same synchronous step, so nothing slips in
+  /// between.
+  Future<T?> whileNotSyncing<T extends Object>(
+    Future<T> Function() action,
+  ) async {
+    if (state is Running || _held) return null;
+    _held = true;
+    try {
+      return await action();
+    } finally {
+      _held = false;
+      if (_rerun && ref.mounted) unawaited(run());
+    }
   }
 
   /// [Idle] is a run stopped because another user signed in: their own

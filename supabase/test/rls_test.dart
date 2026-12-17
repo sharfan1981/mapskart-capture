@@ -500,7 +500,9 @@ void main() {
         await seedFixture(tx);
         return await _treeIds(tx);
       });
-      expect(ids, unorderedEquals(<String>[treeAdminA, treeUserA, treeUserB]));
+      // containsAll, not equals: a live database also holds real trees,
+      // which a super admin rightly sees too.
+      expect(ids, containsAll(<String>[treeAdminA, treeUserA, treeUserB]));
     });
 
     test('anon_sees_nothing', () async {

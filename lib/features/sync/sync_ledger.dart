@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mapskart_capture/core/providers.dart';
+import 'package:mapskart_capture/features/reviews/review_store.dart';
 import 'package:mapskart_core/mapskart_core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -11,9 +12,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// (`sync.ledger.v1`), so a killed app doesn't upload photos twice, and a
 /// record sent back and fixed doesn't upload unchanged photos again. Photo
 /// entries stay after the record is accepted; a retaken photo has a new
-/// key, so it still goes.
+/// key, so it still goes. `accepted` is set once `sync_push` accepts the
+/// record and stays (the server keeps the tree, even if it is edited
+/// later); only [clear] removes it.
 ///
-/// Shape: `{treeId: {photos: {kind: photoKey}, rejection, rejectedAt}}`.
+/// Shape: `{treeId: {photos: {kind: photoKey}, rejection, rejectedAt,
+/// accepted}}`.
 class SyncLedger {
   SyncLedger(this._prefs) : _trees = _read(_prefs);
 
@@ -31,7 +35,8 @@ class SyncLedger {
           key as String: (value as Map).cast<String, Object?>(),
       };
     } on Object {
-      // Losing the ledger only costs re-uploads; records are untouched.
+      // Losing the ledger costs re-uploads and the `accepted` marks (which
+      // guard deletion; sync backfills them for synced records).
       return {};
     }
   }
@@ -96,6 +101,16 @@ class SyncLedger {
     await _write();
   }
 
+  /// Whether the server has accepted [treeId] at least once.
+  bool accepted(String treeId) => _trees[treeId]?['accepted'] == true;
+
+  Future<void> markAccepted(String treeId) async {
+    final entry = _entry(treeId);
+    if (entry['accepted'] == true) return;
+    entry['accepted'] = true;
+    await _write();
+  }
+
   /// Forgets [treeId]'s rejection (after the server accepted it), keeping
   /// its uploaded photos.
   Future<void> clearRejection(String treeId) async {
@@ -110,6 +125,12 @@ class SyncLedger {
     if (_trees.remove(treeId) != null) await _write();
   }
 }
+
+/// Whether the server has [r]: accepted by a push ([SyncLedger.accepted]),
+/// or, for trees accepted before that mark existed, synced or reviewed. A
+/// tree the server has is never deleted on the phone.
+bool serverHasTree(TreeRecord r, SyncLedger ledger, ReviewStore reviews) =>
+    ledger.accepted(r.id) || r.synced || reviews.latest(r.id) != null;
 
 final syncLedgerProvider = Provider<SyncLedger>(
   (ref) => SyncLedger(ref.watch(sharedPreferencesProvider)),

@@ -22,7 +22,7 @@ class PhotoTiles extends StatelessWidget {
     return Row(
       spacing: 8,
       children: [
-        for (final kind in PhotoKind.values)
+        for (final kind in PhotoKind.values.where((k) => k.isStepOne))
           Expanded(
             child: _Tile(
               kind: kind,

@@ -42,7 +42,9 @@ flutter build apk --dart-define-from-file=config/secrets.json
 
 Optional: add `"PLANTNET_PROJECT": "all"` to the file for world flora.
 
-- **Phones** work straight away.
+- **Phones** work straight away. A tree's leaf photo and its last Pl@ntNet
+  check sync to the dashboard, which shows them as the phone species check.
+- A tree can be deleted on the phone's Review step until it has synced.
 - **Web builds** are blocked by Pl@ntNet until the site's domain (e.g.
   `localhost`, `sharfan1981.github.io`) is added under *Authorised domains* at
   my.plantnet.org. The key is readable inside any web build, so keep it
@@ -96,6 +98,16 @@ page.
 
 The live site is built by the same GitHub Pages workflow as the phone app
 and served at `https://<user>.github.io/<repo>/dashboard/`.
+
+Deploy order for a change that touches the phone, the server and the
+dashboard: push the migration first (`supabase db push`), then redeploy
+the dashboard, then release phone builds, including the GitHub Pages web
+phone build.
+
+- The species-check trigger has no backfill: checks synced before the
+  migration reach `species_checks` only when their tree is pushed again.
+- The dashboard deployed today has the old core, which throws on a `leaf`
+  photo key and hides that record.
 
 One-time setup (yours to do; none of it is in the repo):
 

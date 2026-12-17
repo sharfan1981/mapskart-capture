@@ -164,6 +164,23 @@ class TreeRepository {
         return result;
       });
 
+  /// Removes record [id] (nothing to do when it isn't stored). The tag
+  /// counter is left as it is, so the deleted tree's number is not reused.
+  Future<Result<void, PersistFailure>> delete(String id) => _serial(() async {
+    _unsavedNumbers.remove(id);
+    if (byId(id) == null) return const Ok(null);
+    final next = [
+      for (final r in _records)
+        if (r.id != id) r,
+    ];
+    final result = await _store.writeAll(next);
+    if (result case Ok()) {
+      _records = next;
+      _changes.add(all);
+    }
+    return result;
+  });
+
   Future<void> _raiseCounterFor(TreeRecord saved) async {
     final pending = _unsavedNumbers.remove(saved.id);
     if (pending == null) return;

@@ -26,6 +26,29 @@ const ({double lat, double lng}) _outsideA = (lat: 3.16, lng: 101.69);
 
 const _t0 = '2026-12-14T10:00:00.000Z';
 const _t1 = '2026-12-14T11:00:00.000Z';
+const _t2 = '2026-12-14T12:00:00.000Z';
+
+/// The phone's last Pl@ntNet check, as PlantNetCheck.toJson() writes it.
+const _check = <String, Object?>{
+  'organs': ['leaf'],
+  'matches': [
+    {'sci': 'Samanea saman', 'local': 'Pukul lima', 'score': 0.91},
+    {'sci': 'Albizia lebbeck', 'local': 'Kokko', 'score': 0.04},
+  ],
+  'at': '2026-12-14T09:30:00.000Z',
+};
+
+const _checkLater = <String, Object?>{
+  'organs': ['leaf'],
+  'matches': [
+    {'sci': 'Albizia lebbeck', 'local': 'Kokko', 'score': 0.62},
+  ],
+  'at': '2026-12-14T10:45:00.000Z',
+};
+
+const _checksSql =
+    'select source, by::text, organs, matches, at = @at::timestamptz '
+    'from public.species_checks where tree_id = @t:uuid order by at';
 
 String _photoPath(String project, String tree, String kind) =>
     'projects/$project/trees/$tree/$kind.jpg';
@@ -43,6 +66,7 @@ Map<String, Object?> _item({
   double girthCm = 120,
   Map<String, Object?>? device,
   List<Map<String, Object?>>? photos,
+  Map<String, Object?>? plantNetCheck,
 }) => {
   'record': {
     'id': id,
@@ -74,6 +98,7 @@ Map<String, Object?> _item({
     'photoMeasures': <String, Object?>{},
     'projectId': project,
     'collectorId': collector,
+    'plantNetCheck': ?plantNetCheck,
   },
   'summary': {
     'heightM': 12.5,
@@ -596,6 +621,135 @@ void main() {
       expect(states, [
         ['sent_back'],
       ]);
+    });
+
+    test('push_records_phone_species_check', () async {
+      final rows = await asUser(userA, (tx) async {
+        await seedFixture(tx);
+        await _push(tx, projectA, [
+          _item(id: _pushed1, tag: 'T-AR-00002', plantNetCheck: _check),
+          // No check on the record: no species check.
+          _item(id: _pushed2, tag: 'T-AR-00003'),
+        ]);
+        return await _rows(
+          tx,
+          'select tree_id::text, source, by::text, organs, matches, '
+          'at = @at::timestamptz from public.species_checks '
+          'where tree_id = any(@ids:_uuid)',
+          {
+            'at': _check['at'],
+            'ids': [_pushed1, _pushed2],
+          },
+        );
+      });
+      expect(rows, [
+        [
+          _pushed1,
+          'phone',
+          userA,
+          ['leaf'],
+          _check['matches'],
+          true,
+        ],
+      ]);
+    });
+
+    test('repush_same_check_adds_none', () async {
+      final rows = await asUser(userA, (tx) async {
+        await seedFixture(tx);
+        await _push(tx, projectA, [
+          _item(id: _pushed1, tag: 'T-AR-00002', plantNetCheck: _check),
+        ]);
+        // An edit elsewhere on the tree: the record still carries the check.
+        final result = await _push(tx, projectA, [
+          _item(
+            id: _pushed1,
+            tag: 'T-AR-00002',
+            updatedAt: _t1,
+            girthCm: 130,
+            plantNetCheck: _check,
+          ),
+        ]);
+        expect(result['accepted'], [_pushed1]);
+        return await _rows(tx, _checksSql, {'t': _pushed1, 'at': _check['at']});
+      });
+      expect(rows, [
+        [
+          'phone',
+          userA,
+          ['leaf'],
+          _check['matches'],
+          true,
+        ],
+      ]);
+    });
+
+    test('new_check_adds_a_row', () async {
+      final rows = await asUser(userA, (tx) async {
+        await seedFixture(tx);
+        await _push(tx, projectA, [
+          _item(id: _pushed1, tag: 'T-AR-00002', plantNetCheck: _check),
+        ]);
+        await _push(tx, projectA, [
+          _item(
+            id: _pushed1,
+            tag: 'T-AR-00002',
+            updatedAt: _t2,
+            plantNetCheck: _checkLater,
+          ),
+        ]);
+        return await _rows(tx, _checksSql, {
+          't': _pushed1,
+          'at': _checkLater['at'],
+        });
+      });
+      expect(rows, [
+        [
+          'phone',
+          userA,
+          ['leaf'],
+          _check['matches'],
+          false,
+        ],
+        [
+          'phone',
+          userA,
+          ['leaf'],
+          _checkLater['matches'],
+          true,
+        ],
+      ]);
+    });
+
+    test('malformed_check_is_rejected_invalid', () async {
+      final (result, trees, checks) = await asUser(userA, (tx) async {
+        await seedFixture(tx);
+        final result = await _push(tx, projectA, [
+          _item(
+            id: _pushed1,
+            tag: 'T-AR-00002',
+            plantNetCheck: {'organs': 'leaf'},
+          ),
+          // The rest of the batch still lands.
+          _item(id: _pushed2, tag: 'T-AR-00003', plantNetCheck: _check),
+        ]);
+        final trees = await _asPostgresCount(tx, _pushed1);
+        final checks = await _count(
+          tx,
+          'select count(*) from public.species_checks '
+          'where tree_id = any(@ids:_uuid)',
+          {
+            'ids': [_pushed1, _pushed2],
+          },
+        );
+        return (result, trees, checks);
+      });
+      expect(result['accepted'], [_pushed2]);
+      expect(_rejected(result), [
+        {'id': _pushed1, 'code': 'invalid'},
+      ]);
+      expect(trees, 0);
+      expect(checks, 1);
     });
 
     test('my_projects_lists_role_and_code', () async {

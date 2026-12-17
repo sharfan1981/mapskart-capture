@@ -12,9 +12,11 @@ Capture.
 
 ## Applying the migrations
 
-Push all five migrations together (they apply in file-name order:
-`...0100_schema`, `...0200_rls`, `...0300_sync`, `...0400_storage`,
-`20261215000100_phone`):
+Push all the migrations together; they apply in file-name order
+(`20261214000100_schema`, `20261214000200_rls`, `20261214000300_sync`,
+`20261214000400_storage`, `20261215000100_phone`,
+`20261216000100_dashboard`, `20261217000100_service_role_grants`,
+`20261217000200_phone_species_checks`):
 
 ```sh
 supabase link --project-ref <your project ref>

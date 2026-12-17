@@ -111,6 +111,30 @@ class _CallHookApi extends FakeServerApi {
   }
 }
 
+/// Awaits [onCall] with the method name inside every upload and push,
+/// before answering.
+class _AwaitHookApi extends FakeServerApi {
+  Future<void> Function(String method)? onCall;
+
+  @override
+  Future<Result<void, ServerFailure>> uploadPhoto(
+    String path,
+    Uint8List jpeg,
+  ) async {
+    await onCall?.call('uploadPhoto');
+    return await super.uploadPhoto(path, jpeg);
+  }
+
+  @override
+  Future<Result<PushOutcome, ServerFailure>> syncPush(
+    String projectId,
+    List<Map<String, Object?>> items,
+  ) async {
+    await onCall?.call('syncPush');
+    return await super.syncPush(projectId, items);
+  }
+}
+
 /// Runs [onHighWater] inside `myTagHighWater`, i.e. during a renumber.
 class _HookedApi extends FakeServerApi {
   void Function()? onHighWater;
@@ -196,6 +220,16 @@ void main() {
     await repo.replaceAll([...repo.all, ...records]);
   }
 
+  /// Ids of the records in every `syncPush` call to [of], call by call.
+  List<List<String>> pushedIdsOf(FakeServerApi of) => [
+    for (final c in of.calls)
+      if (c.$1 == 'syncPush')
+        [
+          for (final item in c.$2[1]! as List<Map<String, Object?>>)
+            (item['record']! as Map)['id']! as String,
+        ],
+  ];
+
   /// Ids of the records in every `syncPush` call, call by call.
   List<List<String>> pushedIds() => [
     for (final c in api.calls)
@@ -205,6 +239,24 @@ void main() {
             (item['record']! as Map)['id']! as String,
         ],
   ];
+
+  test('run_marks_already_synced_records_accepted', () async {
+    final r = (await build(1)).copyWith(synced: true);
+    await seed([r]);
+    expect(ledger.accepted(r.id), isFalse);
+
+    // Nothing to push: the run still backfills the mark.
+    await service().run();
+    expect(ledger.accepted(r.id), isTrue);
+
+    // A later edit unsyncs the tree, but the server still has it.
+    final edited = await repo.put(
+      repo.byId(r.id)!.copyWith(girthCm: 99),
+      status: RecordStatus.saved,
+    );
+    expect((edited as Ok<TreeRecord, PersistFailure>).value.synced, isFalse);
+    expect(serverHasTree(repo.byId(r.id)!, ledger, ReviewStore(prefs)), isTrue);
+  });
 
   test('uploads_photos_then_pushes_and_marks_synced', () async {
     await seed([await build(1)]);
@@ -246,6 +298,34 @@ void main() {
     expect(
       ledger.photoUploaded(_id(1), PhotoKind.trunk, '${_id(1)}-trunk'),
       isTrue,
+    );
+    expect(ledger.accepted(_id(1)), isTrue);
+  });
+
+  test('rejected_record_is_not_marked_accepted', () async {
+    await seed([await build(1)]);
+    api.rejectOnPush = {_id(1): 'invalid'};
+    await service().run();
+    expect(ledger.accepted(_id(1)), isFalse);
+  });
+
+  test('leaf_photo_is_uploaded_and_listed', () async {
+    final r = await build(1, photoCount: 0);
+    final key = '${_id(1)}-leaf-1';
+    await photos.save(Uint8List.fromList([7, 7]), key);
+    await seed([
+      r.copyWith(photos: {PhotoKind.leaf: key}),
+    ]);
+
+    await service().run();
+
+    expect(api.uploadedPhotos.keys, [
+      photoPath(_ar.projectId, _id(1), PhotoKind.leaf),
+    ]);
+    final item = (api.calls.last.$2[1]! as List<Map<String, Object?>>).single;
+    expect(
+      [for (final p in item['photos']! as List) (p as Map)['kind']],
+      ['leaf'],
     );
   });
 
@@ -578,6 +658,88 @@ void main() {
     final r = repo.byId(_id(1))!;
     expect(r.girthCm, 99);
     expect(r.synced, isFalse);
+    // The server still has the version it accepted.
+    expect(ledger.accepted(_id(1)), isTrue);
+  });
+
+  test('record_deleted_during_its_photo_upload_is_never_pushed', () async {
+    final hooked = _AwaitHookApi();
+    await seed([await build(1), await build(2, photoCount: 0)]);
+    var deleted = false;
+    hooked.onCall = (method) async {
+      if (method == 'uploadPhoto' && !deleted) {
+        deleted = true;
+        await repo.delete(_id(1));
+      }
+    };
+
+    await service(hooked).run();
+
+    expect(hooked.methodsCalled.where((m) => m == 'uploadPhoto'), hasLength(1));
+    expect(pushedIdsOf(hooked), [
+      [_id(2)],
+    ]);
+    expect(repo.byId(_id(1)), isNull);
+    expect(
+      ledger.photoUploaded(_id(1), PhotoKind.fullTree, '${_id(1)}-fullTree'),
+      isFalse,
+    );
+    expect(
+      ledger.photoUploaded(_id(1), PhotoKind.trunk, '${_id(1)}-trunk'),
+      isFalse,
+    );
+    expect(ledger.accepted(_id(1)), isFalse);
+  });
+
+  test('record_deleted_after_its_photos_is_left_out_of_the_push', () async {
+    final hooked = _AwaitHookApi();
+    // 2 has no photos; 1 is deleted while 3's photo uploads, after its own.
+    await seed([
+      await build(1, photoCount: 1),
+      await build(2, photoCount: 0),
+      await build(3, photoCount: 1),
+    ]);
+    var uploads = 0;
+    hooked.onCall = (method) async {
+      if (method == 'uploadPhoto' && ++uploads == 2) {
+        // Whichever record's photo went first, delete it now.
+        final first = (hooked.calls.first.$2[0]! as String).contains(_id(1))
+            ? _id(1)
+            : _id(3);
+        await repo.delete(first);
+      }
+    };
+
+    await service(hooked).run();
+
+    final pushed = pushedIdsOf(hooked).expand((ids) => ids).toSet();
+    final gone = repo.byId(_id(1)) == null ? _id(1) : _id(3);
+    expect(pushed, isNot(contains(gone)));
+    expect(pushed, contains(_id(2)));
+    expect(ledger.accepted(gone), isFalse);
+  });
+
+  test('record_deleted_during_the_push_gets_no_marks', () async {
+    final hooked = _AwaitHookApi()..rejectOnPush = {_id(2): 'invalid'};
+    await seed([
+      await build(1, photoCount: 0),
+      await build(2, photoCount: 0),
+      await build(3, photoCount: 0),
+    ]);
+    hooked.onCall = (method) async {
+      if (method == 'syncPush') {
+        await repo.delete(_id(1));
+        await repo.delete(_id(2));
+      }
+    };
+
+    await service(hooked).run();
+
+    expect(repo.byId(_id(1)), isNull);
+    expect(ledger.accepted(_id(1)), isFalse);
+    expect(ledger.rejection(_id(2)), isNull);
+    expect(ledger.accepted(_id(3)), isTrue);
+    expect(repo.byId(_id(3))!.synced, isTrue);
   });
 
   test('concurrent_trigger_is_dropped', () async {

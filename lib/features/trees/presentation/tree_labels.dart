@@ -11,6 +11,7 @@ extension TreeLabels on AppLocalizations {
     PhotoKind.trunk => photoTrunk,
     PhotoKind.canopy => photoCanopy,
     PhotoKind.tag => photoTag,
+    PhotoKind.leaf => photoLeaf,
   };
 
   String heightMethodLabel(HeightMethod m) => switch (m) {

@@ -1,11 +1,18 @@
-/// Photos the collector takes of each tree. [tag] is optional.
+/// Photos the collector takes of each tree. [tag] is optional; [leaf] comes
+/// with species identification.
 enum PhotoKind {
   fullTree,
   trunk,
   canopy,
-  tag;
+  tag,
 
-  bool get isRequired => this != tag;
+  /// Taken for Pl@ntNet on the species step; never part of the photo step.
+  leaf;
+
+  /// The kinds the photo step asks for.
+  bool get isStepOne => this != leaf;
+
+  bool get isRequired => isStepOne && this != tag;
 }
 
 enum HeightMethod { clinometer, laser, manual, photo }

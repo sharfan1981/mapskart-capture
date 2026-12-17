@@ -276,6 +276,16 @@ void main() {
     expect(find.text('Ready'), findsOneWidget);
   });
 
+  testWidgets('photo_step_shows_four_tiles', (tester) async {
+    await _pumpSignedIn(tester);
+    await _tapText(tester, 'New tree');
+
+    for (final label in ['Full tree', 'Trunk', 'Canopy', 'Tag']) {
+      expect(find.text(label), findsWidgets);
+    }
+    expect(find.text('Leaf'), findsNothing);
+  });
+
   testWidgets('Home mid-capture keeps the new tree as a draft', (tester) async {
     await _pumpSignedIn(tester);
     await _tapText(tester, 'New tree');
