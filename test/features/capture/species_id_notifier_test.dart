@@ -16,7 +16,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../fixtures.dart';
 
-final _session = jsonEncode({
+final String _session = jsonEncode({
   'userId': 'local',
   'displayName': 'a',
   'staffId': 'a',
