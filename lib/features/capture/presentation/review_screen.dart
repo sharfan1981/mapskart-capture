@@ -89,21 +89,21 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
       ),
     );
     if (ok != true || !mounted) return;
-    // A sync may have started, or accepted the tree, while the dialog was
-    // open.
-    if (ref.read(syncStatusProvider) is Running || !_deletable(record)) {
-      return;
-    }
     setState(() => _saving = true);
-    final deleted = await ref.read(captureProvider.notifier).delete();
+    final outcome = await ref.read(captureProvider.notifier).delete();
     if (!mounted) return;
     setState(() => _saving = false);
-    if (!deleted) {
-      showMessage(context, l10n.deleteTreeFailed);
-      return;
+    switch (outcome) {
+      // A sync started, or accepted the tree, while the dialog was open:
+      // the button now reads "Syncing…" or is gone.
+      case DeleteOutcome.refused:
+        return;
+      case DeleteOutcome.failed:
+        showMessage(context, l10n.deleteTreeFailed);
+      case DeleteOutcome.deleted:
+        showMessage(context, l10n.treeDeleted);
+        context.go(Routes.home);
     }
-    showMessage(context, l10n.treeDeleted);
-    context.go(Routes.home);
   }
 
   @override

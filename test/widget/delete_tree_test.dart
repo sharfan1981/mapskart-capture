@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -48,6 +49,17 @@ class _Running extends SyncStatusNotifier {
   SyncState build() => const Running();
 }
 
+/// A sync service whose runs wait for [gate].
+class _GatedSync implements SyncService {
+  final gate = Completer<void>();
+
+  @override
+  Future<SyncState> run() async {
+    await gate.future;
+    return const Done(0);
+  }
+}
+
 /// A 1×1 PNG, so the review thumbnails have something real to decode.
 final Uint8List _png = base64Decode(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwAD'
@@ -66,6 +78,7 @@ late MemoryPhotoStorage _photos;
 Future<(ProviderContainer, GoRouter)> _pump(
   WidgetTester tester, {
   bool syncing = false,
+  SyncService? sync,
 }) async {
   tester.view
     ..physicalSize = const Size(390 * 3, 844 * 3)
@@ -81,6 +94,7 @@ Future<(ProviderContainer, GoRouter)> _pump(
       photoStorageProvider.overrideWithValue(_photos),
       sessionProvider.overrideWith(_SignedIn.new),
       if (syncing) syncStatusProvider.overrideWith(_Running.new),
+      if (sync != null) syncServiceProvider.overrideWithValue(sync),
     ],
   );
   addTearDown(container.dispose);
@@ -268,9 +282,16 @@ void main() {
     final (c, router) = await _pump(tester);
     final saved = await _saved(c, tester, 'accepted');
     // Accepted, then edited: no longer synced, but the server has it.
-    await tester.runAsync(
-      () => c.read(syncLedgerProvider).markAccepted(saved.id),
-    );
+    final repo = c.read(treeRepositoryProvider);
+    await tester.runAsync(() async {
+      await c.read(syncLedgerProvider).markAccepted(saved.id);
+      await repo.markSynced({saved.id});
+      await repo.put(
+        repo.byId(saved.id)!.copyWith(girthCm: 90),
+        status: RecordStatus.saved,
+      );
+    });
+    expect(repo.byId(saved.id)!.synced, isFalse);
     await _openReview(c, router, tester, saved.id);
     expect(find.text(_deleteTree), findsNothing);
   });
@@ -313,6 +334,31 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text(_deleteTree), findsNothing);
+  });
+
+  testWidgets('a_sync_started_while_confirming_blocks_the_delete', (
+    tester,
+  ) async {
+    final sync = _GatedSync();
+    final (c, router) = await _pump(tester, sync: sync);
+    final saved = await _saved(c, tester, 'confirming');
+    await _openReview(c, router, tester, saved.id);
+
+    await _tap(tester, _deleteButton());
+    expect(find.byType(AlertDialog), findsOneWidget);
+    // Auto-sync fires (resume, back online) while the dialog is open.
+    unawaited(c.read(syncStatusProvider.notifier).run());
+    await tester.pump();
+    await _confirmDelete(tester);
+
+    expect(find.text('home screen'), findsNothing);
+    expect(find.text('Tree deleted'), findsNothing);
+    expect(find.text('Syncing…'), findsOneWidget);
+    expect(c.read(treeRepositoryProvider).byId(saved.id), isNotNull);
+    expect(c.read(captureProvider)?.id, saved.id);
+
+    sync.gate.complete();
+    await tester.pumpAndSettle();
   });
 
   testWidgets('disabled_while_syncing', (tester) async {
