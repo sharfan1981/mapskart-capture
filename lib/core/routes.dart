@@ -1,4 +1,4 @@
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 
 /// Route paths, in one place.
 abstract final class Routes {

@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mapskart_capture/core/l10n.dart';
-import 'package:mapskart_capture/core/result.dart';
 import 'package:mapskart_capture/core/widgets/labeled_field.dart';
 import 'package:mapskart_capture/features/capture/presentation/capture_notifier.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/capture_scaffold.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/number_field.dart';
 import 'package:mapskart_capture/features/capture/services/tilt_service.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Lean angle (typed or read with the phone on the trunk) and direction.

@@ -1,10 +1,10 @@
 import 'dart:typed_data';
 
-import 'package:mapskart_capture/core/result.dart';
 import 'package:mapskart_capture/features/trees/data/photo_storage_memory.dart'
     if (dart.library.io) 'package:mapskart_capture/features/trees/data/photo_storage_io.dart'
     as impl;
 import 'package:mapskart_capture/features/trees/data/tree_store.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 
 /// Stores photo bytes and hands back a key kept on the record.
 abstract interface class PhotoStorage {

@@ -1,9 +1,9 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:mapskart_capture/core/result.dart';
 import 'package:mapskart_capture/features/trees/data/photo_storage.dart';
 import 'package:mapskart_capture/features/trees/data/tree_store.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 import 'package:path_provider/path_provider.dart';
 
 PhotoStorage createPlatformPhotoStorage() => FilePhotoStorage();

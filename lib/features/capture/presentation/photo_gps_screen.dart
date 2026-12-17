@@ -6,7 +6,7 @@ import 'package:mapskart_capture/features/capture/presentation/widgets/capture_s
 import 'package:mapskart_capture/features/capture/presentation/widgets/gps_card.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/photo_tiles.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/photo_viewer.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Step 1: the required photos and a GPS fix.

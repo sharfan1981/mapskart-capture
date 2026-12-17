@@ -2,8 +2,8 @@ import 'package:flutter/gestures.dart';
 import 'package:mapskart_capture/core/l10n.dart';
 import 'package:mapskart_capture/core/theme/pulse_tokens.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/photo_viewer.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
 import 'package:mapskart_capture/features/trees/presentation/tree_labels.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A record's photos in capture order: full tree, trunk, canopy, tag.

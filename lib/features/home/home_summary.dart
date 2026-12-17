@@ -2,9 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mapskart_capture/core/clock.dart';
 import 'package:mapskart_capture/features/settings/data/settings_repository.dart';
 import 'package:mapskart_capture/features/trees/data/tree_repository.dart';
-import 'package:mapskart_capture/features/trees/domain/qc.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_record.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_status.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 
 /// A record with its derived checks and status.
 class TreeView {

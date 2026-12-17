@@ -1,6 +1,6 @@
-import 'package:mapskart_capture/features/trees/domain/qc.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_record.dart';
+import 'package:mapskart_core/src/qc.dart';
+import 'package:mapskart_core/src/tree_enums.dart';
+import 'package:mapskart_core/src/tree_record.dart';
 
 /// What the collector sees for a record in lists and on the map.
 enum TreeStatus { ready, fix, draft }

@@ -1,0 +1,13 @@
+name: mapskart_db_test
+description: "Database tests for the Mapskart Supabase schema."
+publish_to: 'none'
+
+environment:
+  sdk: ^3.14.3
+
+resolution: workspace
+
+dev_dependencies:
+  postgres: ^3.5.0
+  test: ^1.25.0
+  very_good_analysis: ^11.1.0

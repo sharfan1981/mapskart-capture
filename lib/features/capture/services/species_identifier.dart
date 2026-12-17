@@ -3,8 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
-import 'package:mapskart_capture/core/result.dart';
-import 'package:mapskart_capture/features/trees/domain/species_catalog.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 
 class IdentifyFailure extends Failure {
   const IdentifyFailure(super.code, {super.cause});

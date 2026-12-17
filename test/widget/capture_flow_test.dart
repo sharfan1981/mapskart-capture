@@ -6,15 +6,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mapskart_capture/app.dart';
 import 'package:mapskart_capture/core/clock.dart';
 import 'package:mapskart_capture/core/providers.dart';
-import 'package:mapskart_capture/core/result.dart';
 import 'package:mapskart_capture/features/capture/presentation/capture_notifier.dart';
 import 'package:mapskart_capture/features/capture/services/camera_service.dart';
 import 'package:mapskart_capture/features/capture/services/location_service.dart';
 import 'package:mapskart_capture/features/capture/services/tilt_service.dart';
 import 'package:mapskart_capture/features/trees/data/photo_storage_memory.dart';
 import 'package:mapskart_capture/features/trees/data/tree_repository.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_values.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

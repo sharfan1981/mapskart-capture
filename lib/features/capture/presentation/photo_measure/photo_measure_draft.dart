@@ -1,6 +1,4 @@
-import 'package:mapskart_capture/features/trees/domain/measurements.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_values.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 
 /// The four draggable handles of the photo measurement tool.
 enum MeasureHandle { refA, refB, lineA, lineB }

@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:http/http.dart' as http;
-import 'package:mapskart_capture/core/result.dart';
 import 'package:mapskart_capture/features/map/data/map_keys.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 
 /// Why a map could not be set up. Codes: `not_configured`, `bad_key`,
 /// `offline`, `http_<status>`, `bad_response`.

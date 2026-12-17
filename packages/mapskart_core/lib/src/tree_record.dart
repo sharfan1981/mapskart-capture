@@ -1,5 +1,5 @@
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_values.dart';
+import 'package:mapskart_core/src/tree_enums.dart';
+import 'package:mapskart_core/src/tree_values.dart';
 
 /// One tree, as captured in the field. Immutable: edit with [copyWith].
 class TreeRecord {
@@ -25,6 +25,8 @@ class TreeRecord {
     this.leanToward,
     this.dbhMethod = DbhMethod.girth,
     this.photoMeasures = const {},
+    this.projectId,
+    this.collectorId,
   });
 
   factory TreeRecord.fromJson(Map<String, Object?> json) {
@@ -68,6 +70,8 @@ class TreeRecord {
             value! as Map<String, Object?>,
           ),
       },
+      projectId: json['projectId'] as String?,
+      collectorId: json['collectorId'] as String?,
     );
   }
 
@@ -104,6 +108,12 @@ class TreeRecord {
 
   /// Marks of photo measurements, kept so a reviewer can check them.
   final Map<PhotoTarget, PhotoMeasure> photoMeasures;
+
+  /// The project this tree belongs to. Set once at creation.
+  final String? projectId;
+
+  /// The user who captured this tree. Set once at creation.
+  final String? collectorId;
 
   TreeRecord copyWith({
     DateTime? updatedAt,
@@ -152,6 +162,8 @@ class TreeRecord {
     leanToward: pickValue(leanToward, this.leanToward),
     dbhMethod: dbhMethod ?? this.dbhMethod,
     photoMeasures: photoMeasures ?? this.photoMeasures,
+    projectId: projectId,
+    collectorId: collectorId,
   );
 
   Map<String, Object?> toJson() => {
@@ -176,6 +188,8 @@ class TreeRecord {
     'leanToward': leanToward,
     'dbhMethod': dbhMethod.name,
     'photoMeasures': photoMeasures.map((k, v) => MapEntry(k.name, v.toJson())),
+    'projectId': projectId,
+    'collectorId': collectorId,
   };
 }
 

@@ -1,13 +1,9 @@
 import 'dart:convert';
 
-import 'package:flutter_test/flutter_test.dart';
-import 'package:mapskart_capture/features/settings/data/app_settings.dart';
-import 'package:mapskart_capture/features/trees/domain/measurements.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_record.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_values.dart';
+import 'package:mapskart_core/mapskart_core.dart';
+import 'package:test/test.dart';
 
-import '../fixtures.dart';
+import 'fixtures.dart';
 
 /// 1 m reference, 160 px tall on a 400×800 image.
 const scale = PhotoScale(
@@ -140,14 +136,6 @@ void main() {
       final r = TreeRecord.fromJson(json);
       expect(r.photoMeasures, isEmpty);
       expect(r.dbhMethod, DbhMethod.girth);
-    });
-
-    test('old settings JSON gets a 1.0 m reference length', () {
-      expect(AppSettings.fromJson(const {}).referenceLengthMeters, 1.0);
-      final s = AppSettings.fromJson(
-        const AppSettings().copyWith(referenceLengthMeters: 2).toJson(),
-      );
-      expect(s.referenceLengthMeters, 2);
     });
 
     test('heightM uses the height photo measure when the method is photo', () {

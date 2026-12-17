@@ -1,4 +1,4 @@
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
+import 'package:mapskart_core/src/tree_enums.dart';
 import 'package:meta/meta.dart';
 
 /// A location fix. [accuracyMeters] is null when typed in by hand.

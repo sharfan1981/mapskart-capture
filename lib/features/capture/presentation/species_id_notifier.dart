@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mapskart_capture/core/result.dart';
 import 'package:mapskart_capture/features/capture/presentation/capture_notifier.dart';
 import 'package:mapskart_capture/features/capture/services/camera_service.dart';
 import 'package:mapskart_capture/features/capture/services/species_identifier.dart';
 import 'package:mapskart_capture/features/trees/data/tree_repository.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 
 /// State of leaf-photo identification on the species step.
 class SpeciesIdState {

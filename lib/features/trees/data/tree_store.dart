@@ -1,7 +1,6 @@
 import 'dart:convert';
 
-import 'package:mapskart_capture/core/result.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_record.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class PersistFailure extends Failure {

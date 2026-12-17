@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_record.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_values.dart';
+import 'package:mapskart_core/src/tree_enums.dart';
+import 'package:mapskart_core/src/tree_record.dart';
+import 'package:mapskart_core/src/tree_values.dart';
 
 /// Pure, total measurement maths. Every function returns null instead of
 /// throwing when its inputs can't give a meaningful answer.

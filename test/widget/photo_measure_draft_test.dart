@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mapskart_capture/features/capture/presentation/photo_measure/photo_measure_draft.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_values.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 
 PhotoMeasureDraft start(PhotoTarget target, {PhotoMeasure? saved}) =>
     PhotoMeasureDraft.start(

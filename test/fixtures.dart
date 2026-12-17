@@ -1,7 +1,5 @@
 import 'package:mapskart_capture/core/clock.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_record.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_values.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 
 final fixedNow = DateTime(2026, 12, 13, 10, 42);
 

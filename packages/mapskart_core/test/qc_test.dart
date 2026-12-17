@@ -1,10 +1,7 @@
-import 'package:flutter_test/flutter_test.dart';
-import 'package:mapskart_capture/features/trees/domain/qc.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_record.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_values.dart';
+import 'package:mapskart_core/mapskart_core.dart';
+import 'package:test/test.dart';
 
-import '../fixtures.dart';
+import 'fixtures.dart';
 
 void main() {
   List<QcCheck> qc(TreeRecord r) => runQc(r, requiredGpsMeters: 5);

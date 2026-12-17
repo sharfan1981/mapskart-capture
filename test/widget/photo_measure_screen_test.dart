@@ -11,9 +11,7 @@ import 'package:mapskart_capture/features/capture/presentation/capture_notifier.
 import 'package:mapskart_capture/features/capture/presentation/photo_measure/photo_measure_screen.dart';
 import 'package:mapskart_capture/features/trees/data/photo_storage_memory.dart';
 import 'package:mapskart_capture/features/trees/data/tree_repository.dart';
-import 'package:mapskart_capture/features/trees/domain/measurements.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_record.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

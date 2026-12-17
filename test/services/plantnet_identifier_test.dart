@@ -4,8 +4,8 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:mapskart_capture/core/result.dart';
 import 'package:mapskart_capture/features/capture/services/species_identifier.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 
 /// Trimmed from a real /v2/identify response (2026-12, API version 7.5).
 const _body = '''

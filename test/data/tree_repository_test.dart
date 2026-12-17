@@ -1,9 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mapskart_capture/core/result.dart';
 import 'package:mapskart_capture/features/trees/data/tree_repository.dart';
 import 'package:mapskart_capture/features/trees/data/tree_store.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_record.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../fixtures.dart';

@@ -1,5 +1,5 @@
 import 'package:mapskart_capture/features/map/domain/base_map.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 
 /// Collector preferences. Immutable; persisted by SettingsRepository.
 class AppSettings {

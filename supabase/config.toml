@@ -1,0 +1,3 @@
+# Minimal Supabase CLI config. `supabase init` / `supabase link` will
+# regenerate this file with the full set of local-development settings.
+project_id = "mapskart-capture"

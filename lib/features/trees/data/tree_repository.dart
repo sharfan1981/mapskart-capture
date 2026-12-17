@@ -6,12 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show FutureProviderFamily;
 import 'package:mapskart_capture/core/clock.dart';
 import 'package:mapskart_capture/core/providers.dart';
-import 'package:mapskart_capture/core/result.dart';
 import 'package:mapskart_capture/features/trees/data/photo_storage.dart';
 import 'package:mapskart_capture/features/trees/data/tree_store.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_record.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_values.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 
 /// The only route a tree record reaches storage: persist first, then emit.
 class TreeRepository {

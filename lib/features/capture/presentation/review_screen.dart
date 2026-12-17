@@ -9,8 +9,8 @@ import 'package:mapskart_capture/features/capture/presentation/widgets/capture_s
 import 'package:mapskart_capture/features/capture/presentation/widgets/qc_list.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/review_photos.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/review_summary.dart';
-import 'package:mapskart_capture/features/trees/domain/qc.dart';
 import 'package:mapskart_capture/features/trees/presentation/tree_labels.dart';
+import 'package:mapskart_core/mapskart_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Step to fix each kind of failed check.

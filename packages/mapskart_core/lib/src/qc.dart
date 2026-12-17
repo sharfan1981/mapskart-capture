@@ -1,6 +1,6 @@
-import 'package:mapskart_capture/features/trees/domain/measurements.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_enums.dart';
-import 'package:mapskart_capture/features/trees/domain/tree_record.dart';
+import 'package:mapskart_core/src/measurements.dart';
+import 'package:mapskart_core/src/tree_enums.dart';
+import 'package:mapskart_core/src/tree_record.dart';
 
 /// How serious a check result is. Only [fail] blocks a save.
 enum QcSeverity { pass, warn, fail }
