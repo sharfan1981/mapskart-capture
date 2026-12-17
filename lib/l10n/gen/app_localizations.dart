@@ -511,6 +511,12 @@ abstract class AppLocalizations {
   /// **'Tag'**
   String get photoTag;
 
+  /// No description provided for @photoLeaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf'**
+  String get photoLeaf;
+
   /// No description provided for @photoNeed.
   ///
   /// In en, this message translates to:

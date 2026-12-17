@@ -248,6 +248,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get photoTag => 'Tag';
 
   @override
+  String get photoLeaf => 'Leaf';
+
+  @override
   String get photoNeed => 'Need';
 
   @override

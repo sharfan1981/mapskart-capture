@@ -125,6 +125,7 @@
   "photoTrunk": "Trunk",
   "photoCanopy": "Canopy",
   "photoTag": "Tag",
+  "photoLeaf": "Leaf",
   "photoNeed": "Need",
   "photoOptional": "Optional",
   "takePhotoOf": "Take {kind} photo",

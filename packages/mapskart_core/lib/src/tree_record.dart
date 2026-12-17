@@ -1,3 +1,4 @@
+import 'package:mapskart_core/src/plantnet.dart';
 import 'package:mapskart_core/src/tree_enums.dart';
 import 'package:mapskart_core/src/tree_values.dart';
 
@@ -27,12 +28,16 @@ class TreeRecord {
     this.photoMeasures = const {},
     this.projectId,
     this.collectorId,
+    this.plantNetCheck,
   });
 
   factory TreeRecord.fromJson(Map<String, Object?> json) {
-    final photos = (json['photos'] as Map<String, Object?>? ?? const {}).map(
-      (k, v) => MapEntry(PhotoKind.values.byName(k), v! as String),
-    );
+    final kinds = PhotoKind.values.asNameMap();
+    final photos = {
+      for (final MapEntry(:key, :value)
+          in (json['photos'] as Map<String, Object?>? ?? const {}).entries)
+        ?kinds[key]: value! as String,
+    };
     return TreeRecord(
       id: json['id']! as String,
       tag: json['tag']! as String,
@@ -72,6 +77,7 @@ class TreeRecord {
       },
       projectId: json['projectId'] as String?,
       collectorId: json['collectorId'] as String?,
+      plantNetCheck: _obj(json['plantNetCheck'], PlantNetCheck.fromJson),
     );
   }
 
@@ -115,6 +121,9 @@ class TreeRecord {
   /// The user who captured this tree. Set once at creation.
   final String? collectorId;
 
+  /// The last Pl@ntNet answer for this tree, if the collector ran one.
+  final PlantNetCheck? plantNetCheck;
+
   TreeRecord copyWith({
     DateTime? updatedAt,
     RecordStatus? status,
@@ -134,6 +143,7 @@ class TreeRecord {
     Object? leanToward = keepValue,
     DbhMethod? dbhMethod,
     Map<PhotoTarget, PhotoMeasure>? photoMeasures,
+    Object? plantNetCheck = keepValue,
   }) => TreeRecord(
     id: id,
     tag: tag,
@@ -164,6 +174,7 @@ class TreeRecord {
     photoMeasures: photoMeasures ?? this.photoMeasures,
     projectId: projectId,
     collectorId: collectorId,
+    plantNetCheck: pickValue(plantNetCheck, this.plantNetCheck),
   );
 
   Map<String, Object?> toJson() => {
@@ -190,6 +201,7 @@ class TreeRecord {
     'photoMeasures': photoMeasures.map((k, v) => MapEntry(k.name, v.toJson())),
     'projectId': projectId,
     'collectorId': collectorId,
+    'plantNetCheck': plantNetCheck?.toJson(),
   };
 }
 
