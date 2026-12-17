@@ -247,6 +247,14 @@ void main() {
       ledger.photoUploaded(_id(1), PhotoKind.trunk, '${_id(1)}-trunk'),
       isTrue,
     );
+    expect(ledger.accepted(_id(1)), isTrue);
+  });
+
+  test('rejected_record_is_not_marked_accepted', () async {
+    await seed([await build(1)]);
+    api.rejectOnPush = {_id(1): 'invalid'};
+    await service().run();
+    expect(ledger.accepted(_id(1)), isFalse);
   });
 
   test('leaf_photo_is_uploaded_and_listed', () async {
@@ -598,6 +606,8 @@ void main() {
     final r = repo.byId(_id(1))!;
     expect(r.girthCm, 99);
     expect(r.synced, isFalse);
+    // The server still has the version it accepted.
+    expect(ledger.accepted(_id(1)), isTrue);
   });
 
   test('concurrent_trigger_is_dropped', () async {

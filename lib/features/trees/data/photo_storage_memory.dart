@@ -20,4 +20,7 @@ class MemoryPhotoStorage implements PhotoStorage {
 
   @override
   Future<Uint8List?> load(String key) async => _photos[key];
+
+  @override
+  Future<void> delete(String key) async => _photos.remove(key);
 }

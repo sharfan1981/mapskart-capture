@@ -805,6 +805,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saveFailed => 'Couldn\'t save on this phone. Try again.';
 
   @override
+  String get deleteTree => 'Delete tree';
+
+  @override
+  String deleteTreeTitle(String tag) {
+    return 'Delete $tag?';
+  }
+
+  @override
+  String get deleteTreeBody =>
+      'This tree and its photos are removed from this phone. This can\'t be undone.';
+
+  @override
+  String get deleteTreeConfirm => 'Delete';
+
+  @override
+  String get treeDeleted => 'Tree deleted';
+
+  @override
+  String get deleteTreeFailed => 'Couldn\'t delete this tree. Try again.';
+
+  @override
   String get dataAndSync => 'Data & sync';
 
   @override

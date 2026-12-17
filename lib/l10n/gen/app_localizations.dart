@@ -1489,6 +1489,42 @@ abstract class AppLocalizations {
   /// **'Couldn\'t save on this phone. Try again.'**
   String get saveFailed;
 
+  /// No description provided for @deleteTree.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete tree'**
+  String get deleteTree;
+
+  /// No description provided for @deleteTreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {tag}?'**
+  String deleteTreeTitle(String tag);
+
+  /// No description provided for @deleteTreeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This tree and its photos are removed from this phone. This can\'t be undone.'**
+  String get deleteTreeBody;
+
+  /// No description provided for @deleteTreeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteTreeConfirm;
+
+  /// No description provided for @treeDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Tree deleted'**
+  String get treeDeleted;
+
+  /// No description provided for @deleteTreeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete this tree. Try again.'**
+  String get deleteTreeFailed;
+
   /// No description provided for @dataAndSync.
   ///
   /// In en, this message translates to:

@@ -4,6 +4,7 @@ import 'package:mapskart_capture/features/auth/data/auth_service.dart';
 import 'package:mapskart_capture/features/capture/services/camera_service.dart';
 import 'package:mapskart_capture/features/capture/services/location_service.dart';
 import 'package:mapskart_capture/features/settings/data/settings_repository.dart';
+import 'package:mapskart_capture/features/sync/sync_ledger.dart';
 import 'package:mapskart_capture/features/trees/data/tree_repository.dart';
 import 'package:mapskart_core/mapskart_core.dart';
 
@@ -45,6 +46,28 @@ class CaptureNotifier extends Notifier<TreeRecord?> {
   }
 
   void close() => state = null;
+
+  /// Deletes the open record from this phone: the stored record (if it was
+  /// saved), its photo files and its sync ledger entry, then closes the
+  /// capture. Only for a tree the server has never received
+  /// ([serverHasTree]); the Review step offers it for nothing else. False
+  /// when the record couldn't be removed (nothing else is touched then).
+  Future<bool> delete() async {
+    final current = state;
+    if (current == null) return false;
+    final stored = _repo.byId(current.id);
+    final removed = await _repo.delete(current.id);
+    if (removed is Err) return false;
+    final photos = ref.read(photoStorageProvider);
+    // The stored version's photos too: a retake not saved yet has a new key.
+    for (final key in {...current.photos.values, ...?stored?.photos.values}) {
+      await photos.delete(key);
+      ref.invalidate(photoBytesProvider(key));
+    }
+    await ref.read(syncLedgerProvider).clear(current.id);
+    close();
+    return true;
+  }
 
   /// Applies an in-memory edit. Persisted by [persistProgress] or [save].
   void edit(TreeRecord Function(TreeRecord) change) {

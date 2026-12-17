@@ -272,6 +272,11 @@ class ServerSyncService implements SyncService {
         for (final id in outcome.accepted)
           if (sent.containsKey(id)) id,
       };
+      // The server has these now, even ones edited meanwhile (left
+      // unsynced below): they can no longer be deleted on the phone.
+      for (final id in accepted) {
+        await _ledger.markAccepted(id);
+      }
       await _repo.markSynced(
         accepted,
         versions: {for (final id in accepted) id: sent[id]!.updatedAt},

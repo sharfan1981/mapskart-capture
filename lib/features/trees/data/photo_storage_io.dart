@@ -34,4 +34,14 @@ class FilePhotoStorage implements PhotoStorage {
     final file = await _file(key);
     return file.existsSync() ? await file.readAsBytes() : null;
   }
+
+  @override
+  Future<void> delete(String key) async {
+    try {
+      final file = await _file(key);
+      if (file.existsSync()) await file.delete();
+    } on FileSystemException {
+      // Left behind: no record points at it any more.
+    }
+  }
 }
