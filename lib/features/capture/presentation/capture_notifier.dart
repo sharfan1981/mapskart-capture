@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mapskart_capture/core/clock.dart';
 import 'package:mapskart_capture/features/auth/data/auth_service.dart';
 import 'package:mapskart_capture/features/capture/services/camera_service.dart';
 import 'package:mapskart_capture/features/capture/services/location_service.dart';
@@ -7,6 +8,10 @@ import 'package:mapskart_capture/features/trees/data/tree_repository.dart';
 import 'package:mapskart_core/mapskart_core.dart';
 
 enum SaveOutcome { saved, blocked, failed }
+
+/// Storage key of one photo shot: `<treeId>-<kind>-<millisecondsSinceEpoch>`.
+String photoKey(String treeId, PhotoKind kind, DateTime at) =>
+    '$treeId-${kind.name}-${at.millisecondsSinceEpoch}';
 
 /// ViewModel for the five capture steps: owns the record being edited.
 /// Null when no capture is open.
@@ -58,7 +63,9 @@ class CaptureNotifier extends Notifier<TreeRecord?> {
       case Ok(value: null):
         return null;
       case Ok(:final value?):
-        final key = '${current.id}-${kind.name}';
+        // A new key per shot: the sync ledger skips keys it already sent, so
+        // a retake must not reuse the old one.
+        final key = photoKey(current.id, kind, ref.read(clockProvider).now());
         final stored = await ref.read(photoStorageProvider).save(value, key);
         switch (stored) {
           case Err(:final failure):

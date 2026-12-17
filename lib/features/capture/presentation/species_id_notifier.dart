@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mapskart_capture/core/clock.dart';
 import 'package:mapskart_capture/features/capture/presentation/capture_notifier.dart';
 import 'package:mapskart_capture/features/capture/services/camera_service.dart';
 import 'package:mapskart_capture/features/capture/services/species_identifier.dart';
@@ -44,13 +45,33 @@ class SpeciesIdNotifier extends Notifier<SpeciesIdState> {
       );
       return;
     }
-    final key = '${record.id}-leaf';
+    final now = ref.read(clockProvider).now();
+    final key = photoKey(record.id, PhotoKind.leaf, now);
     await ref.read(photoStorageProvider).save(bytes, key);
     ref.invalidate(photoBytesProvider(key));
+    if (!ref.mounted) return;
+    // The record keeps the photo even if the check below fails.
+    ref
+        .read(captureProvider.notifier)
+        .edit((r) => r.copyWith(photos: {...r.photos, PhotoKind.leaf: key}));
     final result = await ref
         .read(speciesIdentifierProvider)
         .identifyLeaf(bytes);
     if (!ref.mounted) return;
+    // A real answer (even "no match") replaces the check; an error doesn't.
+    if (result case Ok(:final value)) {
+      ref
+          .read(captureProvider.notifier)
+          .edit(
+            (r) => r.copyWith(
+              plantNetCheck: PlantNetCheck(
+                organs: const ['leaf'],
+                matches: value,
+                at: now.toUtc(),
+              ),
+            ),
+          );
+    }
     state = switch (result) {
       Ok(:final value) => SpeciesIdState(leafPhotoKey: key, suggestions: value),
       Err(:final failure) => SpeciesIdState(

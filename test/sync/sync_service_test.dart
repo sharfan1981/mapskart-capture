@@ -249,6 +249,26 @@ void main() {
     );
   });
 
+  test('leaf_photo_is_uploaded_and_listed', () async {
+    final r = await build(1, photoCount: 0);
+    final key = '${_id(1)}-leaf-1';
+    await photos.save(Uint8List.fromList([7, 7]), key);
+    await seed([
+      r.copyWith(photos: {PhotoKind.leaf: key}),
+    ]);
+
+    await service().run();
+
+    expect(api.uploadedPhotos.keys, [
+      photoPath(_ar.projectId, _id(1), PhotoKind.leaf),
+    ]);
+    final item = (api.calls.last.$2[1]! as List<Map<String, Object?>>).single;
+    expect(
+      [for (final p in item['photos']! as List) (p as Map)['kind']],
+      ['leaf'],
+    );
+  });
+
   test('sent_back_record_resends_only_changed_photos', () async {
     await seed([await build(1)]);
     api.rejectOnPush = {_id(1): 'invalid'};
