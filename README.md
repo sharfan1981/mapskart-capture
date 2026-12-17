@@ -77,6 +77,46 @@ Tiles need signal. OpenStreetMap's servers are run by volunteers: fine for
 a field team, but heavy use should move to a paid provider
 (https://operations.osmfoundation.org/policies/tiles/).
 
+## Dashboard
+
+The web dashboard (`dashboard/`) is for Admins and Super Admins: tree
+records and map, review (approve or send back), and users and access. It
+reads the live Supabase project, and Admins sign in with a second step
+(authenticator app) before any screen.
+
+Run it locally:
+
+```bash
+cd dashboard && flutter run -d chrome --dart-define-from-file=../config/secrets.json
+```
+
+Only `SUPABASE_URL` and `SUPABASE_ANON_KEY` are used; the dashboard takes
+no Mapbox, Google or Pl@ntNet key. Without them it shows a "not configured"
+page.
+
+The live site is built by the same GitHub Pages workflow as the phone app
+and served at `https://<user>.github.io/<repo>/dashboard/`.
+
+One-time setup (yours to do; none of it is in the repo):
+
+1. **Supabase, Authentication > URL Configuration > Redirect URLs.** Add
+   - `https://<user>.github.io/<repo>/dashboard/` (invitation emails)
+   - `https://<user>.github.io/<repo>/dashboard/#/set-password` (password
+     reset emails)
+   - `http://localhost:<port>/` and `http://localhost:<port>/#/set-password`
+     for the port you run on (or `http://localhost:*/**` for any port)
+
+   The shorter alternative is the wildcard
+   `https://<user>.github.io/<repo>/dashboard/**`, which covers both Pages
+   links. A reset link must be opened in the same browser that asked for
+   it. Check both links (an invitation and a reset) in the live check.
+2. **Supabase, Authentication > Multi-Factor:** TOTP enabled.
+3. **GitHub repo secrets** (Settings > Secrets and variables > Actions):
+   `SUPABASE_URL` and `SUPABASE_ANON_KEY` (the publishable key, which is
+   public by design). Never add the service role key.
+4. Deploy the `admin_users` function and make your first Super Admin: see
+   `supabase/README.md`.
+
 ## Layout
 
 ```

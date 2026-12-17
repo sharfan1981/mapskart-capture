@@ -2,12 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mapskart_capture/core/l10n.dart';
 import 'package:mapskart_capture/core/routes.dart';
-import 'package:mapskart_capture/core/theme/pulse_tokens.dart';
 import 'package:mapskart_capture/core/widgets/pulse_buttons.dart';
 import 'package:mapskart_capture/core/widgets/show_message.dart';
 import 'package:mapskart_capture/features/capture/presentation/capture_notifier.dart';
 import 'package:mapskart_capture/features/trees/presentation/tree_labels.dart';
 import 'package:mapskart_core/mapskart_core.dart';
+import 'package:mapskart_ui/mapskart_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Opens the photo measurement tool for [target]. If the photo it needs is

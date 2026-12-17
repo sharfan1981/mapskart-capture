@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Users and access — Mapskart Capture dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#06110F}
+a{color:#21D794}a:hover{color:#5BE6B2}
+button,input,select{font-family:inherit}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px;min-width:760px}
+.t th{text-align:left;font-weight:600;color:#BEC6C6;font-size:12px;padding:10px 14px;border-bottom:1px solid #1E4A3E}
+.t td{padding:12px 14px;border-bottom:1px solid #1E4A3E;vertical-align:middle}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #06110F; color: #FFFFFF; font-family: Montserrat, system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: stretch">
+
+  <nav aria-label="Main" style="flex: 1 1 248px; max-width: 100%; background: #0C1E1A; border-right: 1px solid #1E4A3E; padding: 20px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 4px">
+      <img src="/_blob/0a411e9959f34963c09967a07309bf55" alt="" style="width: 36px; height: 36px; border-radius: 8px">
+      <div style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 700">Mapskart Capture</span><span style="font-size: 12px; font-weight: 500; color: #BEC6C6">Tree Inventory</span></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 2px; font-size: 14px; font-weight: 600">
+      <a href="Main.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 10px; color: #FFFFFF; text-decoration: none">Overview</a>
+      <a href="Trees.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 10px; color: #FFFFFF; text-decoration: none">Map &amp; tree records</a>
+      <a href="TreeDetail.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 10px; color: #FFFFFF; text-decoration: none">Review queue</a>
+      <a href="Projects.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 10px; color: #FFFFFF; text-decoration: none">Projects</a>
+      <a href="Users.dc.html" aria-current="page" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 10px; background: #0E2A22; color: #21D794; text-decoration: none">Users &amp; access</a>
+      <a href="Sync.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 10px; color: #FFFFFF; text-decoration: none">Sync &amp; devices</a>
+      <a href="Sync.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 10px; color: #FFFFFF; text-decoration: none">Audit log</a>
+      <a href="Reports.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 10px; color: #FFFFFF; text-decoration: none">Reports &amp; export</a>
+      <a href="Settings.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 10px; color: #FFFFFF; text-decoration: none">Settings</a>
+    </div>
+    <div style="margin-top: auto; border-top: 1px solid #1E4A3E; padding-top: 16px; display: flex; align-items: center; gap: 10px">
+      <span style="width: 36px; height: 36px; border-radius: 50%; background: #0E7148; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">SA</span>
+      <div style="display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 600">[YOUR NAME]</span><span style="font-size: 12px; color: #BEC6C6">Super Admin</span></div>
+    </div>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; max-width: 1240px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0; font-size: 28px; line-height: 36px; font-weight: 700">Users &amp; access</h1>
+        <p style="margin: 0; font-size: 14px; color: #BEC6C6">A person gets one role per project. The same login works on the phone app and here.</p>
+      </div>
+      <button type="button" style="height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: #21D794; color: #06110F; font-size: 14px; font-weight: 700; cursor: pointer">Invite people</button>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+      <sc-for list="{{ chips }}" as="c" hint-placeholder-count="4">
+        <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="height: 40px; border-radius: 999px; border: 1px solid {{ c.border }}; background: {{ c.bg }}; color: {{ c.color }}; font-size: 13px; font-weight: 600; padding: 0 14px; cursor: pointer">{{ c.label }}</button>
+      </sc-for>
+    </div>
+
+    <div style="background: #0C1E1A; border: 1px solid #1E4A3E; border-radius: 16px; overflow-x: auto">
+      <table class="t">
+        <thead><tr>
+          <th scope="col" style="width: 26%">Person</th>
+          <th scope="col" style="width: 38%">Projects and role</th>
+          <th scope="col" style="width: 14%">Last active</th>
+          <th scope="col" style="width: 12%">Status</th>
+          <th scope="col" style="width: 10%"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Actions</span></th>
+        </tr></thead>
+        <tbody>
+          <sc-for list="{{ people }}" as="p" hint-placeholder-count="6">
+            <tr>
+              <td><div style="display: flex; align-items: center; gap: 10px"><span style="width: 34px; height: 34px; border-radius: 50%; background: #0E7148; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0">{{ p.ini }}</span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">{{ p.name }}</span><span style="font-size: 12px; color: #BEC6C6">{{ p.mail }}</span></span></div></td>
+              <td><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ p.roles }}" as="r" hint-placeholder-count="2"><span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{ r.bg }}; color: {{ r.color }}">{{ r.t }}</span></sc-for></div></td>
+              <td style="color: #BEC6C6">{{ p.seen }}</td>
+              <td><span style="font-weight: 600; color: {{ p.sc }}">{{ p.status }}</span></td>
+              <td><button type="button" style="height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #1E4A3E; background: transparent; color: #FFFFFF; font-size: 12px; font-weight: 600; cursor: pointer">Edit</button></td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </div>
+
+    <section style="display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 18px; font-weight: 700">What each role can do</h2>
+      <div style="background: #0C1E1A; border: 1px solid #1E4A3E; border-radius: 16px; overflow-x: auto">
+        <table class="t">
+          <thead><tr>
+            <th scope="col" style="width: 46%">Permission</th>
+            <th scope="col" style="width: 18%; text-align: center">Super Admin</th>
+            <th scope="col" style="width: 18%; text-align: center">Admin</th>
+            <th scope="col" style="width: 18%; text-align: center">User</th>
+          </tr></thead>
+          <tbody>
+            <tr><th scope="row" style="text-align: left; font-weight: 600; padding: 12px 14px; border-bottom: 1px solid #1E4A3E">See projects</th><td style="text-align: center; color: #21D794">All</td><td style="text-align: center; color: #21D794">Assigned</td><td style="text-align: center; color: #21D794">Assigned</td></tr>
+            <tr><th scope="row" style="text-align: left; font-weight: 600; padding: 12px 14px; border-bottom: 1px solid #1E4A3E">Capture trees on the phone</th><td style="text-align: center; color: #21D794">Yes</td><td style="text-align: center; color: #21D794">Yes</td><td style="text-align: center; color: #21D794">Yes</td></tr>
+            <tr><th scope="row" style="text-align: left; font-weight: 600; padding: 12px 14px; border-bottom: 1px solid #1E4A3E">See tree records</th><td style="text-align: center; color: #21D794">All</td><td style="text-align: center; color: #21D794">Project</td><td style="text-align: center; color: #21D794">Own + project map</td></tr>
+            <tr><th scope="row" style="text-align: left; font-weight: 600; padding: 12px 14px; border-bottom: 1px solid #1E4A3E">Approve or send back records</th><td style="text-align: center; color: #21D794">Yes</td><td style="text-align: center; color: #21D794">Yes</td><td style="text-align: center; color: #BEC6C6">No</td></tr>
+            <tr><th scope="row" style="text-align: left; font-weight: 600; padding: 12px 14px; border-bottom: 1px solid #1E4A3E">Export CSV, GIS files, PDF reports</th><td style="text-align: center; color: #21D794">Yes</td><td style="text-align: center; color: #21D794">Project</td><td style="text-align: center; color: #BEC6C6">No</td></tr>
+            <tr><th scope="row" style="text-align: left; font-weight: 600; padding: 12px 14px; border-bottom: 1px solid #1E4A3E">Invite and remove people</th><td style="text-align: center; color: #21D794">Anyone</td><td style="text-align: center; color: #21D794">Users in project</td><td style="text-align: center; color: #BEC6C6">No</td></tr>
+            <tr><th scope="row" style="text-align: left; font-weight: 600; padding: 12px 14px; border-bottom: 1px solid #1E4A3E">Set zones, species list, QC rules</th><td style="text-align: center; color: #21D794">Yes</td><td style="text-align: center; color: #21D794">Project</td><td style="text-align: center; color: #BEC6C6">No</td></tr>
+            <tr><th scope="row" style="text-align: left; font-weight: 600; padding: 12px 14px; border-bottom: 1px solid #1E4A3E">Create projects and organisations</th><td style="text-align: center; color: #21D794">Yes</td><td style="text-align: center; color: #BEC6C6">No</td><td style="text-align: center; color: #BEC6C6">No</td></tr>
+            <tr><th scope="row" style="text-align: left; font-weight: 600; padding: 12px 14px; border-bottom: 1px solid #1E4A3E">Make someone an Admin</th><td style="text-align: center; color: #21D794">Yes</td><td style="text-align: center; color: #BEC6C6">No</td><td style="text-align: center; color: #BEC6C6">No</td></tr>
+            <tr><th scope="row" style="text-align: left; font-weight: 600; padding: 12px 14px; border-bottom: 1px solid #1E4A3E">Audit log, all devices, delete data</th><td style="text-align: center; color: #21D794">Yes</td><td style="text-align: center; color: #BEC6C6">No</td><td style="text-align: center; color: #BEC6C6">No</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1280}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { filter: 'all' }; }
+  renderVals() {
+    const R = { super: ['#21D794', '#06110F'], admin: ['#0E2A22', '#21D794'], user: ['#16302A', '#FFFFFF'] };
+    const role = (t, k) => ({ t, k, bg: R[k][0], color: R[k][1] });
+    const all = [
+      { ini: 'SA', name: '[YOUR NAME]', mail: '[email]', roles: [role('Super Admin · all projects', 'super')], seen: 'Now', status: 'Active', sc: '#21D794' },
+      { ini: 'FK', name: 'Farah K.', mail: '[email]', roles: [role('POC Nilai · Admin', 'admin'), role('UPM Campus · Admin', 'admin'), role('Presint 9 · Admin', 'admin')], seen: '5 min ago', status: 'Active', sc: '#21D794' },
+      { ini: 'ML', name: 'Mei Ling T.', mail: '[email]', roles: [role('Taman Tasik · Admin', 'admin'), role('KL Linear Park · Admin', 'admin')], seen: 'Yesterday', status: 'Active', sc: '#21D794' },
+      { ini: 'AR', name: 'Aiman R.', mail: '[email]', roles: [role('POC Nilai · User', 'user')], seen: '2 min ago', status: 'Active', sc: '#21D794' },
+      { ini: 'SN', name: 'Siti N.', mail: '[email]', roles: [role('POC Nilai · User', 'user'), role('Presint 9 · User', 'user')], seen: '25 min ago', status: 'Active', sc: '#21D794' },
+      { ini: 'DL', name: 'Daniel L.', mail: '[email]', roles: [role('Presint 9 · Admin', 'admin'), role('POC Nilai · User', 'user')], seen: '3 days ago', status: 'Active', sc: '#21D794' },
+      { ini: 'NA', name: 'Nurul A.', mail: '[email]', roles: [role('POC Nilai · User', 'user')], seen: '—', status: 'Invited', sc: '#F5B544' }
+    ];
+    const f = this.state.filter;
+    const people = f === 'all' ? all : all.filter((p) => p.roles.some((r) => r.k === f));
+    const defs = [['all', 'Everyone 38'], ['super', 'Super Admins 2'], ['admin', 'Admins 6'], ['user', 'Users 30']];
+    const chips = defs.map(([id, label]) => ({
+      label, pressed: f === id ? 'true' : 'false',
+      bg: f === id ? '#21D794' : 'transparent', color: f === id ? '#06110F' : '#FFFFFF', border: f === id ? '#21D794' : '#1E4A3E',
+      pick: () => this.setState({ filter: id })
+    }));
+    return { people, chips };
+  }
+}
+</script>
+</body>
+</html>

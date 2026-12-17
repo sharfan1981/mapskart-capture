@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mapskart_capture/core/l10n.dart';
 import 'package:mapskart_capture/core/routes.dart';
-import 'package:mapskart_capture/core/theme/pulse_tokens.dart';
 import 'package:mapskart_capture/core/widgets/pulse_buttons.dart';
 import 'package:mapskart_capture/features/capture/presentation/capture_notifier.dart';
 import 'package:mapskart_capture/features/capture/presentation/species_id_notifier.dart';
@@ -9,6 +8,7 @@ import 'package:mapskart_capture/features/capture/presentation/widgets/capture_s
 import 'package:mapskart_capture/features/capture/presentation/widgets/species_search.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/species_suggestions.dart';
 import 'package:mapskart_core/mapskart_core.dart';
+import 'package:mapskart_ui/mapskart_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Step 3: genus and species, from a leaf photo or the offline list.

@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mapskart_capture/core/l10n.dart';
 import 'package:mapskart_capture/core/routes.dart';
-import 'package:mapskart_capture/core/theme/pulse_tokens.dart';
 import 'package:mapskart_capture/core/widgets/pulse_buttons.dart';
 import 'package:mapskart_capture/features/capture/presentation/capture_notifier.dart';
 import 'package:mapskart_capture/features/home/home_summary.dart';
@@ -11,6 +10,7 @@ import 'package:mapskart_capture/features/home/widgets/project_card.dart';
 import 'package:mapskart_capture/features/home/widgets/tree_list_tile.dart';
 import 'package:mapskart_capture/features/reviews/review_store.dart';
 import 'package:mapskart_capture/features/reviews/to_fix_section.dart';
+import 'package:mapskart_ui/mapskart_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Screen 1: today's progress, recent trees and New tree.

@@ -1,11 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mapskart_capture/core/providers.dart';
-import 'package:mapskart_capture/features/map/data/map_keys.dart';
-import 'package:mapskart_capture/features/map/domain/base_map.dart';
 import 'package:mapskart_capture/features/map/widgets/base_map_sheet.dart';
 import 'package:mapskart_capture/features/settings/data/settings_repository.dart';
 import 'package:mapskart_capture/l10n/gen/app_localizations.dart';
+import 'package:mapskart_ui/mapskart_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

@@ -1,4 +1,4 @@
-import 'package:mapskart_capture/core/theme/pulse_tokens.dart';
+import 'package:mapskart_ui/mapskart_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Pill segmented control (height method, overall health).

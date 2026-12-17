@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mapskart_capture/core/format.dart';
 import 'package:mapskart_capture/core/l10n.dart';
-import 'package:mapskart_capture/core/theme/pulse_tokens.dart';
 import 'package:mapskart_capture/core/widgets/pulse_card.dart';
 import 'package:mapskart_capture/features/capture/presentation/capture_notifier.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/photo_gallery.dart';
 import 'package:mapskart_capture/features/capture/presentation/widgets/photo_viewer.dart';
 import 'package:mapskart_core/mapskart_core.dart';
+import 'package:mapskart_ui/mapskart_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Photo, species, location and the three key measurements.

@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart' show DragStartBehavior;
-import 'package:mapskart_capture/core/theme/pulse_tokens.dart';
 import 'package:mapskart_capture/features/capture/presentation/photo_measure/photo_measure_draft.dart';
 import 'package:mapskart_core/mapskart_core.dart';
+import 'package:mapskart_ui/mapskart_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Where the photo sits on screen: its fitted rect before zoom, and the
@@ -220,7 +220,7 @@ class MeasureOverlayPainter extends CustomPainter {
         color: color,
         fontSize: size,
         fontWeight: FontWeight.w700,
-        fontFamily: 'Montserrat',
+        fontFamily: kPulseFontFamily,
       ),
     ),
     textDirection: TextDirection.ltr,

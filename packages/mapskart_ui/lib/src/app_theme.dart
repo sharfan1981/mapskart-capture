@@ -1,5 +1,9 @@
-import 'package:mapskart_capture/core/theme/pulse_tokens.dart';
+import 'package:mapskart_ui/src/pulse_tokens.dart';
 import 'package:material_ui/material_ui.dart';
+
+/// The Montserrat family as an app sees it: the font is declared in this
+/// package's pubspec, so apps need no `fonts:` block of their own.
+const kPulseFontFamily = 'packages/mapskart_ui/Montserrat';
 
 /// Builds the app's dark Mapskart Pulse theme.
 ThemeData buildPulseTheme() {
@@ -16,7 +20,7 @@ ThemeData buildPulseTheme() {
   final base = ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
-    fontFamily: 'Montserrat',
+    fontFamily: kPulseFontFamily,
     scaffoldBackgroundColor: PulseColors.surface,
   );
   final border = OutlineInputBorder(
@@ -53,7 +57,7 @@ ThemeData buildPulseTheme() {
       backgroundColor: PulseColors.surfaceRaised,
       contentTextStyle: TextStyle(
         color: PulseColors.ink,
-        fontFamily: 'Montserrat',
+        fontFamily: kPulseFontFamily,
       ),
       behavior: SnackBarBehavior.floating,
     ),

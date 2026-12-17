@@ -1,0 +1,1098 @@
+{
+  "@@locale": "en",
+  "appName": "Mapskart Capture dashboard",
+  "unconfiguredTitle": "This build has no server configured",
+  "unconfiguredBody": "Build the dashboard with SUPABASE_URL and SUPABASE_ANON_KEY defined, for example with --dart-define-from-file=../config/secrets.json.",
+  "brandName": "Mapskart Capture",
+  "brandSubtitle": "Tree Inventory dashboard",
+  "brandHeadline": "Every tree your field teams capture, reviewed in one place.",
+  "brandBody": "Records from the Capture app arrive here when phones sync: photos, measurements, species and condition, by project.",
+  "authFooter": "Mapskart Pulse",
+  "signInTitle": "Sign in",
+  "signInSubtitle": "Use the same account as the Capture app.",
+  "loginLabel": "Email or staff ID",
+  "loginHint": "name@company.com or AR01",
+  "passwordLabel": "Password",
+  "forgotPassword": "Forgot password?",
+  "signInButton": "Sign in",
+  "signInHelp": "Invited to a project? Open the invite email to set your password. No account? Ask your project Admin.",
+  "fieldRequired": "Required",
+  "errWrongLogin": "Wrong email, staff ID or password. Try again.",
+  "errOffline": "Can't reach the server. Check your connection and try again.",
+  "errGeneric": "Something went wrong. Try again.",
+  "errSamePassword": "Choose a password different from your current one.",
+  "errWeakPassword": "That password is too easy to guess. Choose a stronger one.",
+  "loadFailedTitle": "Couldn't load your account",
+  "loadFailedRetry": "Try again",
+  "mfaTitle": "Check your phone",
+  "mfaBody": "Admins use 2-step sign-in. Enter the 6-digit code from your authenticator app.",
+  "mfaCodeLabel": "6-digit code",
+  "mfaCodeHint": "000000",
+  "mfaVerify": "Verify and continue",
+  "mfaWrongCode": "That code didn't work. Check your app and try again.",
+  "useDifferentAccount": "Use a different account",
+  "mfaEnrolTitle": "Set up 2-step sign-in",
+  "mfaEnrolBody": "Admins sign in with a code from an authenticator app. Scan this QR code with the app, then enter the 6-digit code it shows.",
+  "mfaEnrolSecretLabel": "Can't scan? Type this key into your app",
+  "mfaEnrolFailed": "Couldn't start the set-up. Try again.",
+  "mfaEnrolRetry": "Try again",
+  "changePasswordTitle": "Choose a new password",
+  "changePasswordBody": "Your password was set for you. Choose your own to continue. It works on the Capture app too.",
+  "newPasswordLabel": "New password",
+  "confirmPasswordLabel": "Confirm new password",
+  "passwordTooShort": "Use at least 8 characters.",
+  "passwordsDontMatch": "The two passwords don't match.",
+  "savePassword": "Save password",
+  "resetTitle": "Reset your password",
+  "resetBody": "We'll email you a link. The new password works on the Capture app too.",
+  "resetEmailLabel": "Email",
+  "resetNoEmailHint": "No email on your account? Ask your project Admin to reset your password.",
+  "sendResetLink": "Send reset link",
+  "resetSent": "If an account exists for that email, a reset link is on its way.",
+  "backToSignIn": "Back to sign in",
+  "setPasswordTitle": "Set your password",
+  "setPasswordBody": "Choose the password you will use from now on.",
+  "setPasswordLinkExpired": "This link has expired or was already used. Ask for a new one.",
+  "setPasswordCodeBody": "Your account uses 2-step sign-in. Enter the 6-digit code from your authenticator app to save your new password.",
+  "noAccessTitle": "No project access yet",
+  "noAccessBody": "Your account isn't on any project. Ask a project Admin to add you.",
+  "signOut": "Sign out",
+  "brandTagline": "Tree Inventory",
+  "navOverview": "Overview",
+  "navRecords": "Map & tree records",
+  "navReviewQueue": "Review queue",
+  "navMyFixes": "My fixes",
+  "navPeople": "Users & access",
+  "navMain": "Main",
+  "scopeLabelAll": "Scope",
+  "scopeLabelProject": "Project",
+  "scopeAllProjects": "All projects",
+  "roleSuperAdmin": "Super Admin",
+  "roleAdmin": "Admin",
+  "roleUser": "User",
+  "roleInScope": "{role} · {scope}",
+  "@roleInScope": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      },
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "statusApproved": "Approved",
+  "statusNew": "New",
+  "statusQcFlag": "QC flag",
+  "statusSentBack": "Sent back",
+  "chipAll": "All {count}",
+  "@chipAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chipStatus": "{label} {count}",
+  "@chipStatus": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsTitle": "Tree records",
+  "reviewQueueSubtitle": "{scope} · waiting for review, oldest synced first",
+  "@reviewQueueSubtitle": {
+    "placeholders": {
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsSubtitle": "{scope} · {count, plural, =1{1 tree} other{{count} trees}}",
+  "@recordsSubtitle": {
+    "placeholders": {
+      "scope": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "filterZone": "Zone",
+  "allZones": "All zones",
+  "filterCollector": "Collector",
+  "allCollectors": "All collectors",
+  "filterPeriod": "Period",
+  "periodAllTime": "All time",
+  "periodLast14Days": "Last 14 days",
+  "periodLast30Days": "Last 30 days",
+  "colTag": "Tag",
+  "colSpecies": "Species",
+  "colHeight": "Height",
+  "colDbh": "DBH",
+  "colCollector": "Collector",
+  "colSynced": "Synced",
+  "colStatus": "Status",
+  "heightValue": "{metres} m",
+  "@heightValue": {
+    "placeholders": {
+      "metres": {
+        "type": "String"
+      }
+    }
+  },
+  "dbhValue": "{cm} cm",
+  "@dbhValue": {
+    "placeholders": {
+      "cm": {
+        "type": "String"
+      }
+    }
+  },
+  "noValue": "—",
+  "pagerShowing": "Showing {from}–{to} of {total}",
+  "@pagerShowing": {
+    "placeholders": {
+      "from": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "to": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "pagerPage": "Page {page} of {pages}",
+  "@pagerPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "pagerPrevious": "Previous page",
+  "pagerNext": "Next page",
+  "recordsEmpty": "No trees match these filters.",
+  "loadRetry": "Try again",
+  "mapCapNote": "Showing {shown} of {total} on the map",
+  "@mapCapNote": {
+    "placeholders": {
+      "shown": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "mapLayersButton": "Basemap and layers",
+  "basemapTitle": "Basemap",
+  "basemapOsm": "OpenStreetMap",
+  "basemapOsmNote": "Free · no key",
+  "basemapOsmShort": "Streets",
+  "basemapMapboxStreets": "Mapbox Streets",
+  "basemapMapboxSatellite": "Mapbox Satellite",
+  "basemapGoogleRoadmap": "Google Roadmap",
+  "basemapGoogleSatellite": "Google Satellite",
+  "basemapDrone": "Project drone imagery",
+  "basemapGrid": "Plain grid",
+  "basemapGridNote": "No tiles · fastest",
+  "basemapGridShort": "Grid",
+  "basemapNeedsKey": "Needs the organisation key, coming in a later update",
+  "mapShowOn": "Show on map",
+  "mapZoneOutlines": "Zone outlines",
+  "mapTreeTags": "Tree tags",
+  "treeOpen": "Open",
+  "treeMeasures": "H {height} · DBH {dbh} · {collector}",
+  "@treeMeasures": {
+    "placeholders": {
+      "height": {
+        "type": "String"
+      },
+      "dbh": {
+        "type": "String"
+      },
+      "collector": {
+        "type": "String"
+      }
+    }
+  },
+  "treePinLabel": "{tag}, {status}",
+  "@treePinLabel": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "overviewTitleUser": "My work · {project}",
+  "@overviewTitleUser": {
+    "placeholders": {
+      "project": {
+        "type": "String"
+      }
+    }
+  },
+  "overviewSubAll": "{projects, plural, =1{1 project} other{{projects} projects}} · {trees, plural, =1{1 tree} other{{trees} trees}}",
+  "@overviewSubAll": {
+    "placeholders": {
+      "projects": {
+        "type": "int"
+      },
+      "trees": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "overviewSubAdmin": "Project overview · {zones, plural, =1{1 zone} other{{zones} zones}} · {collectors, plural, =1{1 collector} other{{collectors} collectors}}",
+  "@overviewSubAdmin": {
+    "placeholders": {
+      "zones": {
+        "type": "int"
+      },
+      "collectors": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewSubUser": "{n, plural, =0{Nothing is sent back to you} =1{You have 1 tree sent back to fix} other{You have {n} trees sent back to fix}}",
+  "@overviewSubUser": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kpiCaptured": "Trees captured",
+  "kpiWaiting": "Waiting for review",
+  "kpiNotSynced": "Records not synced",
+  "kpiMyCaptured": "Trees I captured",
+  "kpiMySentBack": "Sent back to fix",
+  "kpiMyWaiting": "Waiting on my phone",
+  "kpiNoteWeekAdmin": "+{n} this week",
+  "@kpiNoteWeekAdmin": {
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "kpiNoteWeekUser": "{n} this week",
+  "@kpiNoteWeekUser": {
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "kpiNotePercent": "{percent}% of captured",
+  "@kpiNotePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiNoteFlagged": "{n} flagged by QC",
+  "@kpiNoteFlagged": {
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "kpiNoteOnPhones": "Still on phones",
+  "kpiNoteApprovedUser": "Approved by your Admin",
+  "kpiNoteOpenOnPhone": "Open on your phone",
+  "kpiNoteAllSynced": "All synced",
+  "kpiNoteSyncSoon": "Open the app to sync",
+  "chartTitle": "Trees captured per day · {scope}",
+  "@chartTitle": {
+    "placeholders": {
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "chartScopeAll": "all projects",
+  "chartScopeProject": "this project",
+  "chartScopeMine": "my trees",
+  "chartSubtitle": "Last 14 days · today highlighted",
+  "chartBarLabel": "{day}: {n, plural, =1{1 tree} other{{n} trees}}",
+  "@chartBarLabel": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "chartEmpty": "No trees captured yet.",
+  "attentionTitle": "Needs attention",
+  "attentionTitleUser": "Sent back to me",
+  "attentionEmpty": "Nothing needs attention right now.",
+  "attentionEmptyUser": "Nothing is sent back to you.",
+  "mapPreviewTitle": "Map",
+  "mapOpen": "Open map",
+  "tableProjects": "Projects",
+  "tableCollectors": "Collectors",
+  "tableColProject": "Project",
+  "tableColCollector": "Collector",
+  "tableColTrees": "Trees",
+  "tableColFixes": "To fix",
+  "tableColSynced": "Last sync",
+  "projectOrgZones": "{organisation} · {zones, plural, =1{1 zone} other{{zones} zones}}",
+  "@projectOrgZones": {
+    "placeholders": {
+      "organisation": {
+        "type": "String"
+      },
+      "zones": {
+        "type": "int"
+      }
+    }
+  },
+  "projectZonesOnly": "{zones, plural, =1{1 zone} other{{zones} zones}}",
+  "@projectZonesOnly": {
+    "placeholders": {
+      "zones": {
+        "type": "int"
+      }
+    }
+  },
+  "syncNever": "Never",
+  "syncJustNow": "Just now",
+  "syncMinutes": "{n} min ago",
+  "@syncMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "syncHours": "{n} h ago",
+  "@syncHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "syncDays": "{n, plural, =1{1 day ago} other{{n} days ago}}",
+  "@syncDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewCtaMyFixes": "Open my fixes",
+  "listSeparator": " · ",
+  "reviewHeading": "{tag} · {species}",
+  "@reviewHeading": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "species": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewCapturedBy": "captured by {name}",
+  "@reviewCapturedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewCapturedByOn": "captured by {name} on {device}",
+  "@reviewCapturedByOn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewOnDevice": "on {device}",
+  "@reviewOnDevice": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewSynced": "synced {time}",
+  "@reviewSynced": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewQueuePosition": "{n} of {total} in queue",
+  "@reviewQueuePosition": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewQueueCount": "{total} in queue",
+  "@reviewQueueCount": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewStale": "This tree changed. It was reloaded.",
+  "reviewNotFoundTitle": "Tree not found",
+  "reviewNotFoundBody": "It may have been removed, or it belongs to a project you can't see.",
+  "reviewBackToRecords": "Back to tree records",
+  "reviewLoadFailed": "Couldn't load this tree.",
+  "photosTitle": "Photos",
+  "photoFullTree": "Full tree",
+  "photoTrunk": "Trunk",
+  "photoCanopy": "Canopy",
+  "photoTag": "Tag",
+  "photoLeaf": "Leaf",
+  "photoBark": "Bark",
+  "photoUnavailable": "Photo unavailable",
+  "photoNone": "No photos synced yet.",
+  "photoOpen": "Open {kind} photo",
+  "@photoOpen": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "photoClose": "Close",
+  "speciesTitle": "Species check · Pl@ntNet",
+  "speciesCollectorChose": "Collector chose",
+  "speciesRecheck": "Check again with {organs}",
+  "@speciesRecheck": {
+    "placeholders": {
+      "organs": {
+        "type": "String"
+      }
+    }
+  },
+  "organLeaf": "leaf",
+  "organBark": "bark",
+  "organsBoth": "{first} + {second}",
+  "@organsBoth": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "speciesRecheckNeedsPhoto": "Needs a leaf or bark photo",
+  "speciesNotConfigured": "Species check isn't set up on the server",
+  "speciesRetry": "Couldn't run the species check. Try again.",
+  "speciesNoMatch": "No match",
+  "speciesCheckedHere": "Checked again here · {time} · {organs}",
+  "@speciesCheckedHere": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "organs": {
+        "type": "String"
+      }
+    }
+  },
+  "speciesCheckedPhone": "Run on the collector's phone · {time} · {organs}",
+  "@speciesCheckedPhone": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "organs": {
+        "type": "String"
+      }
+    }
+  },
+  "speciesFromPlantNet": "Chosen on the phone from a Pl@ntNet match",
+  "speciesFromSearch": "Chosen on the phone from the species list",
+  "speciesNone": "No species recorded.",
+  "speciesDifferent": "Different from the collector: added to the send-back note.",
+  "speciesAgrees": "The check agrees with the collector ({percent}).",
+  "@speciesAgrees": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "speciesDisagrees": "The top match differs from the collector's choice.",
+  "speciesAttribution": "Species identification based on the Pl@ntNet recognition API · Malesia flora",
+  "percentValue": "{n}%",
+  "@percentValue": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "speciesNoteLine": "Species: please check against {sci} ({local}).",
+  "@speciesNoteLine": {
+    "placeholders": {
+      "sci": {
+        "type": "String"
+      },
+      "local": {
+        "type": "String"
+      }
+    }
+  },
+  "speciesNoteLineNoLocal": "Species: please check against {sci}.",
+  "@speciesNoteLineNoLocal": {
+    "placeholders": {
+      "sci": {
+        "type": "String"
+      }
+    }
+  },
+  "speciesPick": "Pick {sci}",
+  "@speciesPick": {
+    "placeholders": {
+      "sci": {
+        "type": "String"
+      }
+    }
+  },
+  "measurementsTitle": "Measurements",
+  "measureHeight": "Height",
+  "measureDbh": "DBH",
+  "measureCanopyNs": "Canopy N–S",
+  "measureCanopyEw": "Canopy E–W",
+  "heightByClinometer": "Clinometer",
+  "heightByLaser": "Laser rangefinder",
+  "heightByManual": "Typed in",
+  "measuredOnPhoto": "Measured on photo",
+  "dbhFromGirth": "From girth {cm} cm",
+  "@dbhFromGirth": {
+    "placeholders": {
+      "cm": {
+        "type": "String"
+      }
+    }
+  },
+  "qcTitle": "QC checks from the phone",
+  "qcNone": "No QC results.",
+  "qcPhotos": "Required photos",
+  "qcGps": "GPS accuracy",
+  "qcHeight": "Height",
+  "qcCanopy": "Canopy",
+  "qcDbh": "DBH",
+  "qcProportion": "DBH vs height",
+  "qcSpecies": "Species",
+  "qcCondition": "Condition",
+  "qcPassed": "Passed",
+  "qcMissingPhotos": "Missing: {kinds}",
+  "@qcMissingPhotos": {
+    "placeholders": {
+      "kinds": {
+        "type": "String"
+      }
+    }
+  },
+  "qcDetailMissing": "Missing",
+  "qcDetailOutOfRange": "Outside the expected range",
+  "qcDetailTyped": "Typed in, not from GPS",
+  "qcDetailTooCoarse": "Not accurate enough",
+  "qcDetailConfirmed": "Confirmed by the collector",
+  "qcDetailUnconfirmed": "Not confirmed by the collector",
+  "conditionTitle": "Condition & location",
+  "conditionHealth": "Health: {value}",
+  "@conditionHealth": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "conditionRisk": "Risk: {value}",
+  "@conditionRisk": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "healthGood": "Good",
+  "healthFair": "Fair",
+  "healthPoor": "Poor",
+  "riskLow": "Low",
+  "riskModerate": "Moderate",
+  "riskHigh": "High",
+  "defectLean": "Lean",
+  "defectCavity": "Cavity",
+  "defectDeadBranches": "Dead branches",
+  "defectCracks": "Cracks",
+  "defectRootDamage": "Root damage",
+  "defectFungi": "Fungi",
+  "defectPests": "Pests",
+  "defectTouchesWires": "Touches wires",
+  "conditionLean": "Lean {deg}° to {toward}",
+  "@conditionLean": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      },
+      "toward": {
+        "type": "String"
+      }
+    }
+  },
+  "conditionLeanNoDirection": "Lean {deg}°",
+  "@conditionLeanNoDirection": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      }
+    }
+  },
+  "locationWithAccuracy": "{lat}, {lng} · ±{accuracy} m",
+  "@locationWithAccuracy": {
+    "placeholders": {
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      },
+      "accuracy": {
+        "type": "String"
+      }
+    }
+  },
+  "locationOnly": "{lat}, {lng}",
+  "@locationOnly": {
+    "placeholders": {
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      }
+    }
+  },
+  "locationNone": "No location recorded",
+  "decisionTitle": "Your decision",
+  "decisionApprove": "Approve",
+  "decisionSendBackTo": "Send back to {name}",
+  "@decisionSendBackTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "decisionSendBackCollector": "Send back to the collector",
+  "decisionNoteLabel": "What should the collector fix?",
+  "decisionNoteRequired": "Write what the collector should fix.",
+  "decisionNoteHelpNamed": "It appears on {name}'s phone as a task at next sync. The field data is never changed here.",
+  "@decisionNoteHelpNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "decisionNoteHelp": "It appears on the collector's phone as a task at next sync. The field data is never changed here.",
+  "decisionConfirmApprove": "Approve tree",
+  "decisionConfirmSendBack": "Send back",
+  "decisionDoneApproved": "Approved · it now counts in reports and exports.",
+  "decisionDoneSentBackTo": "Sent back to {name} · it appears on their phone at next sync.",
+  "@decisionDoneSentBackTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "decisionDoneSentBack": "Sent back · it appears on the collector's phone at next sync.",
+  "decisionNext": "Next in queue",
+  "decisionQueueEmpty": "Nothing else is waiting for review.",
+  "decisionForbidden": "You can't review trees in this project.",
+  "decisionNeedsAal2": "Sign in again with 2-step to review.",
+  "latestNoteTitle": "Note from your Admin",
+  "historyTitle": "Record history",
+  "historyCaptured": "Captured by {name} · {time}",
+  "@historyCaptured": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "historyApp": "App v{version}",
+  "@historyApp": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "historySynced": "Synced with {n, plural, =0{no photos} =1{1 photo} other{{n} photos}} · {time}",
+  "@historySynced": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "historyQcFlag": "QC flag · {check}",
+  "@historyQcFlag": {
+    "placeholders": {
+      "check": {
+        "type": "String"
+      }
+    }
+  },
+  "historyApproved": "Approved by {name} · {time}",
+  "@historyApproved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "historySentBack": "Sent back by {name} · {time}",
+  "@historySentBack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "historyResubmitted": "Fixed on the phone and synced again · {time}",
+  "@historyResubmitted": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "historyNew": "Marked new · {time}",
+  "@historyNew": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "historyReviewerUnknown": "an Admin",
+  "historyCollectorUnknown": "the collector",
+  "historySpeciesHere": "Species checked again by {name} · {organs} · {time}",
+  "@historySpeciesHere": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "organs": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "historySpeciesPhone": "Species checked on the phone · {organs} · {time}",
+  "@historySpeciesPhone": {
+    "placeholders": {
+      "organs": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "historySpeciesTop": "Top match: {sci} ({percent})",
+  "@historySpeciesTop": {
+    "placeholders": {
+      "sci": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "historyWaiting": "Waiting for Admin review",
+  "peopleTitle": "Users & access",
+  "peopleSubtitle": "A person gets one role per project. The same login works on the phone app and here.",
+  "peopleInvite": "Invite people",
+  "peopleChipEveryone": "Everyone {n}",
+  "@peopleChipEveryone": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "peopleChipSuperAdmins": "Super Admins {n}",
+  "@peopleChipSuperAdmins": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "peopleChipAdmins": "Admins {n}",
+  "@peopleChipAdmins": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "peopleChipUsers": "Users {n}",
+  "@peopleChipUsers": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "peopleColPerson": "Person",
+  "peopleColRoles": "Projects and role",
+  "peopleColLastActive": "Last active",
+  "peopleColStatus": "Status",
+  "peopleColActions": "Actions",
+  "peopleRoleChip": "{project} · {role}",
+  "@peopleRoleChip": {
+    "placeholders": {
+      "project": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "peopleSuperAdminChip": "Super Admin · all projects",
+  "peopleNoProject": "No project",
+  "peopleStatusActive": "Active",
+  "peopleStatusInvited": "Invited",
+  "peopleEdit": "Edit",
+  "peopleEditPerson": "Edit {name}",
+  "@peopleEditPerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "peopleEmpty": "Nobody here yet.",
+  "peopleEmptyFilter": "Nobody with this role.",
+  "peopleNotForYou": "Only Admins manage people.",
+  "peopleStaffId": "Staff ID {id}",
+  "@peopleStaffId": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixTitle": "What each role can do",
+  "matrixPermission": "Permission",
+  "matrixSeeProjects": "See projects",
+  "matrixCapture": "Capture trees on the phone",
+  "matrixSeeRecords": "See tree records",
+  "matrixApprove": "Approve or send back records",
+  "matrixExport": "Export CSV, GIS files, PDF reports",
+  "matrixInvite": "Invite and remove people",
+  "matrixSetup": "Set zones, species list, QC rules",
+  "matrixCreateProjects": "Create projects and organisations",
+  "matrixMakeAdmin": "Make someone an Admin",
+  "matrixAudit": "Audit log, all devices, delete data",
+  "matrixAll": "All",
+  "matrixAssigned": "Assigned",
+  "matrixYes": "Yes",
+  "matrixNo": "No",
+  "matrixProject": "Project",
+  "matrixOwnPlusMap": "Own + project map",
+  "matrixAnyone": "Anyone",
+  "matrixUsersInProject": "Users in project",
+  "inviteTitle": "Invite people",
+  "inviteNameLabel": "Name",
+  "inviteHowLabel": "How they sign in",
+  "inviteModeStaff": "Staff ID + temporary password",
+  "inviteModeStaffHelp": "For collectors with no email. You give them the password; they change it at first sign-in.",
+  "inviteModeEmail": "Email invite",
+  "inviteModeEmailHelp": "They get an email link and choose their own password.",
+  "inviteStaffIdLabel": "Staff ID",
+  "inviteStaffIdHint": "e.g. AR01",
+  "inviteStaffIdInvalid": "Use 2 to 64 letters or digits, with no spaces or @.",
+  "inviteEmailLabel": "Email",
+  "inviteEmailInvalid": "Enter a valid email.",
+  "inviteProjectLabel": "Project",
+  "inviteRoleLabel": "Role",
+  "inviteSubmit": "Invite",
+  "inviteExistingLink": "Add someone already in your organisation",
+  "inviteNewLink": "Invite someone new",
+  "inviteExistingTitle": "Add from your organisation",
+  "inviteNoCandidates": "Everyone in your organisation is already in this project.",
+  "inviteAdd": "Add to project",
+  "invitePickPerson": "Pick a person.",
+  "dialogCancel": "Cancel",
+  "dialogDone": "Done",
+  "createdStaffTitle": "{name} can sign in now",
+  "@createdStaffTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "createdStaffBody": "Give them their staff ID and this temporary password. It is shown only once: they choose a new one at first sign-in.",
+  "createdEmailTitle": "Invitation sent",
+  "createdEmailBody": "{email} gets a link to choose a password.",
+  "@createdEmailBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "createdCode": "Collector code: {code}",
+  "@createdCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "addedTitle": "{name} was added",
+  "@addedTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tempPasswordLabel": "Temporary password",
+  "copyPassword": "Copy",
+  "copiedPassword": "Copied",
+  "personProjectsTitle": "Projects",
+  "personRemove": "Remove",
+  "personRemoveFrom": "Remove from {project}",
+  "@personRemoveFrom": {
+    "placeholders": {
+      "project": {
+        "type": "String"
+      }
+    }
+  },
+  "personRemoveTitle": "Remove {name} from {project}?",
+  "@personRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "project": {
+        "type": "String"
+      }
+    }
+  },
+  "personRemoveBody": "They can no longer see or capture trees in this project. The trees they captured stay.",
+  "personResetPassword": "Reset password",
+  "personResetTitle": "Reset {name}'s password?",
+  "@personResetTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personResetBody": "Their current password stops working. You get a temporary password to give them, and they change it at next sign-in.",
+  "personResetDoneTitle": "New temporary password",
+  "personResetDoneBody": "Give it to {name}. It is shown only once: they choose a new one at next sign-in.",
+  "@personResetDoneBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personResetFlagNotSet": "The password is set, but {name} won't be asked to change it. Ask them to change it themselves after they sign in.",
+  "@personResetFlagNotSet": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personRoleIn": "Role in {project}",
+  "@personRoleIn": {
+    "placeholders": {
+      "project": {
+        "type": "String"
+      }
+    }
+  },
+  "personClose": "Close",
+  "peopleErrForbidden": "You can't change this person's access.",
+  "peopleErrNeedsAal2": "Confirm 2-step sign-in again, then try once more.",
+  "peopleErrStaffIdTaken": "That staff ID is already in use.",
+  "peopleErrEmailTaken": "Someone already has an account with that email.",
+  "peopleErrAlreadyMember": "This person is already in the project.",
+  "peopleErrCodeConflict": "Couldn't give this person a collector code. Try again.",
+  "peopleErrInvalid": "Check the details and try again.",
+  "peopleErrNotFound": "That person or project no longer exists.",
+  "peopleErrUnauthorized": "Your session ended. Sign in again."
+}

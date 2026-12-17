@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Review tree T-00127 — Mapskart Capture dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#06110F}
+a{color:#21D794}a:hover{color:#5BE6B2}
+button,input,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #06110F; color: #FFFFFF; font-family: Montserrat, system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: stretch">
+
+  <nav aria-label="Main" style="flex: 1 1 248px; max-width: 100%; background: #0C1E1A; border-right: 1px solid #1E4A3E; padding: 20px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 4px">
+      <img src="/_blob/0a411e9959f34963c09967a07309bf55" alt="" style="width: 36px; height: 36px; border-radius: 8px">
+      <div style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 700">Mapskart Capture</span><span style="font-size: 12px; font-weight: 500; color: #BEC6C6">Tree Inventory</span></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 2px; font-size: 14px; font-weight: 600">
+      <a href="Main.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 10px; color: #FFFFFF; text-decoration: none">Overview</a>
+      <a href="Trees.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 10px; color: #FFFFFF; text-decoration: none">Map &amp; tree records</a>
+      <a href="TreeDetail.dc.html" aria-current="page" style="display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 0 12px; border-radius: 10px; background: #0E2A22; color: #21D794; text-decoration: none">Review queue<span style="min-width: 22px; height: 22px; border-radius: 11px; background: #F5B544; color: #06110F; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">7</span></a>
+      <a href="Projects.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 10px; color: #FFFFFF; text-decoration: none">Projects</a>
+      <a href="Users.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 10px; color: #FFFFFF; text-decoration: none">Users &amp; access</a>
+      <a href="Sync.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 10px; color: #FFFFFF; text-decoration: none">Sync &amp; devices</a>
+      <a href="Reports.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 10px; color: #FFFFFF; text-decoration: none">Reports &amp; export</a>
+      <a href="Settings.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 10px; color: #FFFFFF; text-decoration: none">Settings</a>
+    </div>
+    <div style="margin-top: auto; border-top: 1px solid #1E4A3E; padding-top: 16px; display: flex; align-items: center; gap: 10px">
+      <span style="width: 36px; height: 36px; border-radius: 50%; background: #0E7148; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">FK</span>
+      <div style="display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 600">Farah K.</span><span style="font-size: 12px; color: #BEC6C6">Admin · POC Nilai</span></div>
+    </div>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 24px 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+      <a href="Trees.dc.html" aria-label="Back to tree records" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #1E4A3E; display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></a>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 2px">
+        <h1 style="margin: 0; font-size: 26px; line-height: 34px; font-weight: 700">T-00127 · <span style="font-style: italic">Pterocarpus indicus</span></h1>
+        <span style="font-size: 13px; color: #BEC6C6">POC Nilai · Zone A · captured by Aiman R. on Galaxy A54 · 14 Dec, 08:42 · synced 08:51</span>
+      </div>
+      <span style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; background: {{ chip.bg }}; color: {{ chip.color }}; font-size: 13px; font-weight: 700">{{ chip.label }}</span>
+      <span style="font-size: 13px; color: #BEC6C6">3 of 7 in queue</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+      <sc-for list="{{ photos }}" as="p" hint-placeholder-count="4">
+        <figure style="margin: 0; background: #0C1E1A; border: 1px solid {{ p.border }}; border-radius: 14px; overflow: hidden">
+          <div style="aspect-ratio: 4 / 3; background: {{ p.bg }}; display: flex; align-items: center; justify-content: center; color: #BEC6C6">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 22v-7M7 15h10a4 4 0 0 0 0-8 5 5 0 0 0-10 0 4 4 0 0 0 0 8z"></path></svg>
+          </div>
+          <figcaption style="display: flex; justify-content: space-between; padding: 8px 12px; font-size: 12px; font-weight: 600"><span>{{ p.label }}</span><span style="color: {{ p.noteColor }}">{{ p.note }}</span></figcaption>
+        </figure>
+      </sc-for>
+    </div>
+
+    <section aria-labelledby="sp-h" style="background: #0C1E1A; border: 1px solid #1E4A3E; border-radius: 16px; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 20px">
+      <div style="flex: 0 1 200px; display: flex; flex-direction: column; gap: 8px">
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px">
+          <sc-for list="{{ organs }}" as="o" hint-placeholder-count="2">
+            <figure style="margin: 0; border-radius: 10px; overflow: hidden; border: 1px solid {{ o.border }}; opacity: {{ o.op }}">
+              <div style="aspect-ratio: 1; background: {{ o.bg }}; display: flex; align-items: center; justify-content: center; color: #BEC6C6"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"></path><path d="M2 21c0-3 1.9-5.4 5.2-6"></path></svg></div>
+              <figcaption style="padding: 4px 8px; font-size: 11px; font-weight: 600">{{ o.label }}</figcaption>
+            </figure>
+          </sc-for>
+        </div>
+        <span style="font-size: 12px; color: #BEC6C6">{{ organNote }}</span>
+      </div>
+      <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <h2 id="sp-h" style="margin: 0; font-size: 16px; font-weight: 700">Species check · Pl@ntNet</h2>
+            <span style="font-size: 12px; color: #BEC6C6">{{ runNote }}</span>
+          </div>
+          <button type="button" onClick="{{ rerun }}" style="height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #1E4A3E; background: transparent; color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer">{{ rerunLabel }}</button>
+        </div>
+        <div role="radiogroup" aria-label="Pl@ntNet matches" style="display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{ matches }}" as="m" hint-placeholder-count="3">
+            <button type="button" role="radio" aria-checked="{{ m.sel }}" onClick="{{ m.pick }}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 12px; border-radius: 12px; border: 1px solid {{ m.border }}; background: {{ m.bg }}; color: #FFFFFF; text-align: left; cursor: pointer">
+              <span style="width: 18px; height: 18px; border-radius: 50%; border: 2px solid {{ m.ring }}; box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{ m.dot }}"></span></span>
+              <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+                <span style="display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline"><span style="font-size: 14px; font-weight: 700; font-style: italic">{{ m.sci }}</span><span style="font-size: 12px; color: #BEC6C6">{{ m.local }}</span><sc-if value="{{ m.tagOn }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #0E2A22; color: #21D794">{{ m.tag }}</span></sc-if></span>
+                <span style="height: 6px; border-radius: 3px; background: #1E4A3E; overflow: hidden"><span style="display: block; width: {{ m.w }}; height: 100%; background: {{ m.barColor }}"></span></span>
+              </span>
+              <span style="font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; width: 44px; text-align: right">{{ m.pct }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <span style="font-size: 13px; font-weight: 600; color: {{ verdictColor }}">{{ verdict }}</span>
+        <span style="font-size: 11px; color: #BEC6C6">Species identification based on the Pl@ntNet recognition API · Malesia flora</span>
+      </div>
+    </section>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+      <section style="background: #0C1E1A; border: 1px solid #1E4A3E; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">Measurements</h2>
+        <dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+          <div><dt style="font-size: 12px; color: #BEC6C6">Height</dt><dd style="margin: 2px 0 0; font-size: 18px; font-weight: 700">9.8 m</dd><dd style="margin: 0; font-size: 12px; color: #BEC6C6">Clinometer</dd></div>
+          <div><dt style="font-size: 12px; color: #BEC6C6">DBH</dt><dd style="margin: 2px 0 0; font-size: 18px; font-weight: 700; color: #F5B544">71 cm</dd><dd style="margin: 0; font-size: 12px; color: #BEC6C6">From girth 223 cm</dd></div>
+          <div><dt style="font-size: 12px; color: #BEC6C6">Canopy N–S</dt><dd style="margin: 2px 0 0; font-size: 18px; font-weight: 700">8.4 m</dd><dd style="margin: 0; font-size: 12px; color: #BEC6C6">Measured on photo</dd></div>
+          <div><dt style="font-size: 12px; color: #BEC6C6">Canopy E–W</dt><dd style="margin: 2px 0 0; font-size: 18px; font-weight: 700">7.9 m</dd><dd style="margin: 0; font-size: 12px; color: #BEC6C6">Measured on photo</dd></div>
+        </dl>
+      </section>
+
+      <section style="background: #0C1E1A; border: 1px solid #1E4A3E; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">QC checks from the phone</h2>
+        <sc-for list="{{ qc }}" as="q" hint-placeholder-count="5">
+          <div style="display: flex; align-items: flex-start; gap: 10px; font-size: 13px">
+            <span style="width: 20px; height: 20px; border-radius: 50%; background: {{ q.bg }}; color: #06110F; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{ q.mark }}</span>
+            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">{{ q.t }}</span><span style="color: #BEC6C6; font-size: 12px">{{ q.d }}</span></span>
+          </div>
+        </sc-for>
+      </section>
+
+      <section style="background: #0C1E1A; border: 1px solid #1E4A3E; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">Condition &amp; location</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; font-weight: 600">
+          <span style="padding: 6px 10px; border-radius: 999px; background: #0E2A22; color: #21D794">Health: Fair</span>
+          <span style="padding: 6px 10px; border-radius: 999px; background: #0E2A22; color: #F5B544">Risk: Moderate</span>
+          <span style="padding: 6px 10px; border-radius: 999px; border: 1px solid #1E4A3E">Dead branches</span>
+          <span style="padding: 6px 10px; border-radius: 999px; border: 1px solid #1E4A3E">Lean 8° to NE</span>
+        </div>
+        <div style="position: relative; height: 120px; border-radius: 12px; background: #0A1714; overflow: hidden">
+          <div style="position: absolute; left: -10%; top: 50%; width: 120%; height: 16px; background: #1E2A27; transform: rotate(-10deg)"></div>
+          <span style="position: absolute; left: 46%; top: 30%; width: 40px; height: 40px; border-radius: 50%; background: rgba(33,215,148,0.18); border: 1px solid #21D794"></span>
+          <span style="position: absolute; left: calc(46% + 13px); top: calc(30% + 13px); width: 14px; height: 14px; border-radius: 50%; background: #F5B544; border: 2px solid #FFFFFF; box-sizing: border-box"></span>
+        </div>
+        <span style="font-size: 12px; color: #BEC6C6">2.82341, 101.79855 · ±3.4 m device GPS</span>
+      </section>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px">
+      <section style="background: #0C1E1A; border: 1px solid #1E4A3E; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">Your decision</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <button type="button" onClick="{{ approve }}" style="flex: 1 1 160px; height: 48px; border-radius: 12px; border: 0; background: #21D794; color: #06110F; font-size: 14px; font-weight: 700; cursor: pointer">Approve</button>
+          <button type="button" onClick="{{ sendBack }}" style="flex: 1 1 160px; height: 48px; border-radius: 12px; border: 1px solid #F5B544; background: transparent; color: #F5B544; font-size: 14px; font-weight: 700; cursor: pointer">Send back to Aiman</button>
+        </div>
+        <sc-if value="{{ showNote }}" hint-placeholder-val="{{ true }}">
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">What should the collector fix?
+            <textarea rows="3" style="border-radius: 10px; border: 1px solid #1E4A3E; background: #06110F; color: #FFFFFF; font-size: 14px; padding: 10px 12px; resize: vertical">{{ note }}</textarea>
+          </label>
+          <span style="font-size: 12px; color: #BEC6C6">It appears on Aiman's phone as a task at next sync. The field data is never changed here.</span>
+        </sc-if>
+        <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+          <span style="font-size: 13px; font-weight: 600; color: #21D794">{{ doneText }}</span>
+        </sc-if>
+      </section>
+
+      <section style="background: #0C1E1A; border: 1px solid #1E4A3E; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">Record history</h2>
+        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 13px">
+          <li style="display: flex; gap: 10px"><span style="width: 10px; height: 10px; margin-top: 4px; border-radius: 50%; background: #BEC6C6; flex-shrink: 0"></span><span><strong>Captured offline</strong> by Aiman R. · 08:42<span style="display: block; color: #BEC6C6; font-size: 12px">App v1.0.3 · Galaxy A54</span></span></li>
+          <li style="display: flex; gap: 10px"><span style="width: 10px; height: 10px; margin-top: 4px; border-radius: 50%; background: #4C9BFF; flex-shrink: 0"></span><span><strong>Synced</strong> with 4 photos · 08:51</span></li>
+          <li style="display: flex; gap: 10px"><span style="width: 10px; height: 10px; margin-top: 4px; border-radius: 50%; background: #F5B544; flex-shrink: 0"></span><span><strong>QC flag</strong> · DBH outside expected range for height</span></li>
+          <li style="display: flex; gap: 10px"><span style="width: 10px; height: 10px; margin-top: 4px; border-radius: 50%; background: #1E4A3E; border: 1px solid #BEC6C6; box-sizing: border-box; flex-shrink: 0"></span><span style="color: #BEC6C6">Waiting for Admin review</span></li>
+        </ol>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1380}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { decision: 'back', pick: 0, rerun: false }; }
+  renderVals() {
+    const d = this.state.decision, pick = this.state.pick, rr = this.state.rerun;
+    const raw = rr
+      ? [['Pterocarpus indicus', 'Angsana', 91], ['Pterocarpus macrocarpus', 'Burma padauk', 5], ['Dalbergia latifolia', 'Indian rosewood', 2]]
+      : [['Pterocarpus indicus', 'Angsana', 82], ['Pterocarpus macrocarpus', 'Burma padauk', 9], ['Dalbergia latifolia', 'Indian rosewood', 3]];
+    const matches = raw.map(([sci, local, p], i) => {
+      const sel = pick === i;
+      return {
+        sci, local, pct: p + '%', w: p + '%',
+        barColor: p >= 50 ? '#21D794' : p >= 20 ? '#F5B544' : '#BEC6C6',
+        sel: sel ? 'true' : 'false', border: sel ? '#21D794' : '#1E4A3E', bg: sel ? '#0E2A22' : 'transparent',
+        ring: sel ? '#21D794' : '#BEC6C6', dot: sel ? '#21D794' : 'transparent',
+        tagOn: i === 0, tag: 'Collector chose',
+        pick: () => this.setState({ pick: i, decision: i === 0 ? this.state.decision : 'back' })
+      };
+    });
+    const changed = pick !== 0;
+    const organs = [
+      { label: 'Leaf', bg: '#0E3A2A', border: '#21D794', op: 1 },
+      { label: 'Bark', bg: '#16302A', border: rr ? '#21D794' : '#1E4A3E', op: rr ? 1 : 0.55 }
+    ];
+    const chip = d === 'ok' ? { label: 'Approved', bg: '#0E2A22', color: '#21D794' } : d === 'back' ? { label: 'Sending back', bg: '#2A2210', color: '#F5B544' } : { label: 'QC flag', bg: '#2A2210', color: '#F5B544' };
+    return {
+      chip, matches, organs,
+      organNote: rr ? 'Leaf + bark sent together' : 'Leaf photo sent from the phone',
+      runNote: rr ? 'Checked again here · just now · leaf + bark · 1 of 500 daily IDs' : 'Run on Aiman\'s phone · 08:40 · leaf photo',
+      rerun: () => this.setState({ rerun: true }),
+      rerunLabel: rr ? 'Checked with leaf + bark' : 'Check again with leaf + bark',
+      verdict: changed ? 'Different from the collector: added to the send-back note below.' : (rr ? 'Second check agrees with the collector (91%).' : 'Collector picked the top match (82%), above the 50% rule.'),
+      verdictColor: changed ? '#F5B544' : '#21D794',
+      note: changed ? 'Re-measure girth at 1.3 m — 71 cm DBH looks high for a 9.8 m tree.\nSpecies: please check against ' + raw[pick][0] + ' (' + raw[pick][1] + ').' : 'Re-measure girth at 1.3 m — 71 cm DBH looks high for a 9.8 m tree.',
+      showNote: d === 'back', done: d === 'ok', doneText: 'Approved · it now counts in reports and exports.',
+      approve: () => this.setState({ decision: 'ok' }),
+      sendBack: () => this.setState({ decision: 'back' }),
+      photos: [
+        { label: 'Full tree', note: 'Height marked', noteColor: '#21D794', bg: '#0E3A2A', border: '#1E4A3E' },
+        { label: 'Trunk', note: 'Check girth', noteColor: '#F5B544', bg: '#16302A', border: '#F5B544' },
+        { label: 'Canopy', note: 'N–S, E–W marked', noteColor: '#21D794', bg: '#0E3A2A', border: '#1E4A3E' },
+        { label: 'Tag', note: 'Optional', noteColor: '#BEC6C6', bg: '#16302A', border: '#1E4A3E' }
+      ],
+      qc: [
+        { mark: '✓', bg: '#21D794', t: 'Required photos', d: 'Full tree, trunk, canopy' },
+        { mark: '✓', bg: '#21D794', t: 'GPS accuracy', d: '±3.4 m (rule: 5 m or better)' },
+        { mark: '!', bg: '#F5B544', t: 'DBH vs height', d: '71 cm is high for 9.8 m — collector did not confirm' },
+        { mark: '✓', bg: '#21D794', t: 'Species', d: 'Chosen from Pl@ntNet suggestion, 82%' },
+        { mark: '✓', bg: '#21D794', t: 'Not a duplicate', d: 'No other tree within 2 m' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

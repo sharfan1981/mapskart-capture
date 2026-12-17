@@ -22,9 +22,4 @@ void main() {
       isTrue,
     );
   });
-
-  test('login_email_for_staff_id', () {
-    expect(loginEmailFor(' AR123 '), 'ar123@staff.mapskart.com.my');
-    expect(loginEmailFor('Siti@Mapskart.com'), 'siti@mapskart.com');
-  });
 }

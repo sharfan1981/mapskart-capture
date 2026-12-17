@@ -1,6 +1,5 @@
 import 'package:mapskart_capture/core/l10n.dart';
-import 'package:mapskart_capture/features/map/data/map_keys.dart';
-import 'package:mapskart_capture/features/map/domain/base_map.dart';
+import 'package:mapskart_ui/mapskart_ui.dart';
 
 extension BaseMapLabels on AppLocalizations {
   String baseMapLabel(BaseMap map) => switch (map) {

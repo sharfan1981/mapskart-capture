@@ -53,11 +53,11 @@ the public anon key passes that. So the function also asks Supabase Auth
 2. Deploy the function:
 
    ```sh
-   supabase functions deploy plantnet_identify
+   supabase functions deploy plantnet_identify --remote
    ```
 
    If the CLI asks for Docker, deploy without it:
-   `supabase functions deploy plantnet_identify --use-api`.
+   `supabase functions deploy plantnet_identify --remote --use-api`.
 
 - Without the secret the function answers 503 `{"error":"not_configured"}`,
   and the app shows "Photo ID needs a Pl@ntNet API key". The app shows the
@@ -69,6 +69,45 @@ the public anon key passes that. So the function also asks Supabase Auth
 - Tests (need [Deno](https://deno.com)):
   `deno test supabase/functions/plantnet_identify/`.
 
+## Deploying the admin_users function
+
+`admin_users` is how the web dashboard's Users & access screen creates
+collector accounts, invites people by email, adds existing people to a
+project and resets passwords. It uses the service role, which Supabase sets
+for every Edge Function (`SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_URL`,
+`SUPABASE_ANON_KEY`): there is no secret to set, and the key never reaches the
+browser.
+
+The function answers 401 `{"error":"unauthorized"}` unless the token belongs
+to a real user, and 403 `{"error":"needs_aal2"}` unless that user has passed
+the 2-step (TOTP) check. Then a Super Admin may do anything, and an Admin
+may only work on `user` people of a project they administer; anyone else gets
+403 `{"error":"forbidden"}`.
+
+It needs the dashboard migration (`next_collector_code`,
+`on_auth_password_change`). Deploy it after that migration, with the user's
+go-ahead:
+
+```sh
+supabase functions deploy admin_users --remote --use-api
+```
+
+- Invitations by email send the person to the dashboard's base URL (for
+  example `https://<user>.github.io/<repo>/dashboard/`), passed as
+  `redirect_to` and used only when it is on the caller's own origin. The
+  invite session then lands on "Choose a new password". Add the dashboard's
+  address to Authentication > URL Configuration > Redirect URLs, or Supabase
+  falls back to the Site URL.
+- A reset sets the new password first, then `must_change_password = true`, so
+  the person must choose their own password at the next sign-in. If the flag
+  can't be set, it answers 500 `{"error":"flag_failed"}`: the temporary
+  password works, and the dashboard still shows it with a warning.
+- An Admin (not a Super Admin) may reset only a User of a project they
+  administer who is an Admin nowhere and whose every membership is in the
+  Admin's own organisation(s).
+- Tests (need [Deno](https://deno.com)):
+  `deno test supabase/functions/admin_users/`.
+
 ## Demo seed
 
 After the migrations, run `seed/demo.sql` once with the service role: paste
@@ -76,8 +115,23 @@ it into the Supabase SQL editor, or run it with `psql` against your project.
 It is safe to run again.
 
 It creates no people. To make your first Super Admin, follow the steps in
-the comment at the top of `seed/demo.sql` (add the user in Authentication,
-then insert their `profiles` row with `is_super_admin = true`).
+the comment at the top of `seed/demo.sql`:
+
+1. Authentication > Add user: your email address and a password (choose it
+   yourself; do not put it in the repository).
+2. In the SQL editor, insert their `profiles` row with `is_super_admin`:
+
+   ```sql
+   insert into public.profiles
+     (id, display_name, email, is_super_admin, must_change_password)
+   select id, split_part(email, '@', 1), email, true, false
+     from auth.users
+    where email = '<your email>'
+   on conflict (id) do update set is_super_admin = true;
+   ```
+
+3. Sign in to the dashboard and set up the 2-step check (authenticator app)
+   when it asks. From there you add Admins and Users.
 
 ## Running the database tests
 

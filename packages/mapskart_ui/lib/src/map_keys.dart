@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mapskart_capture/features/map/domain/base_map.dart';
+import 'package:mapskart_ui/src/base_map.dart';
 
 /// Map provider keys, passed at build time from `config/secrets.json`
 /// (`--dart-define-from-file`). Empty means "not configured".

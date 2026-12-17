@@ -1,0 +1,26 @@
+name: mapskart_ui
+description: "Pulse theme, Montserrat font and basemaps shared by Mapskart Capture and the dashboard."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.14.3
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^11.1.0
+
+flutter:
+  fonts:
+    - family: Montserrat
+      fonts:
+        - asset: fonts/Montserrat.ttf

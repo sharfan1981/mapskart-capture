@@ -98,19 +98,25 @@ Future<T> asPostgres<T>(Future<T> Function(TxSession tx) body) =>
 /// Runs [body] as [userId] (role `authenticated`), or as `anon` when
 /// [userId] is null, in a transaction that is always rolled back, also
 /// when [body] throws.
-Future<T> asUser<T>(String? userId, Future<T> Function(TxSession tx) body) =>
-    _rolledBack(
-      body,
-      setUp: (tx) async {
-        final role = userId == null ? 'anon' : 'authenticated';
-        final claims = jsonEncode({'sub': ?userId, 'role': role});
-        await tx.execute(
-          Sql.named("select set_config('request.jwt.claims', @claims, true)"),
-          parameters: {'claims': claims},
-        );
-        await tx.execute('set local role $role');
-      },
+///
+/// [aal] is the JWT's authenticator assurance level: `aal1` (password only)
+/// or `aal2` (2-step done). Admin writes need `aal2`.
+Future<T> asUser<T>(
+  String? userId,
+  Future<T> Function(TxSession tx) body, {
+  String aal = 'aal1',
+}) => _rolledBack(
+  body,
+  setUp: (tx) async {
+    final role = userId == null ? 'anon' : 'authenticated';
+    final claims = jsonEncode({'sub': ?userId, 'role': role, 'aal': aal});
+    await tx.execute(
+      Sql.named("select set_config('request.jwt.claims', @claims, true)"),
+      parameters: {'claims': claims},
     );
+    await tx.execute('set local role $role');
+  },
+);
 
 /// Inserts the shared fixture as the connecting role, inside [tx]:
 /// org o1; projects pA and pB; users super, adminA (admin of pA, `AD`),
